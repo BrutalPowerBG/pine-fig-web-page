@@ -278,8 +278,57 @@ h1, h2, h3, .display {
 }
 
 /* ---------- layout ---------- */
+.codex-shell {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 228px minmax(0, 1fr);
+  gap: 8px 28px;
+  width: min(1320px, calc(100% - 72px));
+  margin: 18px auto 0;
+  align-items: start;
+}
+.codex-main { min-width: 0; }
+.codex-main > .readonly-banner { width: auto; margin: 0 0 12px; }
+.page-tree {
+  position: sticky;
+  top: calc(var(--nav-full-h) + 16px);
+  max-height: calc(100vh - var(--nav-full-h) - 150px);
+  overflow: auto;
+  padding: 8px 8px 18px 4px;
+}
+.page-tree-label {
+  margin: 0 0 10px;
+  padding-left: 12px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cream-faint);
+}
+.page-tree-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.page-tree-list a {
+  display: block;
+  padding: 7px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--cream-dim);
+  font-size: 14.5px;
+  line-height: 1.3;
+}
+.page-tree-list .is-root a {
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--cream);
+}
+.page-tree-list .is-child a { padding-left: 26px; }
+.page-tree-list a:hover { color: var(--cream); background: rgba(240, 198, 122, 0.06); }
+.page-tree-list a[aria-current="page"] {
+  color: var(--cream);
+  background: rgba(240, 198, 122, 0.12);
+  box-shadow: inset 3px 0 0 var(--gold);
+}
 .wrap {
-  width: min(1180px, calc(100% - 64px));
+  width: min(1180px, calc(100% - 36px));
   margin: 0 auto;
 }
 main { position: relative; z-index: 1; }
@@ -345,15 +394,17 @@ main { position: relative; z-index: 1; }
   opacity: 0.32;
   background: var(--accent);
 }
-.edge-corner {
-  bottom: 10px;
+.edge-ornaments .edge-corner {
+  position: fixed;
+  bottom: 22px;
+  z-index: 5;
   width: 170px;
   height: 94px;
   -webkit-mask: var(--orn-corner-swirl) left bottom / contain no-repeat;
   mask: var(--orn-corner-swirl) left bottom / contain no-repeat;
 }
-.edge-bl { left: 10px; }
-.edge-br { right: 10px; transform: scaleX(-1); }
+.edge-bl { left: 22px; }
+.edge-br { right: 22px; transform: scaleX(-1); }
 .edge-vine {
   top: 50%;
   width: 30px;
@@ -1072,13 +1123,15 @@ footer.site a:hover { color: var(--gold); }
   .section-head { flex-direction: column; align-items: flex-start; }
   .section-head p { text-align: left; }
   .ability-dock { overflow-x: visible; }
+  .codex-shell { grid-template-columns: 1fr; width: min(1180px, calc(100% - 36px)); }
+  .page-tree { position: relative; top: 0; max-height: 220px; }
   .nav { height: auto; flex-wrap: wrap; padding: 14px 18px; gap: 12px; }
   .search { width: 100%; margin-left: 0; }
   .studio-link { margin-right: 0; padding-right: 12px; }
   .wrap { width: min(1180px, calc(100% - 36px)); }
 }
 @media (max-width: 640px) {
-  /* Keep Directory / Create / Tags reachable on phones: own row, scrolls sideways if needed. */
+  /* Keep Heroes / Tags / Setup reachable on phones: own row, scrolls sideways if needed. */
   .nav-links { order: 3; width: 100%; gap: 18px; overflow-x: auto; white-space: nowrap; }
   .nav-links a, .nav-links span { font-size: 15px; }
   /* Three stacked rows are too tall to pin on a phone; the header scrolls away with the page. */

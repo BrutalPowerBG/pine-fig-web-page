@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="css/ornaments.css">
 <link rel="stylesheet" href="css/design-system.css">
 <link rel="stylesheet" href="css/editor.css">
+<link rel="stylesheet" href="../theme.css">
+<script src="../theme.js"></script>
 </head>
 <body>
 <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;overflow:hidden">
@@ -30,6 +32,11 @@
   <span class="edge-vine edge-l"></span>
   <span class="edge-vine edge-r"></span>
 </div>
+<button type="button" class="theme-toggle theme-toggle-float" data-theme-toggle aria-pressed="true" aria-label="Switch color mode">
+  <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"/></svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+  <span data-theme-label>Light</span>
+</button>
 
 <header class="nav">
   <a class="studio-link" href="../index.html" title="Pine Fig studio site">
@@ -42,11 +49,10 @@
     </span>
   </a>
   <nav class="nav-links" aria-label="Codex">
-    <a href="#/" data-nav="home">Directory</a>
-    <a href="#/create" data-nav="create">Create New Hero</a>
-    <a href="#/taxonomy" data-nav="taxonomy">Tags</a>
+    <a href="#/" data-nav="heroes">Heroes</a>
+    <a href="#/taxonomy" data-nav="tags">Tags</a>
     <a href="#/setup" data-nav="setup">Setup</a>
-    <span class="soon" title="Held until this layout is approved">Systems</span>
+    <span class="soon" data-nav="systems" title="Held until this layout is approved">Systems</span>
   </nav>
   <div class="nav-actions">
     <button type="button" class="btn tiny ghost" data-export title="Download a JSON copy of the data folder">Backup</button>
@@ -61,6 +67,9 @@
   </form>
 </header>
 
+<div class="codex-shell">
+<aside class="page-tree" data-page-tree aria-label="Pages in this section"></aside>
+<div class="codex-main">
 <div class="readonly-banner" data-readonly-banner role="status" hidden>
   <strong>Read-only copy.</strong>
   Saving needs the local codex server. Close this page, double-click <b>Open codex.bat</b> in the AOS wiki folder
@@ -73,6 +82,8 @@
     <span>Opening the codex…</span>
   </div>
 </main>
+</div>
+</div>
 
 <template id="tpl-hero">
   <div class="wrap">

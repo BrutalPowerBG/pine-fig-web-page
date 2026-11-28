@@ -160,6 +160,7 @@
   const READONLY_ROUTES = ["create", "edit"];
 
   async function renderRoute(route, view) {
+    if (Codex.ui.syncPageTree) await Codex.ui.syncPageTree(route);
     if (READONLY_ROUTES.indexOf(route.name) !== -1 && !Codex.store.canWrite()) {
       view.innerHTML = '<section class="page-block wrap"><div class="empty-state"><h2>Editing is off in this copy</h2>' +
         "<p>Open the wiki with <b>Open codex.bat</b> in the AOS wiki folder (or <code>python server.py</code>) to create or edit heroes.</p>" +
