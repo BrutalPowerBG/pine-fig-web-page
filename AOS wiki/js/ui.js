@@ -137,7 +137,7 @@
   function sectionName(routeName) {
     if (routeName === "taxonomy" || routeName === "tags") return "tags";
     if (routeName === "setup") return "setup";
-    if (routeName === "systems") return "systems";
+    if (routeName === "systems" || routeName === "gdd") return "systems";
     return "heroes";
   }
 
@@ -153,6 +153,8 @@
     if (!route) return "heroes";
     if (route.name === "taxonomy") return "tags";
     if (route.name === "setup") return "setup";
+    if (route.name === "systems") return "systems";
+    if (route.name === "gdd") return "gdd";
     if (route.name === "create") return "create";
     if (route.name === "hero" || route.name === "edit" || route.name === "history" || route.name === "version") {
       return "hero:" + route.id;
@@ -160,15 +162,19 @@
     return "heroes";
   }
 
-  function treeLink(href, label, id, currentId, child) {
+  function treeLink(href, label, id, currentId, child, create) {
     const current = id === currentId;
-    return '<li class="' + (child ? "is-child" : "is-root") + '">' +
-      '<a href="' + href + '"' + (current ? ' aria-current="page"' : "") + ">" +
-      Codex.schema.escapeHtml(label) + "</a></li>";
+    const esc = Codex.schema.escapeHtml;
+    const liClass = (child ? "is-child" : "is-root") + (create ? " is-create" : "");
+    const text = create
+      ? '<span class="page-tree-create-plus" aria-hidden="true">+</span><span>' + esc(label) + "</span>"
+      : esc(label);
+    return '<li class="' + liClass + '">' +
+      '<a href="' + href + '"' + (current ? ' aria-current="page"' : "") + ">" + text + "</a></li>";
   }
 
-  // Left page tree for the section selected in the top bar. The section's
-  // own page is the first item — for Heroes that page and the section are the same.
+  // Left page tree for the section selected in the top bar. Under Directory,
+  // the first item is the Heroes subsection; other sections use one root link.
   async function syncPageTree(route) {
     navCurrent(route && route.name);
     const aside = document.querySelector("[data-page-tree]");
@@ -181,6 +187,9 @@
       items = treeLink("#/taxonomy", "Tags", "tags", current, false);
     } else if (section === "setup") {
       items = treeLink("#/setup", "Setup", "setup", current, false);
+    } else if (section === "systems") {
+      items = treeLink("#/systems", "Systems", "systems", current, false) +
+        treeLink("#/systems/one-page-gdd", "One Page Game Design Document", "gdd", current, true);
     } else {
       let heroes = [];
       try { heroes = await Codex.store.listHeroes(); } catch (err) { heroes = []; }
@@ -189,9 +198,10 @@
         heroes.map(function (hero) {
           return treeLink("#/hero/" + encodeURIComponent(hero.id), hero.name || "Untitled hero", "hero:" + hero.id, current, true);
         }).join("") +
-        treeLink("#/create", "Create new hero", "create", current, true);
+        treeLink("#/create", "Create new hero", "create", current, true, true);
     }
-    aside.innerHTML = '<p class="page-tree-label">' + esc(section === "tags" ? "Tags" : section === "setup" ? "Setup" : "Heroes") + "</p>" +
+    const labels = { tags: "Tags", setup: "Setup", systems: "Systems", heroes: "Directory" };
+    aside.innerHTML = '<p class="page-tree-label">' + esc(labels[section] || "Directory") + "</p>" +
       '<ul class="page-tree-list">' + items + "</ul>";
   }
 

@@ -1,0 +1,140 @@
+{
+  "id": "one-page-gdd",
+  "kicker": "A Total War Saga: Pharaoh",
+  "title": "One Page Game Design Document",
+  "lede": "Project overview.",
+  "blocks": [
+    {
+      "id": "b-platform",
+      "type": "fact",
+      "label": "Platform",
+      "text": "PC, Mac, Steam and Epic"
+    },
+    {
+      "id": "b-age",
+      "type": "fact",
+      "label": "Target Age of Players",
+      "text": "14-36"
+    },
+    {
+      "id": "b-rating",
+      "type": "fact",
+      "label": "Intended Entertainment Software Rating Board",
+      "text": "16, Teen"
+    },
+    {
+      "id": "b-mx0qg1td33f5zw",
+      "type": "fact",
+      "label": "Player profile:",
+      "text": "Fans of tactical strategy, chess, competitive board games, fantasy worlds and games with a high skill ceiling."
+    },
+    {
+      "id": "b-summary",
+      "type": "title",
+      "text": "Game Summary"
+    },
+    {
+      "id": "b-mx0qhoe910cey8",
+      "type": "paragraph",
+      "text": "Across the boundless realms of the **Supernal**, beings of immeasurable power wage an eternal war for supremacy. The great supernals, wielders of extraordinary energies, summon the spirits of fallen warriors, beasts and ancient beings, restoring them to flesh in the likeness of their perfected forms. The  nature and might of each summoned entity are shaped by the power of its master, but even more by the strength of their spirit."
+    },
+    {
+      "id": "b-mx0qhoe944kkqn",
+      "type": "paragraph",
+      "text": "From forgotten battlefields to worlds beyond mortal comprehension, armies rise anew, champions clash and entire realms are caught in the struggle between the mighty. In this war beyond the stars, only those who master the forces of the Supernal shall endure."
+    },
+    {
+      "id": "b-outline",
+      "type": "title",
+      "text": "Game Outline"
+    },
+    {
+      "id": "b-mx0qhoea7qk9kz",
+      "type": "paragraph",
+      "text": "This is a turn-based fantasy strategy game set across the boundless realms of the Supernal, an ancient and mysterious existence shaped by primordial forces, forgotten histories and powers beyond mortal comprehension. Players take the role of Supernals, immensely powerful beings capable of commanding legions of warriors, mythical beasts and supernatural entities."
+    },
+    {
+      "id": "b-mx0qhoeafvly0q",
+      "type": "paragraph",
+      "text": "Each entity belongs to a distinct Tier, representing its power and the amount of energy required to wield it. Every turn, players must decide how best to distribute their available energy among the pieces already on the battlefield: channel their power into several lower-tier entities to execute multiple actions, or concentrate their energy on a single high-tier champion to unleash its full potential. Every choice carries strategic consequences, making energy management, unit composition and tactical foresight essential to victory."
+    },
+    {
+      "id": "b-mx0qhoea84hjru",
+      "type": "paragraph",
+      "text": "**Master your dominion.** Harness primordial energies, uncover forgotten powers and command beings drawn from the deepest reaches of existence."
+    },
+    {
+      "id": "b-mx0qhoeag4w73a",
+      "type": "paragraph",
+      "text": "**Forge your strategy.** Direct numerous lower-tier warriors across the battlefield, or concentrate your energy on fewer, more formidable entities of higher Tiers."
+    },
+    {
+      "id": "b-mx0qhoea2lhty0",
+      "type": "paragraph",
+      "text": "**Command the extraordinary.** Lead an array of champions, mythical beasts and supernatural beings, each with distinct characteristics, abilities and battlefield roles."
+    },
+    {
+      "id": "b-mx0qhoeagujx6g",
+      "type": "paragraph",
+      "text": "**Foresee. Outwit. Overwhelm.** Read your enemy before they make their move. Anticipate their every intention, exploit their every weakness and punish their every mistake. Stay several moves ahead, command the battlefield and make your superiority absolute."
+    },
+    {
+      "id": "b-mx0qhoea23w7fz",
+      "type": "paragraph",
+      "text": "**Pursue supremacy.** Master ancient rituals, manage your energy and devise ingenious strategies to overcome even the mightiest of adversaries."
+    },
+    {
+      "id": "b-mx0qhoeanoblcd",
+      "type": "paragraph",
+      "text": "**Remember —** true power is not measured by the strength of a single champion, but by how wisely you command the forces at your disposal."
+    },
+    {
+      "id": "b-mx0qaxdxxamjod",
+      "type": "title",
+      "text": "Unique Selling Points"
+    },
+    {
+      "id": "b-mx0qhoear0u7hj",
+      "type": "paragraph",
+      "text": "**(ordered by priority)**"
+    },
+    {
+      "id": "b-mx0qhoeaoz15lm",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Turn-Based Tactical Strategy",
+        "Tier-Based Units & Energy Management",
+        "Foresight, Prediction & Mind Games",
+        "Stealth & Concealed Actions",
+        "Supernal Powers & Unique Abilities",
+        "Diverse Champions, Beasts & Entities",
+        "Strategic Positioning & Tactical Synergies",
+        "Upgrades & Fusion",
+        "Ancient Mystical World & Cosmic Fantasy",
+        "Pursuit of Supremacy"
+      ]
+    },
+    {
+      "id": "b-competitors",
+      "type": "title",
+      "text": "Competitive Products"
+    },
+    {
+      "id": "b-mx0qhoea9oupw5",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Chess Evolved",
+        "Heroes of Might and Magic III",
+        "Chess Arena",
+        "Duelyst",
+        "Into the Breach",
+        "Hero Academy",
+        "Auto Chess",
+        "Songs of Conquest",
+        "The Last Spell"
+      ]
+    }
+  ]
+}

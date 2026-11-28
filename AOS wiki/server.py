@@ -33,6 +33,7 @@ ALLOWED = re.compile(
     r"|^data/history/[A-Za-z0-9][A-Za-z0-9_-]{0,80}\.json$"
     r"|^data/history/[A-Za-z0-9][A-Za-z0-9_-]{0,80}/[0-9]+\.json$"
     r"|^data/images/[A-Za-z0-9][A-Za-z0-9_-]{0,80}\.(png|jpg|jpeg|webp|gif|svg)$"
+    r"|^data/documents/[A-Za-z0-9][A-Za-z0-9_-]{0,80}\.json$"
 )
 
 

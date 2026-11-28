@@ -45,6 +45,7 @@
     cache.settings = null;
     cache.setup = null;
     cache.heroes = {};
+    cache.documents = {};
   }
 
   function bundled(path) {
@@ -181,6 +182,24 @@
     cache.setup = Codex.schema.applySetup(clean);
     cache.setupStored = true;
     return Codex.schema.clone(clean);
+  }
+
+  async function readDocument(id) {
+    safeId(id);
+    if (!cache.documents) cache.documents = {};
+    if (!cache.documents[id]) {
+      const data = await readJson("data/documents/" + id + ".json", null);
+      if (data) cache.documents[id] = data;
+    }
+    return cache.documents[id] ? Codex.schema.clone(cache.documents[id]) : null;
+  }
+
+  async function writeDocument(doc) {
+    safeId(doc.id);
+    await commit({ files: [{ path: "data/documents/" + doc.id + ".json", json: doc }] });
+    if (!cache.documents) cache.documents = {};
+    cache.documents[doc.id] = Codex.schema.clone(doc);
+    return Codex.schema.clone(doc);
   }
 
   async function getMeta(key) {
@@ -648,6 +667,8 @@
     listTaxonomy: listTaxonomy,
     readSetup: readSetup,
     writeSetup: writeSetup,
+    readDocument: readDocument,
+    writeDocument: writeDocument,
     hasStoredSetup: hasStoredSetup,
     writeTaxonomy: writeTaxonomy,
     saveTaxonomyItem: saveTaxonomyItem,

@@ -14,6 +14,10 @@
     if (parts[0] === "create") return { name: "create", parts: parts, query: query };
     if (parts[0] === "taxonomy") return { name: "taxonomy", parts: parts, query: query };
     if (parts[0] === "setup") return { name: "setup", parts: parts, query: query };
+    if (parts[0] === "systems") {
+      if (parts[1] === "one-page-gdd") return { name: "gdd", parts: parts, query: query };
+      return { name: "systems", parts: parts, query: query };
+    }
     if (parts[0] === "search") return { name: "search", parts: parts, query: query };
     if (parts[0] === "hero" && parts[1]) {
       if (parts[2] === "edit") return { name: "edit", id: parts[1], parts: parts, query: query };
@@ -151,7 +155,10 @@
       view.classList.remove("is-loading");
       view.removeAttribute("aria-busy");
       // An ability link scrolls itself to the Abilities section.
-      if (!(navigating && route.abilityId)) restoreScroll(targetY);
+      if (route.query && route.query.at) {
+        const target = document.getElementById("doc-" + route.query.at);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (!(navigating && route.abilityId)) restoreScroll(targetY);
       scroll.settling = false;
       rememberScroll();
     }
@@ -200,6 +207,18 @@
         Codex.ui.navCurrent("setup");
         document.title = "Setup — Allure of the Supernal Codex";
         await Codex.setupPage.render(view, await Codex.store.listTaxonomy());
+        return;
+      }
+      if (route.name === "systems") {
+        Codex.ui.navCurrent("systems");
+        document.title = "Systems — Allure of the Supernal Codex";
+        Codex.gdd.renderHome(view);
+        return;
+      }
+      if (route.name === "gdd") {
+        Codex.ui.navCurrent("systems");
+        document.title = "One Page Game Design Document — Allure of the Supernal Codex";
+        await Codex.gdd.render(view, route);
         return;
       }
       if (route.name === "search") {

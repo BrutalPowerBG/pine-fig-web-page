@@ -34,10 +34,10 @@ html:not([data-theme]) .theme-toggle .icon-moon { display: block; }
   }
 }
 
-/* Wiki: sits just above the bottom-left corner ornament, and rides up with it. */
+/* Wiki: sits just above the bottom-right corner ornament, and rides up with it. */
 .theme-toggle-float {
   position: fixed;
-  left: 22px;
+  right: 22px;
   bottom: 126px;
   z-index: 6;
   background: rgba(7, 6, 12, 0.78);
