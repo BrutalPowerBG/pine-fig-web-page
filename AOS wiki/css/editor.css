@@ -7,7 +7,8 @@
 }
 
 .ability-dock {
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  justify-content: start;
 }
 
 /* Fills the screen so the footer stays at the bottom while a page loads. */
@@ -130,6 +131,28 @@ input[type="checkbox"] {
   align-items: center;
   gap: 8px;
 }
+/* Read-only copy (no local server): explain once at the top and hide every way into editing. */
+.readonly-banner {
+  position: relative;
+  z-index: 2;
+  margin: 14px auto 0;
+  width: min(1180px, calc(100% - 64px));
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--ember);
+  background: rgba(255, 115, 64, 0.1);
+  color: var(--cream-dim);
+  font-size: 14px;
+}
+.readonly-banner strong { color: #ffd0bf; margin-right: 4px; }
+.readonly-banner code { font-size: 13px; }
+.is-readonly a[href="#/create"],
+.is-readonly a[href$="/edit"],
+.is-readonly [data-import],
+.is-readonly [data-restore-now],
+.is-readonly [data-add-tax],
+.is-readonly [data-rename],
+.is-readonly [data-delete-tax] { display: none; }
 .persist-note {
   display: none;
 }

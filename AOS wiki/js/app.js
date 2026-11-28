@@ -5,6 +5,12 @@
     const view = document.getElementById("view");
     try {
       await Codex.store.open();
+      // Opened from the folder or another server: say so up front and hide editing, so work isn't lost at Save.
+      if (!Codex.store.canWrite()) {
+        document.body.classList.add("is-readonly");
+        const banner = document.querySelector("[data-readonly-banner]");
+        if (banner) banner.hidden = false;
+      }
       await Codex.seed.run();
       await Codex.ui.bindChrome();
       Codex.search.bindNav();

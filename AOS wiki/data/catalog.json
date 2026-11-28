@@ -1,10 +1,72 @@
 [
   {
+    "id": "red-knight",
+    "name": "Red Knight",
+    "epithet": "",
+    "productionStateId": "state-concept",
+    "tierId": "tier-2",
+    "allegianceId": "",
+    "roleIds": [],
+    "tagIds": [],
+    "stats": [
+      {
+        "id": "HP",
+        "value": "20"
+      },
+      {
+        "id": "HPR",
+        "value": "2"
+      },
+      {
+        "id": "AD",
+        "value": "7"
+      },
+      {
+        "id": "ATR",
+        "value": "1"
+      },
+      {
+        "id": "ARM",
+        "value": "3"
+      },
+      {
+        "id": "CRIT",
+        "value": "10%"
+      }
+    ],
+    "artwork": {
+      "kind": "path",
+      "value": "data/images/img-mvmf7tnwnw386p.jpg"
+    },
+    "updatedAt": "2026-10-24T13:15:12.205Z",
+    "createdAt": "2026-10-24T13:02:00.000Z",
+    "currentVersion": "0.3",
+    "versionTenths": 3,
+    "abilities": [
+      {
+        "id": "rk-a1",
+        "name": "Stand Your Ground",
+        "tagIds": [
+          "tag-damage"
+        ]
+      },
+      {
+        "id": "rk-a2",
+        "name": "Taunt",
+        "tagIds": [
+          "tag-control"
+        ]
+      }
+    ],
+    "related": []
+  },
+  {
     "id": "sample-hero-01",
     "name": "Sample Hero",
     "epithet": "Design Exemplar",
     "productionStateId": "state-draft",
     "tierId": "tier-3",
+    "allegianceId": "",
     "roleIds": [
       "role-vanguard",
       "role-controller"
@@ -38,12 +100,12 @@
     ],
     "artwork": {
       "kind": "path",
-      "value": "images/heroes/sample-hero-01.jpg"
+      "value": "data/images/img-mvmfde55y6cj7p.jpg"
     },
-    "updatedAt": "2026-10-22T14:24:25.058Z",
+    "updatedAt": "2026-10-24T13:18:57.897Z",
     "createdAt": "2026-10-22T14:24:25.046Z",
-    "currentVersion": "0.1",
-    "versionTenths": 1,
+    "currentVersion": "0.2",
+    "versionTenths": 2,
     "abilities": [
       {
         "id": "a1",
@@ -100,7 +162,6 @@
         "note": "Sample battlefield name used only to show a cross-link.",
         "type": "Map"
       }
-    ],
-    "allegianceId": ""
+    ]
   }
 ]

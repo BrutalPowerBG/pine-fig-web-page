@@ -8,6 +8,7 @@ posts here. Bind is localhost only.
 
     python server.py
     python server.py 8765
+    python server.py --open      (also opens the wiki in the browser; used by Open codex.bat)
 """
 from __future__ import annotations
 
@@ -17,6 +18,7 @@ import json
 import os
 import re
 import sys
+import webbrowser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import quote, urlsplit
 
@@ -178,15 +180,33 @@ def write_bundle() -> None:
     os.replace(tmp, path)
 
 
+class CodexServer(ThreadingHTTPServer):
+    # On Windows, address reuse lets a second server bind the same port and requests
+    # split between them. Keep the port exclusive so a second launch is detected.
+    allow_reuse_address = os.name != "nt"
+
+
 def main() -> None:
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
+    args = [arg for arg in sys.argv[1:] if arg != "--open"]
+    open_browser = "--open" in sys.argv[1:]
+    port = int(args[0]) if args else 8765
+    wiki_url = "http://127.0.0.1:%s/%s/" % (port, quote(os.path.basename(ROOT)))
     write_bundle()
     handler = functools.partial(CodexHandler, directory=SITE)
-    server = ThreadingHTTPServer(("127.0.0.1", port), handler)
-    wiki = quote(os.path.basename(ROOT))
-    print("Codex server at http://127.0.0.1:%s/%s/" % (port, wiki), flush=True)
+    try:
+        server = CodexServer(("127.0.0.1", port), handler)
+    except OSError:
+        # Most often the codex is already running in another window; reuse it.
+        print("Port %s is busy, so the codex is probably already running." % port, flush=True)
+        if open_browser:
+            webbrowser.open(wiki_url)
+        return
+    print("Codex server at %s" % wiki_url, flush=True)
     print("Studio page at http://127.0.0.1:%s/" % port, flush=True)
     print("Design files are written under %s" % DATA, flush=True)
+    print("Keep this window open while you edit. Close it (or press Ctrl+C) to stop.", flush=True)
+    if open_browser:
+        webbrowser.open(wiki_url)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

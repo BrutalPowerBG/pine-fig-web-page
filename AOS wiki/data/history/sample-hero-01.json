@@ -1,6 +1,38 @@
 [
   {
     "heroId": "sample-hero-01",
+    "versionTenths": 2,
+    "versionLabel": "0.2",
+    "timestamp": "2026-10-24T13:18:57.897Z",
+    "productionStateId": "state-draft",
+    "summary": "Hero Information Changed — artwork: images/heroes/sample-hero-01.jpg → data/images/img-mvmfde55y6cj7p.jpg",
+    "summaryLines": [
+      "Hero Information Changed — artwork: images/heroes/sample-hero-01.jpg → data/images/img-mvmfde55y6cj7p.jpg"
+    ],
+    "changeGroups": [
+      {
+        "type": "heroInfo",
+        "title": "Hero Information Changed",
+        "changes": [
+          {
+            "field": "artwork",
+            "prev": "images/heroes/sample-hero-01.jpg",
+            "next": "data/images/img-mvmfde55y6cj7p.jpg",
+            "prevImage": {
+              "kind": "path",
+              "value": "images/heroes/sample-hero-01.jpg"
+            },
+            "nextImage": {
+              "kind": "path",
+              "value": "data/images/img-mvmfde55y6cj7p.jpg"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "heroId": "sample-hero-01",
     "versionTenths": 1,
     "versionLabel": "0.1",
     "timestamp": "2026-10-22T14:24:25.058Z",

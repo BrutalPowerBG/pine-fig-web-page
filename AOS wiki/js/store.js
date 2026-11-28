@@ -73,7 +73,7 @@
 
   async function commit(payload) {
     if (!state.writable) {
-      throw new Error("This copy cannot write the data folder. From the AOS wiki folder, run python server.py and use the page that command is serving.");
+      throw new Error("This copy is read-only. Double-click Open codex.bat in the AOS wiki folder (or run python server.py there) and save from the page it opens.");
     }
     const res = await fetch("/__codex/commit", {
       method: "POST",

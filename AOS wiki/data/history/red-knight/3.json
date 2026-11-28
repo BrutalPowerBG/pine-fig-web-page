@@ -1,0 +1,170 @@
+{
+  "heroId": "red-knight",
+  "versionTenths": 3,
+  "hero": {
+    "id": "red-knight",
+    "name": "Red Knight",
+    "epithet": "",
+    "code": "RK-01",
+    "summary": "A close-range sentinel. Adjacent attackers take retaliation with on-hit effects. Taunt forces nearby enemies to strike him; if he lives, he restores to full health.",
+    "phase": "",
+    "contentStatus": "",
+    "productionStateId": "state-concept",
+    "tierId": "tier-2",
+    "allegianceId": "",
+    "roleIds": [],
+    "tagIds": [],
+    "artwork": {
+      "kind": "path",
+      "value": "data/images/img-mvmf7tnwnw386p.jpg"
+    },
+    "stats": [
+      {
+        "id": "HP",
+        "value": "20"
+      },
+      {
+        "id": "HPR",
+        "value": "2"
+      },
+      {
+        "id": "AD",
+        "value": "7"
+      },
+      {
+        "id": "ATR",
+        "value": "1"
+      },
+      {
+        "id": "ARM",
+        "value": "3"
+      },
+      {
+        "id": "CRIT",
+        "value": "10%"
+      }
+    ],
+    "movement": {
+      "squares": [
+        {
+          "row": 1,
+          "col": 3
+        },
+        {
+          "row": 4,
+          "col": 2
+        },
+        {
+          "row": 2,
+          "col": 2
+        },
+        {
+          "row": 3,
+          "col": 2
+        },
+        {
+          "row": 2,
+          "col": 3
+        },
+        {
+          "row": 2,
+          "col": 4
+        },
+        {
+          "row": 3,
+          "col": 4
+        },
+        {
+          "row": 4,
+          "col": 4
+        },
+        {
+          "row": 4,
+          "col": 3
+        }
+      ],
+      "intermediateMustBeEmpty": true,
+      "directions": [
+        "orthogonal",
+        "diagonal"
+      ],
+      "conditions": []
+    },
+    "abilities": [
+      {
+        "id": "rk-a1",
+        "slot": "1",
+        "name": "Stand Your Ground",
+        "kind": "passive",
+        "tagIds": [
+          "tag-damage"
+        ],
+        "image": {
+          "kind": "svg",
+          "value": "<svg viewBox=\"0 0 64 64\" fill=\"none\" aria-hidden=\"true\"><path d=\"M32 8l20 8v16c0 14-9 22-20 26C21 54 12 46 12 32V16z\" stroke=\"#f0c67a\" stroke-width=\"2.4\"/><path d=\"M32 18v22\" stroke=\"#ff7340\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M22 32h20\" stroke=\"#f6f0e6\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>"
+        },
+        "cooldown": "—",
+        "cost": "None",
+        "range": "Adjacent",
+        "summary": "Whenever the Red Knight is attacked from an adjacent tile, the enemy receives retaliation, applying on-hit effects.",
+        "lore": "",
+        "effects": [
+          "Triggers when the Red Knight is attacked from an adjacent tile.",
+          "The attacker receives retaliation.",
+          "Retaliation applies on-hit effects."
+        ],
+        "upgrades": [],
+        "interactions": [],
+        "damage": "",
+        "healing": "",
+        "scaling": "",
+        "duration": "",
+        "charges": "",
+        "aoe": "",
+        "statusEffects": [],
+        "variants": [],
+        "linkedEntryIds": []
+      },
+      {
+        "id": "rk-a2",
+        "slot": "2",
+        "name": "Taunt",
+        "kind": "active",
+        "tagIds": [
+          "tag-control"
+        ],
+        "image": {
+          "kind": "svg",
+          "value": "<svg viewBox=\"0 0 64 64\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"32\" cy=\"32\" r=\"10\" fill=\"#ff7340\"/><path d=\"M32 8v6M32 50v6M8 32h6M50 32h6M14 14l5 5M45 45l5 5M14 50l5-5M45 19l5-5\" stroke=\"#f0c67a\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg>"
+        },
+        "cooldown": "8",
+        "cost": "None",
+        "range": "1 tile",
+        "summary": "All enemy units within 1 range attack the Red Knight and are stunned for the next turn. After the attacks, if he survives, the knight restores his health to max.",
+        "lore": "",
+        "effects": [
+          "All enemy units within 1 range are forced to attack the Red Knight.",
+          "Those enemies are stunned for the next turn.",
+          "If the Red Knight survives those attacks, his health is restored to max."
+        ],
+        "upgrades": [],
+        "interactions": [],
+        "damage": "",
+        "healing": "",
+        "scaling": "",
+        "duration": "",
+        "charges": "",
+        "aoe": "",
+        "statusEffects": [],
+        "variants": [],
+        "linkedEntryIds": []
+      }
+    ],
+    "lore": [],
+    "related": [],
+    "versionTenths": 3,
+    "currentVersion": "0.3",
+    "createdAt": "2026-10-24T13:02:00.000Z",
+    "updatedAt": "2026-10-24T13:15:12.205Z"
+  }
+}

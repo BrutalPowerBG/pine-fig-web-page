@@ -8,6 +8,7 @@
   "contentStatus": "sample",
   "productionStateId": "state-draft",
   "tierId": "tier-3",
+  "allegianceId": "",
   "roleIds": [
     "role-vanguard",
     "role-controller"
@@ -15,7 +16,7 @@
   "tagIds": [],
   "artwork": {
     "kind": "path",
-    "value": "images/heroes/sample-hero-01.jpg"
+    "value": "data/images/img-mvmfde55y6cj7p.jpg"
   },
   "stats": [
     {
@@ -324,9 +325,8 @@
       "type": "Map"
     }
   ],
-  "versionTenths": 1,
-  "currentVersion": "0.1",
+  "versionTenths": 2,
+  "currentVersion": "0.2",
   "createdAt": "2026-10-22T14:24:25.046Z",
-  "updatedAt": "2026-10-22T14:24:25.058Z",
-  "allegianceId": ""
+  "updatedAt": "2026-10-24T13:18:57.897Z"
 }
