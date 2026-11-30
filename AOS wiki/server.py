@@ -28,7 +28,7 @@ DATA = os.path.join(ROOT, "data")
 MAX_BODY = 40 * 1024 * 1024
 
 ALLOWED = re.compile(
-    r"^data/(catalog|taxonomy|settings|setup)\.json$"
+    r"^data/(catalog|taxonomy|settings|setup|documents-index)\.json$"
     r"|^data/heroes/[A-Za-z0-9][A-Za-z0-9_-]{0,80}\.json$"
     r"|^data/history/[A-Za-z0-9][A-Za-z0-9_-]{0,80}\.json$"
     r"|^data/history/[A-Za-z0-9][A-Za-z0-9_-]{0,80}/[0-9]+\.json$"

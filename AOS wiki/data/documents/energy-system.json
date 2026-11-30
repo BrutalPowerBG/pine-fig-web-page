@@ -1,0 +1,152 @@
+{
+  "id": "energy-system",
+  "kicker": "​ALLURE OF THE SUPERNAL",
+  "title": "Energy System",
+  "lede": "",
+  "blocks": [
+    {
+      "id": "en-rule",
+      "type": "title",
+      "text": "Overview"
+    },
+    {
+      "id": "b-mx3ikpnwh9hvin",
+      "type": "paragraph",
+      "text": "~~A short description that answers the following questions:~~"
+    },
+    {
+      "id": "b-mx3ikpnw0zp47n",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "~~What is the feature?~~",
+        "~~What does it add to the game?~~",
+        "~~Why is the feature important?~~",
+        "~~What flavor are we representing?~~",
+        "~~What issue that the game currently has are we solving? (the answer can be “none”, but it has to be considered)~~",
+        "~~How is the feature related to the game pillars for the project?~~"
+      ]
+    },
+    {
+      "id": "b-mx3ikpnwbdks5i",
+      "type": "paragraph",
+      "text": "The most fundamental system in the game. Energy determines how powerful the piece you move can be (depending on the tier of the unit), and how many pieces you can move at the same time."
+    },
+    {
+      "id": "b-mx3ikpnw4wko41",
+      "type": "paragraph",
+      "text": "Moving a piece costs energy equal to its tier."
+    },
+    {
+      "id": "b-mx3ikpnw9359q8",
+      "type": "paragraph",
+      "text": "**Example: **With 5 energy you can move 1 tier 5 piece, or 5 tier 1 pieces."
+    },
+    {
+      "id": "b-mx3ikpnw2vnz04",
+      "type": "paragraph",
+      "text": "The unused energy cannot be accumulated through turns."
+    },
+    {
+      "id": "b-mx3ikpnwzmo896",
+      "type": "paragraph",
+      "text": "All the max energy supply is regenerated at the beginning of each turn."
+    },
+    {
+      "id": "b-mx3ikpnwiqr3aw",
+      "type": "paragraph",
+      "text": "**Note:** Certain units can break this rule and make you overload your energy for the next turn."
+    },
+    {
+      "id": "b-mx3ikpnwpbx1p5",
+      "type": "paragraph",
+      "text": "**Note: **Some units can help you store and gain energy temporarily when certain conditions are met."
+    },
+    {
+      "id": "en-choice",
+      "type": "title",
+      "text": "How players spend it"
+    },
+    {
+      "id": "b-mx3ikpnw5uoe3k",
+      "type": "paragraph",
+      "text": "Players decide how much of their available energy to use on the board, and when. This allocation is crucial to each turn and to the entire strategy a player uses."
+    },
+    {
+      "id": "en-open",
+      "type": "title",
+      "text": "Opening balance"
+    },
+    {
+      "id": "b-mx3ikpnw2kz4ti",
+      "type": "paragraph",
+      "text": "Each player starts with 1 energy, so the game is balanced. Someone still has the first turn. The schedule does not simply add 1 energy on every later turn. It gives an advantage to each player in turn, and it keeps the balance."
+    },
+    {
+      "id": "b-mx3ikpnw5b7j86",
+      "type": "paragraph",
+      "text": "The first player starts. The second player reaches 2 energy first. After that, the first player reaches 3 energy first. Each player gets the chance, and the incentive, to play with the unit of the corresponding tier."
+    },
+    {
+      "id": "en-table",
+      "type": "title",
+      "text": "First seven turns"
+    },
+    {
+      "id": "en-levels",
+      "type": "table",
+      "rows": [
+        [
+          "Turn",
+          "Player 1",
+          "Player 2"
+        ],
+        [
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "1",
+          "2"
+        ],
+        [
+          "3",
+          "2",
+          "2"
+        ],
+        [
+          "4",
+          "3",
+          "3"
+        ],
+        [
+          "5",
+          "3",
+          "4"
+        ],
+        [
+          "6",
+          "4",
+          "4"
+        ],
+        [
+          "7",
+          "5",
+          "5"
+        ]
+      ]
+    },
+    {
+      "id": "b-mx3ikpnw9us2y7",
+      "type": "paragraph",
+      "text": "Read each number as the energy that player has on that turn. On turn 1 both have 1, and player 1 acts first. On turn 2 player 2 already has 2, while player 1 still has 1. On turn 4 both reach 3, and player 1 acts with 3 first. On turn 5 player 2 reaches 4 first. On turn 7 both reach 5, and player 1 acts with 5 first."
+    },
+    {
+      "id": "b-mx3ikpnw16svd2",
+      "type": "paragraph",
+      "text": "After both players gain 5 energy, the max available energy per turn remains the same throughout the game. **Note: **There is a faction that can break this general rule, when some units fulfill certain conditions."
+    }
+  ]
+}

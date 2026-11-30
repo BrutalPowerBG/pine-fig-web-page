@@ -306,6 +306,10 @@ h1, h2, h3, .display {
   color: var(--cream-faint);
 }
 .page-tree-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.page-tree-list .is-draggable { cursor: grab; }
+.page-tree-list .is-draggable.is-dragging { opacity: 0.4; }
+.page-tree-list .is-drop-before { box-shadow: inset 0 2px 0 var(--gold); }
+.page-tree-list .is-drop-after { box-shadow: inset 0 -2px 0 var(--gold); }
 .page-tree-list a {
   display: block;
   padding: 7px 12px;
@@ -490,6 +494,10 @@ html[data-theme="light"] .gdd.is-editing .doc-tools { background: rgba(244, 238,
 .doc-fields { display: grid; gap: 10px; margin-bottom: 16px; }
 .doc-fields label { display: grid; gap: 4px; color: var(--cream-dim); font-size: 13px; }
 .gdd p { max-width: 72ch; color: var(--cream-dim); }
+.gdd .gdd-fade,
+.gdd .gdd-fade strong,
+.gdd .gdd-fade b { color: var(--cream-faint); }
+.gdd li:has(> .gdd-fade:only-child) { color: var(--cream-faint); }
 .gdd-note {
   margin: 0 0 8px;
   color: var(--cream-faint);
@@ -505,23 +513,66 @@ html[data-theme="light"] .gdd.is-editing .doc-tools { background: rgba(244, 238,
   gap: 12px;
   margin: 22px 0 8px;
 }
-.gdd-facts div {
+.gdd-fact {
   padding: 14px 16px;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(240, 198, 122, 0.5);
   border-radius: 14px;
   background: var(--panel);
+  box-shadow: inset 0 0 0 1px rgba(240, 198, 122, 0.45), 0 0 18px rgba(240, 198, 122, 0.12);
 }
-.gdd-facts dt {
+.gdd-fact-label {
   margin: 0 0 6px;
   color: var(--gold);
+  font-family: var(--sans);
   font-size: 12px;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.gdd-facts dd { margin: 0; color: var(--cream); font-family: var(--serif); font-size: 22px; line-height: 1.2; }
+.gdd-fact-text {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.2;
+}
 @media (max-width: 800px) {
   .gdd-facts { grid-template-columns: 1fr; }
 }
+
+.gdd-table-wrap { margin: 18px 0 8px; max-width: 720px; }
+.gdd-table-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.gdd-table-tools button {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--cream-dim);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+.gdd-table-tools button:hover { color: var(--cream); border-color: var(--gold); }
+.gdd-table { width: 100%; border-collapse: collapse; }
+.gdd-table th,
+.gdd-table td {
+  border: 1px solid rgba(240, 198, 122, 0.72);
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+  min-width: 4.5em;
+}
+.gdd-table th {
+  background: rgba(240, 198, 122, 0.14);
+  color: var(--gold);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.gdd-table td { color: var(--cream); }
 
 .page-block h1::after {
   content: "";

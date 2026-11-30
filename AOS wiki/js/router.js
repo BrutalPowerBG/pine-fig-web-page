@@ -15,7 +15,8 @@
     if (parts[0] === "taxonomy") return { name: "taxonomy", parts: parts, query: query };
     if (parts[0] === "setup") return { name: "setup", parts: parts, query: query };
     if (parts[0] === "systems") {
-      if (parts[1] === "one-page-gdd") return { name: "gdd", parts: parts, query: query };
+      if (parts[1] === "create") return { name: "docCreate", parts: parts, query: query };
+      if (parts[1]) return { name: "document", docId: decodeURIComponent(parts[1]), parts: parts, query: query };
       return { name: "systems", parts: parts, query: query };
     }
     if (parts[0] === "search") return { name: "search", parts: parts, query: query };
@@ -164,13 +165,13 @@
     }
   }
 
-  const READONLY_ROUTES = ["create", "edit"];
+  const READONLY_ROUTES = ["create", "edit", "docCreate"];
 
   async function renderRoute(route, view) {
     if (Codex.ui.syncPageTree) await Codex.ui.syncPageTree(route);
     if (READONLY_ROUTES.indexOf(route.name) !== -1 && !Codex.store.canWrite()) {
       view.innerHTML = '<section class="page-block wrap"><div class="empty-state"><h2>Editing is off in this copy</h2>' +
-        "<p>Open the wiki with <b>Open codex.bat</b> in the AOS wiki folder (or <code>python server.py</code>) to create or edit heroes.</p>" +
+        "<p>Open the wiki with <b>Open codex.bat</b> in the AOS wiki folder (or <code>python server.py</code>) to create or edit.</p>" +
         '<a class="btn" href="#/">Back to directory</a></div></section>';
       return;
     }
@@ -212,12 +213,17 @@
       if (route.name === "systems") {
         Codex.ui.navCurrent("systems");
         document.title = "Systems — Allure of the Supernal Codex";
-        Codex.gdd.renderHome(view);
+        await Codex.gdd.renderHome(view);
         return;
       }
-      if (route.name === "gdd") {
+      if (route.name === "docCreate") {
         Codex.ui.navCurrent("systems");
-        document.title = "One Page Game Design Document — Allure of the Supernal Codex";
+        document.title = "Create New Page — Allure of the Supernal Codex";
+        Codex.gdd.renderCreate(view);
+        return;
+      }
+      if (route.name === "document") {
+        Codex.ui.navCurrent("systems");
         await Codex.gdd.render(view, route);
         return;
       }

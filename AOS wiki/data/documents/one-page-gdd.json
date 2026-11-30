@@ -1,6 +1,6 @@
 {
   "id": "one-page-gdd",
-  "kicker": "A Total War Saga: Pharaoh",
+  "kicker": "ALLURE OF THE SUPERNAL",
   "title": "One Page Game Design Document",
   "lede": "Project overview.",
   "blocks": [
@@ -34,12 +34,12 @@
       "text": "Game Summary"
     },
     {
-      "id": "b-mx0qhoe910cey8",
+      "id": "b-mx3pxad8gas845",
       "type": "paragraph",
       "text": "Across the boundless realms of the **Supernal**, beings of immeasurable power wage an eternal war for supremacy. The great supernals, wielders of extraordinary energies, summon the spirits of fallen warriors, beasts and ancient beings, restoring them to flesh in the likeness of their perfected forms. The  nature and might of each summoned entity are shaped by the power of its master, but even more by the strength of their spirit."
     },
     {
-      "id": "b-mx0qhoe944kkqn",
+      "id": "b-mx3pxad8co00ql",
       "type": "paragraph",
       "text": "From forgotten battlefields to worlds beyond mortal comprehension, armies rise anew, champions clash and entire realms are caught in the struggle between the mighty. In this war beyond the stars, only those who master the forces of the Supernal shall endure."
     },
@@ -49,42 +49,42 @@
       "text": "Game Outline"
     },
     {
-      "id": "b-mx0qhoea7qk9kz",
+      "id": "b-mx3pxad83k4g8i",
       "type": "paragraph",
       "text": "This is a turn-based fantasy strategy game set across the boundless realms of the Supernal, an ancient and mysterious existence shaped by primordial forces, forgotten histories and powers beyond mortal comprehension. Players take the role of Supernals, immensely powerful beings capable of commanding legions of warriors, mythical beasts and supernatural entities."
     },
     {
-      "id": "b-mx0qhoeafvly0q",
+      "id": "b-mx3pxad8wz475k",
       "type": "paragraph",
       "text": "Each entity belongs to a distinct Tier, representing its power and the amount of energy required to wield it. Every turn, players must decide how best to distribute their available energy among the pieces already on the battlefield: channel their power into several lower-tier entities to execute multiple actions, or concentrate their energy on a single high-tier champion to unleash its full potential. Every choice carries strategic consequences, making energy management, unit composition and tactical foresight essential to victory."
     },
     {
-      "id": "b-mx0qhoea84hjru",
+      "id": "b-mx3pxad8o2le0v",
       "type": "paragraph",
       "text": "**Master your dominion.** Harness primordial energies, uncover forgotten powers and command beings drawn from the deepest reaches of existence."
     },
     {
-      "id": "b-mx0qhoeag4w73a",
+      "id": "b-mx3pxad8bcumct",
       "type": "paragraph",
       "text": "**Forge your strategy.** Direct numerous lower-tier warriors across the battlefield, or concentrate your energy on fewer, more formidable entities of higher Tiers."
     },
     {
-      "id": "b-mx0qhoea2lhty0",
+      "id": "b-mx3pxad89x9owb",
       "type": "paragraph",
       "text": "**Command the extraordinary.** Lead an array of champions, mythical beasts and supernatural beings, each with distinct characteristics, abilities and battlefield roles."
     },
     {
-      "id": "b-mx0qhoeagujx6g",
+      "id": "b-mx3pxad8tim1st",
       "type": "paragraph",
       "text": "**Foresee. Outwit. Overwhelm.** Read your enemy before they make their move. Anticipate their every intention, exploit their every weakness and punish their every mistake. Stay several moves ahead, command the battlefield and make your superiority absolute."
     },
     {
-      "id": "b-mx0qhoea23w7fz",
+      "id": "b-mx3pxad9voaszm",
       "type": "paragraph",
       "text": "**Pursue supremacy.** Master ancient rituals, manage your energy and devise ingenious strategies to overcome even the mightiest of adversaries."
     },
     {
-      "id": "b-mx0qhoeanoblcd",
+      "id": "b-mx3pxad9b4o63z",
       "type": "paragraph",
       "text": "**Remember —** true power is not measured by the strength of a single champion, but by how wisely you command the forces at your disposal."
     },
@@ -94,12 +94,12 @@
       "text": "Unique Selling Points"
     },
     {
-      "id": "b-mx0qhoear0u7hj",
+      "id": "b-mx3pxad9rxyw1s",
       "type": "paragraph",
       "text": "**(ordered by priority)**"
     },
     {
-      "id": "b-mx0qhoeaoz15lm",
+      "id": "b-mx3pxad99y9agy",
       "type": "list",
       "ordered": false,
       "items": [
@@ -121,7 +121,7 @@
       "text": "Competitive Products"
     },
     {
-      "id": "b-mx0qhoea9oupw5",
+      "id": "b-mx3pxad9jf9wov",
       "type": "list",
       "ordered": false,
       "items": [

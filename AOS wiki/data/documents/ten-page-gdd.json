@@ -1,0 +1,164 @@
+{
+  "id": "ten-page-gdd",
+  "kicker": "ALLURE OF THE SUPERNAL",
+  "title": "Ten Page Game Design Document",
+  "lede": "**Work In Progress**",
+  "blocks": [
+    {
+      "id": "t-platform",
+      "type": "fact",
+      "label": "Platform",
+      "text": "PC, Mac, Steam and Epic"
+    },
+    {
+      "id": "t-age",
+      "type": "fact",
+      "label": "Target Age of Players",
+      "text": "14-36"
+    },
+    {
+      "id": "t-rating",
+      "type": "fact",
+      "label": "Intended Entertainment Software Rating Board",
+      "text": "16, Teen"
+    },
+    {
+      "id": "t-profile",
+      "type": "fact",
+      "label": "Player profile",
+      "text": "Fans of tactical strategy, chess, competitive board games, fantasy worlds and games with a high skill ceiling."
+    },
+    {
+      "id": "t-outline",
+      "type": "title",
+      "text": "Game Outline"
+    },
+    {
+      "id": "b-mx3frpworkiu3r",
+      "type": "paragraph",
+      "text": "This is a turn-based fantasy strategy game set across the boundless realms of the Supernal, an ancient and mysterious existence shaped by primordial forces, forgotten histories and powers beyond mortal comprehension. Players take the role of Supernals, immensely powerful beings capable of commanding legions of warriors, mythical beasts and supernatural entities."
+    },
+    {
+      "id": "b-mx3frpwovbxucu",
+      "type": "paragraph",
+      "text": "Each entity belongs to a distinct Tier, representing its power and the amount of energy required to wield it. Every turn, players must decide how best to distribute their available energy among the pieces already on the battlefield: channel their power into several lower-tier entities to execute multiple actions, or concentrate their energy on a single high-tier champion to unleash its full potential."
+    },
+    {
+      "id": "t-story",
+      "type": "title",
+      "text": "Game Story Summary"
+    },
+    {
+      "id": "b-mx3frpwokyjqqj",
+      "type": "paragraph",
+      "text": "Across the boundless realms of the **Supernal**, beings of immeasurable power wage an eternal war for supremacy. The great supernals, wielders of extraordinary energies, summon the spirits of fallen warriors, beasts and ancient beings, restoring them to flesh in the likeness of their perfected forms. The nature and might of each summoned entity are shaped by the power of its master, but even more by the strength of their spirit."
+    },
+    {
+      "id": "b-mx3frpwooxqfxx",
+      "type": "paragraph",
+      "text": "From forgotten battlefields to worlds beyond mortal comprehension, armies rise anew, champions clash and entire realms are caught in the struggle between the mighty. In this war beyond the stars, only those who master the forces of the Supernal shall endure."
+    },
+    {
+      "id": "t-flow",
+      "type": "title",
+      "text": "Game Flow"
+    },
+    {
+      "id": "b-mx3frpworas8k7",
+      "type": "paragraph",
+      "text": "A match is a series of turns. On each turn a Supernal spends energy to act with the entities already on the battlefield. Spreading that energy across several lower-tier pieces produces more actions. Spending it on one high-tier champion commits the turn to that champion's full potential. The turn ends when the energy is spent or the player passes."
+    },
+    {
+      "id": "t-gameplay",
+      "type": "title",
+      "text": "Gameplay"
+    },
+    {
+      "id": "b-mx3frpwok2umcw",
+      "type": "paragraph",
+      "text": "**Master your dominion.** Harness primordial energies, uncover forgotten powers and command beings drawn from the deepest reaches of existence."
+    },
+    {
+      "id": "b-mx3frpwoscdt9g",
+      "type": "paragraph",
+      "text": "**Forge your strategy.** Direct numerous lower-tier warriors across the battlefield, or concentrate your energy on fewer, more formidable entities of higher Tiers."
+    },
+    {
+      "id": "b-mx3frpwonhdcps",
+      "type": "paragraph",
+      "text": "**Command the extraordinary.** Lead an array of champions, mythical beasts and supernatural beings, each with distinct characteristics, abilities and battlefield roles."
+    },
+    {
+      "id": "t-world",
+      "type": "title",
+      "text": "Game World"
+    },
+    {
+      "id": "b-mx3frpwojma9m0",
+      "type": "paragraph",
+      "text": "The war is fought across the realms of the Supernal: forgotten battlefields and worlds beyond mortal comprehension, shaped by primordial forces, forgotten histories and powers that outlast any single army."
+    },
+    {
+      "id": "t-experience",
+      "type": "title",
+      "text": "Game Experience"
+    },
+    {
+      "id": "b-mx3frpwoy4raw7",
+      "type": "paragraph",
+      "text": "**Foresee. Outwit. Overwhelm.** Read the enemy before they move. Anticipate their intention, exploit the weakness, and punish the mistake. The intended feeling is staying several moves ahead, not reacting to the last blow."
+    },
+    {
+      "id": "b-mx3frpwoguxj6p",
+      "type": "paragraph",
+      "text": "**Pursue supremacy.** Master ancient rituals, manage energy and devise strategies that overcome a stronger champion. Power is measured by how the host is commanded, not by one piece."
+    },
+    {
+      "id": "t-mechanics",
+      "type": "title",
+      "text": "Gameplay Mechanics & Unique Selling Points"
+    },
+    {
+      "id": "b-mx3frpwoexss6o",
+      "type": "paragraph",
+      "text": "**(ordered by priority)**"
+    },
+    {
+      "id": "b-mx3frpwo0nrmoz",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Turn-Based Tactical Strategy",
+        "Tier-Based Units & Energy Management",
+        "Foresight, Prediction & Mind Games",
+        "Stealth & Concealed Actions",
+        "Supernal Powers & Unique Abilities",
+        "Diverse Champions, Beasts & Entities",
+        "Strategic Positioning & Tactical Synergies",
+        "Upgrades & Fusion",
+        "Ancient Mystical World & Cosmic Fantasy",
+        "Pursuit of Supremacy"
+      ]
+    },
+    {
+      "id": "t-factions",
+      "type": "title",
+      "text": "Factions"
+    },
+    {
+      "id": "b-mx3frpwog2gp22",
+      "type": "paragraph",
+      "text": "Each player is a Supernal. Their host is summoned from fallen warriors, beasts and ancient beings, and is shaped by the master's power and by the strength of those spirits. Named factions are not set yet."
+    },
+    {
+      "id": "t-money",
+      "type": "title",
+      "text": "Monetization"
+    },
+    {
+      "id": "b-mx3frpwom78dh9",
+      "type": "paragraph",
+      "text": "Not set."
+    }
+  ]
+}

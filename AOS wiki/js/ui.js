@@ -137,7 +137,7 @@
   function sectionName(routeName) {
     if (routeName === "taxonomy" || routeName === "tags") return "tags";
     if (routeName === "setup") return "setup";
-    if (routeName === "systems" || routeName === "gdd") return "systems";
+    if (routeName === "systems" || routeName === "document" || routeName === "docCreate") return "systems";
     return "heroes";
   }
 
@@ -154,7 +154,8 @@
     if (route.name === "taxonomy") return "tags";
     if (route.name === "setup") return "setup";
     if (route.name === "systems") return "systems";
-    if (route.name === "gdd") return "gdd";
+    if (route.name === "docCreate") return "sys-create";
+    if (route.name === "document") return "doc:" + route.docId;
     if (route.name === "create") return "create";
     if (route.name === "hero" || route.name === "edit" || route.name === "history" || route.name === "version") {
       return "hero:" + route.id;
@@ -162,15 +163,19 @@
     return "heroes";
   }
 
-  function treeLink(href, label, id, currentId, child, create) {
+  function treeLink(href, label, id, currentId, child, create, move) {
     const current = id === currentId;
     const esc = Codex.schema.escapeHtml;
     const liClass = (child ? "is-child" : "is-root") + (create ? " is-create" : "");
     const text = create
       ? '<span class="page-tree-create-plus" aria-hidden="true">+</span><span>' + esc(label) + "</span>"
       : esc(label);
-    return '<li class="' + liClass + '">' +
-      '<a href="' + href + '"' + (current ? ' aria-current="page"' : "") + ">" + text + "</a></li>";
+    const dragId = move ? String(move) : "";
+    const drag = dragId
+      ? ' draggable="true" data-doc-id="' + esc(dragId) + '"'
+      : "";
+    return '<li class="' + liClass + (dragId ? " is-draggable" : "") + '"' + drag + '>' +
+      '<a href="' + href + '"' + (dragId ? ' draggable="false"' : "") + (current ? ' aria-current="page"' : "") + ">" + text + "</a></li>";
   }
 
   // Left page tree for the section selected in the top bar. Under Directory,
@@ -188,8 +193,17 @@
     } else if (section === "setup") {
       items = treeLink("#/setup", "Setup", "setup", current, false);
     } else if (section === "systems") {
+      let docs = [];
+      try { docs = await Codex.store.listDocuments(); } catch (err) { docs = []; }
+      if (!docs.length) {
+        docs = [{ id: "one-page-gdd", title: "One Page Game Design Document" }];
+      }
+      const writable = Codex.store.canWrite();
       items = treeLink("#/systems", "Systems", "systems", current, false) +
-        treeLink("#/systems/one-page-gdd", "One Page Game Design Document", "gdd", current, true);
+        docs.map(function (doc) {
+          return treeLink("#/systems/" + encodeURIComponent(doc.id), doc.title || doc.id, "doc:" + doc.id, current, true, false, writable ? doc.id : "");
+        }).join("") +
+        treeLink("#/systems/create", "Create new page", "sys-create", current, true, true);
     } else {
       let heroes = [];
       try { heroes = await Codex.store.listHeroes(); } catch (err) { heroes = []; }
@@ -203,6 +217,66 @@
     const labels = { tags: "Tags", setup: "Setup", systems: "Systems", heroes: "Directory" };
     aside.innerHTML = '<p class="page-tree-label">' + esc(labels[section] || "Directory") + "</p>" +
       '<ul class="page-tree-list">' + items + "</ul>";
+    if (!aside.dataset.moveBound) {
+      aside.dataset.moveBound = "1";
+      let dragId = "";
+      function clearDropMarks() {
+        aside.querySelectorAll(".is-dragging, .is-drop-before, .is-drop-after").forEach(function (el) {
+          el.classList.remove("is-dragging", "is-drop-before", "is-drop-after");
+        });
+      }
+      aside.addEventListener("dragstart", function (event) {
+        const li = event.target.closest && event.target.closest("[data-doc-id]");
+        if (!li) return;
+        dragId = li.getAttribute("data-doc-id");
+        li.classList.add("is-dragging");
+        if (event.dataTransfer) {
+          event.dataTransfer.effectAllowed = "move";
+          event.dataTransfer.setData("text/plain", dragId);
+        }
+      });
+      aside.addEventListener("dragover", function (event) {
+        const li = event.target.closest && event.target.closest("[data-doc-id]");
+        if (!li || !dragId || li.getAttribute("data-doc-id") === dragId) return;
+        event.preventDefault();
+        if (event.dataTransfer) event.dataTransfer.dropEffect = "move";
+        const rect = li.getBoundingClientRect();
+        const after = event.clientY > rect.top + rect.height / 2;
+        clearDropMarks();
+        aside.querySelectorAll("[data-doc-id]").forEach(function (el) {
+          if (el.getAttribute("data-doc-id") === dragId) el.classList.add("is-dragging");
+        });
+        li.classList.add(after ? "is-drop-after" : "is-drop-before");
+      });
+      aside.addEventListener("drop", function (event) {
+        const li = event.target.closest && event.target.closest("[data-doc-id]");
+        if (!li || !dragId) return;
+        event.preventDefault();
+        const targetId = li.getAttribute("data-doc-id");
+        const after = li.classList.contains("is-drop-after");
+        const ids = [];
+        aside.querySelectorAll("[data-doc-id]").forEach(function (el) {
+          ids.push(el.getAttribute("data-doc-id"));
+        });
+        const from = ids.indexOf(dragId);
+        if (from !== -1) ids.splice(from, 1);
+        let to = ids.indexOf(targetId);
+        if (to < 0) to = ids.length;
+        else if (after) to += 1;
+        ids.splice(to, 0, dragId);
+        clearDropMarks();
+        dragId = "";
+        Codex.store.orderDocuments(ids).then(function () {
+          return syncPageTree(Codex.router.parse());
+        }).catch(function (err) {
+          toast(err.message || "Could not move the page.", "err");
+        });
+      });
+      aside.addEventListener("dragend", function () {
+        dragId = "";
+        clearDropMarks();
+      });
+    }
   }
 
   async function bindChrome() {

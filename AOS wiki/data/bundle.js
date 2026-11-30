@@ -166,9 +166,179 @@ window.CodexFiles = {
       ]
     }
   ],
+  "data/documents-index.json": [
+    {
+      "id": "one-page-gdd",
+      "title": "One Page Game Design Document"
+    },
+    {
+      "id": "ten-page-gdd",
+      "title": "Ten Page Game Design Document"
+    },
+    {
+      "id": "energy-system",
+      "title": "Energy System"
+    },
+    {
+      "id": "ux-principles",
+      "title": "UX Principles"
+    }
+  ],
+  "data/documents/energy-system.json": {
+    "id": "energy-system",
+    "kicker": "​ALLURE OF THE SUPERNAL",
+    "title": "Energy System",
+    "lede": "",
+    "blocks": [
+      {
+        "id": "en-rule",
+        "type": "title",
+        "text": "Overview"
+      },
+      {
+        "id": "b-mx3ikpnwh9hvin",
+        "type": "paragraph",
+        "text": "~~A short description that answers the following questions:~~"
+      },
+      {
+        "id": "b-mx3ikpnw0zp47n",
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "~~What is the feature?~~",
+          "~~What does it add to the game?~~",
+          "~~Why is the feature important?~~",
+          "~~What flavor are we representing?~~",
+          "~~What issue that the game currently has are we solving? (the answer can be “none”, but it has to be considered)~~",
+          "~~How is the feature related to the game pillars for the project?~~"
+        ]
+      },
+      {
+        "id": "b-mx3ikpnwbdks5i",
+        "type": "paragraph",
+        "text": "The most fundamental system in the game. Energy determines how powerful the piece you move can be (depending on the tier of the unit), and how many pieces you can move at the same time."
+      },
+      {
+        "id": "b-mx3ikpnw4wko41",
+        "type": "paragraph",
+        "text": "Moving a piece costs energy equal to its tier."
+      },
+      {
+        "id": "b-mx3ikpnw9359q8",
+        "type": "paragraph",
+        "text": "**Example: **With 5 energy you can move 1 tier 5 piece, or 5 tier 1 pieces."
+      },
+      {
+        "id": "b-mx3ikpnw2vnz04",
+        "type": "paragraph",
+        "text": "The unused energy cannot be accumulated through turns."
+      },
+      {
+        "id": "b-mx3ikpnwzmo896",
+        "type": "paragraph",
+        "text": "All the max energy supply is regenerated at the beginning of each turn."
+      },
+      {
+        "id": "b-mx3ikpnwiqr3aw",
+        "type": "paragraph",
+        "text": "**Note:** Certain units can break this rule and make you overload your energy for the next turn."
+      },
+      {
+        "id": "b-mx3ikpnwpbx1p5",
+        "type": "paragraph",
+        "text": "**Note: **Some units can help you store and gain energy temporarily when certain conditions are met."
+      },
+      {
+        "id": "en-choice",
+        "type": "title",
+        "text": "How players spend it"
+      },
+      {
+        "id": "b-mx3ikpnw5uoe3k",
+        "type": "paragraph",
+        "text": "Players decide how much of their available energy to use on the board, and when. This allocation is crucial to each turn and to the entire strategy a player uses."
+      },
+      {
+        "id": "en-open",
+        "type": "title",
+        "text": "Opening balance"
+      },
+      {
+        "id": "b-mx3ikpnw2kz4ti",
+        "type": "paragraph",
+        "text": "Each player starts with 1 energy, so the game is balanced. Someone still has the first turn. The schedule does not simply add 1 energy on every later turn. It gives an advantage to each player in turn, and it keeps the balance."
+      },
+      {
+        "id": "b-mx3ikpnw5b7j86",
+        "type": "paragraph",
+        "text": "The first player starts. The second player reaches 2 energy first. After that, the first player reaches 3 energy first. Each player gets the chance, and the incentive, to play with the unit of the corresponding tier."
+      },
+      {
+        "id": "en-table",
+        "type": "title",
+        "text": "First seven turns"
+      },
+      {
+        "id": "en-levels",
+        "type": "table",
+        "rows": [
+          [
+            "Turn",
+            "Player 1",
+            "Player 2"
+          ],
+          [
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "2",
+            "1",
+            "2"
+          ],
+          [
+            "3",
+            "2",
+            "2"
+          ],
+          [
+            "4",
+            "3",
+            "3"
+          ],
+          [
+            "5",
+            "3",
+            "4"
+          ],
+          [
+            "6",
+            "4",
+            "4"
+          ],
+          [
+            "7",
+            "5",
+            "5"
+          ]
+        ]
+      },
+      {
+        "id": "b-mx3ikpnw9us2y7",
+        "type": "paragraph",
+        "text": "Read each number as the energy that player has on that turn. On turn 1 both have 1, and player 1 acts first. On turn 2 player 2 already has 2, while player 1 still has 1. On turn 4 both reach 3, and player 1 acts with 3 first. On turn 5 player 2 reaches 4 first. On turn 7 both reach 5, and player 1 acts with 5 first."
+      },
+      {
+        "id": "b-mx3ikpnw16svd2",
+        "type": "paragraph",
+        "text": "After both players gain 5 energy, the max available energy per turn remains the same throughout the game. **Note: **There is a faction that can break this general rule, when some units fulfill certain conditions."
+      }
+    ]
+  },
   "data/documents/one-page-gdd.json": {
     "id": "one-page-gdd",
-    "kicker": "A Total War Saga: Pharaoh",
+    "kicker": "ALLURE OF THE SUPERNAL",
     "title": "One Page Game Design Document",
     "lede": "Project overview.",
     "blocks": [
@@ -202,12 +372,12 @@ window.CodexFiles = {
         "text": "Game Summary"
       },
       {
-        "id": "b-mx0qhoe910cey8",
+        "id": "b-mx3pxad8gas845",
         "type": "paragraph",
         "text": "Across the boundless realms of the **Supernal**, beings of immeasurable power wage an eternal war for supremacy. The great supernals, wielders of extraordinary energies, summon the spirits of fallen warriors, beasts and ancient beings, restoring them to flesh in the likeness of their perfected forms. The  nature and might of each summoned entity are shaped by the power of its master, but even more by the strength of their spirit."
       },
       {
-        "id": "b-mx0qhoe944kkqn",
+        "id": "b-mx3pxad8co00ql",
         "type": "paragraph",
         "text": "From forgotten battlefields to worlds beyond mortal comprehension, armies rise anew, champions clash and entire realms are caught in the struggle between the mighty. In this war beyond the stars, only those who master the forces of the Supernal shall endure."
       },
@@ -217,42 +387,42 @@ window.CodexFiles = {
         "text": "Game Outline"
       },
       {
-        "id": "b-mx0qhoea7qk9kz",
+        "id": "b-mx3pxad83k4g8i",
         "type": "paragraph",
         "text": "This is a turn-based fantasy strategy game set across the boundless realms of the Supernal, an ancient and mysterious existence shaped by primordial forces, forgotten histories and powers beyond mortal comprehension. Players take the role of Supernals, immensely powerful beings capable of commanding legions of warriors, mythical beasts and supernatural entities."
       },
       {
-        "id": "b-mx0qhoeafvly0q",
+        "id": "b-mx3pxad8wz475k",
         "type": "paragraph",
         "text": "Each entity belongs to a distinct Tier, representing its power and the amount of energy required to wield it. Every turn, players must decide how best to distribute their available energy among the pieces already on the battlefield: channel their power into several lower-tier entities to execute multiple actions, or concentrate their energy on a single high-tier champion to unleash its full potential. Every choice carries strategic consequences, making energy management, unit composition and tactical foresight essential to victory."
       },
       {
-        "id": "b-mx0qhoea84hjru",
+        "id": "b-mx3pxad8o2le0v",
         "type": "paragraph",
         "text": "**Master your dominion.** Harness primordial energies, uncover forgotten powers and command beings drawn from the deepest reaches of existence."
       },
       {
-        "id": "b-mx0qhoeag4w73a",
+        "id": "b-mx3pxad8bcumct",
         "type": "paragraph",
         "text": "**Forge your strategy.** Direct numerous lower-tier warriors across the battlefield, or concentrate your energy on fewer, more formidable entities of higher Tiers."
       },
       {
-        "id": "b-mx0qhoea2lhty0",
+        "id": "b-mx3pxad89x9owb",
         "type": "paragraph",
         "text": "**Command the extraordinary.** Lead an array of champions, mythical beasts and supernatural beings, each with distinct characteristics, abilities and battlefield roles."
       },
       {
-        "id": "b-mx0qhoeagujx6g",
+        "id": "b-mx3pxad8tim1st",
         "type": "paragraph",
         "text": "**Foresee. Outwit. Overwhelm.** Read your enemy before they make their move. Anticipate their every intention, exploit their every weakness and punish their every mistake. Stay several moves ahead, command the battlefield and make your superiority absolute."
       },
       {
-        "id": "b-mx0qhoea23w7fz",
+        "id": "b-mx3pxad9voaszm",
         "type": "paragraph",
         "text": "**Pursue supremacy.** Master ancient rituals, manage your energy and devise ingenious strategies to overcome even the mightiest of adversaries."
       },
       {
-        "id": "b-mx0qhoeanoblcd",
+        "id": "b-mx3pxad9b4o63z",
         "type": "paragraph",
         "text": "**Remember —** true power is not measured by the strength of a single champion, but by how wisely you command the forces at your disposal."
       },
@@ -262,12 +432,12 @@ window.CodexFiles = {
         "text": "Unique Selling Points"
       },
       {
-        "id": "b-mx0qhoear0u7hj",
+        "id": "b-mx3pxad9rxyw1s",
         "type": "paragraph",
         "text": "**(ordered by priority)**"
       },
       {
-        "id": "b-mx0qhoeaoz15lm",
+        "id": "b-mx3pxad99y9agy",
         "type": "list",
         "ordered": false,
         "items": [
@@ -289,7 +459,7 @@ window.CodexFiles = {
         "text": "Competitive Products"
       },
       {
-        "id": "b-mx0qhoea9oupw5",
+        "id": "b-mx3pxad9jf9wov",
         "type": "list",
         "ordered": false,
         "items": [
@@ -303,6 +473,213 @@ window.CodexFiles = {
           "Songs of Conquest",
           "The Last Spell"
         ]
+      }
+    ]
+  },
+  "data/documents/ten-page-gdd.json": {
+    "id": "ten-page-gdd",
+    "kicker": "ALLURE OF THE SUPERNAL",
+    "title": "Ten Page Game Design Document",
+    "lede": "**Work In Progress**",
+    "blocks": [
+      {
+        "id": "t-platform",
+        "type": "fact",
+        "label": "Platform",
+        "text": "PC, Mac, Steam and Epic"
+      },
+      {
+        "id": "t-age",
+        "type": "fact",
+        "label": "Target Age of Players",
+        "text": "14-36"
+      },
+      {
+        "id": "t-rating",
+        "type": "fact",
+        "label": "Intended Entertainment Software Rating Board",
+        "text": "16, Teen"
+      },
+      {
+        "id": "t-profile",
+        "type": "fact",
+        "label": "Player profile",
+        "text": "Fans of tactical strategy, chess, competitive board games, fantasy worlds and games with a high skill ceiling."
+      },
+      {
+        "id": "t-outline",
+        "type": "title",
+        "text": "Game Outline"
+      },
+      {
+        "id": "b-mx3frpworkiu3r",
+        "type": "paragraph",
+        "text": "This is a turn-based fantasy strategy game set across the boundless realms of the Supernal, an ancient and mysterious existence shaped by primordial forces, forgotten histories and powers beyond mortal comprehension. Players take the role of Supernals, immensely powerful beings capable of commanding legions of warriors, mythical beasts and supernatural entities."
+      },
+      {
+        "id": "b-mx3frpwovbxucu",
+        "type": "paragraph",
+        "text": "Each entity belongs to a distinct Tier, representing its power and the amount of energy required to wield it. Every turn, players must decide how best to distribute their available energy among the pieces already on the battlefield: channel their power into several lower-tier entities to execute multiple actions, or concentrate their energy on a single high-tier champion to unleash its full potential."
+      },
+      {
+        "id": "t-story",
+        "type": "title",
+        "text": "Game Story Summary"
+      },
+      {
+        "id": "b-mx3frpwokyjqqj",
+        "type": "paragraph",
+        "text": "Across the boundless realms of the **Supernal**, beings of immeasurable power wage an eternal war for supremacy. The great supernals, wielders of extraordinary energies, summon the spirits of fallen warriors, beasts and ancient beings, restoring them to flesh in the likeness of their perfected forms. The nature and might of each summoned entity are shaped by the power of its master, but even more by the strength of their spirit."
+      },
+      {
+        "id": "b-mx3frpwooxqfxx",
+        "type": "paragraph",
+        "text": "From forgotten battlefields to worlds beyond mortal comprehension, armies rise anew, champions clash and entire realms are caught in the struggle between the mighty. In this war beyond the stars, only those who master the forces of the Supernal shall endure."
+      },
+      {
+        "id": "t-flow",
+        "type": "title",
+        "text": "Game Flow"
+      },
+      {
+        "id": "b-mx3frpworas8k7",
+        "type": "paragraph",
+        "text": "A match is a series of turns. On each turn a Supernal spends energy to act with the entities already on the battlefield. Spreading that energy across several lower-tier pieces produces more actions. Spending it on one high-tier champion commits the turn to that champion's full potential. The turn ends when the energy is spent or the player passes."
+      },
+      {
+        "id": "t-gameplay",
+        "type": "title",
+        "text": "Gameplay"
+      },
+      {
+        "id": "b-mx3frpwok2umcw",
+        "type": "paragraph",
+        "text": "**Master your dominion.** Harness primordial energies, uncover forgotten powers and command beings drawn from the deepest reaches of existence."
+      },
+      {
+        "id": "b-mx3frpwoscdt9g",
+        "type": "paragraph",
+        "text": "**Forge your strategy.** Direct numerous lower-tier warriors across the battlefield, or concentrate your energy on fewer, more formidable entities of higher Tiers."
+      },
+      {
+        "id": "b-mx3frpwonhdcps",
+        "type": "paragraph",
+        "text": "**Command the extraordinary.** Lead an array of champions, mythical beasts and supernatural beings, each with distinct characteristics, abilities and battlefield roles."
+      },
+      {
+        "id": "t-world",
+        "type": "title",
+        "text": "Game World"
+      },
+      {
+        "id": "b-mx3frpwojma9m0",
+        "type": "paragraph",
+        "text": "The war is fought across the realms of the Supernal: forgotten battlefields and worlds beyond mortal comprehension, shaped by primordial forces, forgotten histories and powers that outlast any single army."
+      },
+      {
+        "id": "t-experience",
+        "type": "title",
+        "text": "Game Experience"
+      },
+      {
+        "id": "b-mx3frpwoy4raw7",
+        "type": "paragraph",
+        "text": "**Foresee. Outwit. Overwhelm.** Read the enemy before they move. Anticipate their intention, exploit the weakness, and punish the mistake. The intended feeling is staying several moves ahead, not reacting to the last blow."
+      },
+      {
+        "id": "b-mx3frpwoguxj6p",
+        "type": "paragraph",
+        "text": "**Pursue supremacy.** Master ancient rituals, manage energy and devise strategies that overcome a stronger champion. Power is measured by how the host is commanded, not by one piece."
+      },
+      {
+        "id": "t-mechanics",
+        "type": "title",
+        "text": "Gameplay Mechanics & Unique Selling Points"
+      },
+      {
+        "id": "b-mx3frpwoexss6o",
+        "type": "paragraph",
+        "text": "**(ordered by priority)**"
+      },
+      {
+        "id": "b-mx3frpwo0nrmoz",
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "Turn-Based Tactical Strategy",
+          "Tier-Based Units & Energy Management",
+          "Foresight, Prediction & Mind Games",
+          "Stealth & Concealed Actions",
+          "Supernal Powers & Unique Abilities",
+          "Diverse Champions, Beasts & Entities",
+          "Strategic Positioning & Tactical Synergies",
+          "Upgrades & Fusion",
+          "Ancient Mystical World & Cosmic Fantasy",
+          "Pursuit of Supremacy"
+        ]
+      },
+      {
+        "id": "t-factions",
+        "type": "title",
+        "text": "Factions"
+      },
+      {
+        "id": "b-mx3frpwog2gp22",
+        "type": "paragraph",
+        "text": "Each player is a Supernal. Their host is summoned from fallen warriors, beasts and ancient beings, and is shaped by the master's power and by the strength of those spirits. Named factions are not set yet."
+      },
+      {
+        "id": "t-money",
+        "type": "title",
+        "text": "Monetization"
+      },
+      {
+        "id": "b-mx3frpwom78dh9",
+        "type": "paragraph",
+        "text": "Not set."
+      }
+    ]
+  },
+  "data/documents/ux-principles.json": {
+    "id": "ux-principles",
+    "kicker": "ALLURE OF THE SUPERNAL",
+    "title": "UX Principles",
+    "lede": "How the player is required to act. Add the next principle under this one.",
+    "blocks": [
+      {
+        "id": "ux-1",
+        "type": "title",
+        "text": "1. Minimum input"
+      },
+      {
+        "id": "b-mx3fpy958zm2q6",
+        "type": "paragraph",
+        "text": "The user should have the minimum amount of inputs required in game. If his strategy and direction and choices can be detected with a single click, then that should be reality. Vice verse the systems should be designed so that few inputs determine the player's will."
+      },
+      {
+        "id": "b-mx3fpy9576amaf",
+        "type": "paragraph",
+        "text": "Do not add a second click, a confirm, or a separate aim when the intent is already known from the first click. One click carries the order."
+      },
+      {
+        "id": "b-mx3fpy95e8mvct",
+        "type": "paragraph",
+        "text": "Abilities and systems should be designed in such a way that allows the user to play with minimum input/clicks."
+      },
+      {
+        "id": "ux-2",
+        "type": "title",
+        "text": "2. Distinct sound"
+      },
+      {
+        "id": "ux-2-body",
+        "type": "paragraph",
+        "text": "Each ability, movement, or action a player takes requires a memorable, suitable, and recognizable sound effect that corresponds to it. The sounds must not be so similar to the rest that the game becomes boring."
+      },
+      {
+        "id": "ux-2-variation",
+        "type": "paragraph",
+        "text": "Even the same sound effect should have a slight variation, so the player feels the difference and the game feels more organic."
       }
     ]
   },

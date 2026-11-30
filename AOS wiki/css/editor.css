@@ -147,6 +147,7 @@ input[type="checkbox"] {
 .readonly-banner strong { color: #ffd0bf; margin-right: 4px; }
 .readonly-banner code { font-size: 13px; }
 .is-readonly a[href="#/create"],
+.is-readonly a[href="#/systems/create"],
 .is-readonly a[href$="/edit"],
 .is-readonly [data-import],
 .is-readonly [data-restore-now],

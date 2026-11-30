@@ -2,6 +2,7 @@
   const Codex = window.Codex = window.Codex || {};
   const cache = {
     catalog: null,
+    docIndex: null,
     taxonomy: null,
     settings: null,
     setup: null,
@@ -41,6 +42,7 @@
 
   function clearCache() {
     cache.catalog = null;
+    cache.docIndex = null;
     cache.taxonomy = null;
     cache.settings = null;
     cache.setup = null;
@@ -184,6 +186,90 @@
     return Codex.schema.clone(clean);
   }
 
+  function discoverDocumentIndex() {
+    const cards = [];
+    const files = window.CodexFiles;
+    if (files) {
+      Object.keys(files).forEach(function (key) {
+        const match = key.match(/^data\/documents\/([A-Za-z0-9][A-Za-z0-9_-]{0,80})\.json$/);
+        if (!match) return;
+        const doc = files[key];
+        cards.push({ id: match[1], title: (doc && doc.title) || match[1] });
+      });
+    }
+    cards.sort(function (a, b) { return String(a.title || "").localeCompare(String(b.title || "")); });
+    return cards;
+  }
+
+  function mergeDocumentIndex(fromIndex, fromDisk) {
+    const disk = {};
+    fromDisk.forEach(function (row) {
+      if (row.id) disk[row.id] = { id: row.id, title: row.title || row.id };
+    });
+    const seen = {};
+    const ordered = [];
+    fromIndex.forEach(function (row) {
+      const id = String(row.id || "");
+      if (!id || seen[id]) return;
+      seen[id] = true;
+      const known = disk[id];
+      ordered.push({ id: id, title: String(row.title || (known && known.title) || id) });
+    });
+    fromDisk.forEach(function (row) {
+      if (!row.id || seen[row.id]) return;
+      seen[row.id] = true;
+      ordered.push({ id: row.id, title: row.title || row.id });
+    });
+    return ordered;
+  }
+
+  async function listDocuments() {
+    if (cache.docIndex === null) {
+      const discovered = discoverDocumentIndex();
+      let fromIndex = [];
+      const data = await readJson("data/documents-index.json", null);
+      if (Array.isArray(data)) {
+        fromIndex = data.map(function (row) {
+          return { id: String(row.id || ""), title: String(row.title || row.id || "Untitled") };
+        }).filter(function (row) { return row.id; });
+      }
+      cache.docIndex = mergeDocumentIndex(fromIndex, discovered);
+      if (!cache.docIndex.some(function (row) { return row.id === "one-page-gdd"; })) {
+        const seed = discovered.find(function (row) { return row.id === "one-page-gdd"; });
+        cache.docIndex.unshift(seed || { id: "one-page-gdd", title: "One Page Game Design Document" });
+      }
+    }
+    return cache.docIndex.map(function (card) { return Codex.schema.clone(card); });
+  }
+
+  function upsertDocCard(list, doc) {
+    const card = { id: doc.id, title: String(doc.title || "Untitled") };
+    let found = false;
+    const next = list.map(function (row) {
+      if (row.id !== card.id) return row;
+      found = true;
+      return card;
+    });
+    if (!found) next.push(card);
+    return next;
+  }
+
+  async function orderDocuments(ids) {
+    const list = await listDocuments();
+    const map = {};
+    list.forEach(function (row) { map[row.id] = row; });
+    const next = [];
+    (ids || []).forEach(function (id) {
+      if (!map[id]) return;
+      next.push(map[id]);
+      delete map[id];
+    });
+    Object.keys(map).forEach(function (id) { next.push(map[id]); });
+    await commit({ files: [{ path: "data/documents-index.json", json: next }] });
+    cache.docIndex = next;
+    return next;
+  }
+
   async function readDocument(id) {
     safeId(id);
     if (!cache.documents) cache.documents = {};
@@ -195,11 +281,19 @@
   }
 
   async function writeDocument(doc) {
-    safeId(doc.id);
-    await commit({ files: [{ path: "data/documents/" + doc.id + ".json", json: doc }] });
+    const clean = Codex.schema.clone(doc);
+    safeId(clean.id);
+    const index = upsertDocCard(await listDocuments(), clean);
+    await commit({
+      files: [
+        { path: "data/documents/" + clean.id + ".json", json: clean },
+        { path: "data/documents-index.json", json: index }
+      ]
+    });
     if (!cache.documents) cache.documents = {};
-    cache.documents[doc.id] = Codex.schema.clone(doc);
-    return Codex.schema.clone(doc);
+    cache.documents[clean.id] = Codex.schema.clone(clean);
+    cache.docIndex = index;
+    return Codex.schema.clone(clean);
   }
 
   async function getMeta(key) {
@@ -667,6 +761,8 @@
     listTaxonomy: listTaxonomy,
     readSetup: readSetup,
     writeSetup: writeSetup,
+    listDocuments: listDocuments,
+    orderDocuments: orderDocuments,
     readDocument: readDocument,
     writeDocument: writeDocument,
     hasStoredSetup: hasStoredSetup,
