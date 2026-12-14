@@ -6,13 +6,14 @@
 <title>Hero encyclopedia — Allure of the Supernal Codex</title>
 <meta name="description" content="Private design encyclopedia for Allure of the Supernal. Heroes are files in the data folder on this PC.">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="../pinefig%20logo.png" type="image/png">
+<link rel="icon" href="icon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/ornaments.css">
 <link rel="stylesheet" href="css/design-system.css">
 <link rel="stylesheet" href="css/editor.css">
+<link rel="stylesheet" href="../wiki-switcher.css">
 <link rel="stylesheet" href="../theme.css">
 <script src="../theme.js"></script>
 </head>
@@ -39,15 +40,45 @@
 </button>
 
 <header class="nav">
-  <a class="studio-link" href="../index.html" title="Pine Fig studio site">
-    <img src="../pinefig%20logo.png" alt="Pine Fig studio">
-  </a>
-  <a class="brand" href="#/">
-    <span>
-      <span class="name">Allure of the Supernal</span>
-      <span class="sub">Design codex</span>
-    </span>
-  </a>
+  <div class="wiki-switcher" data-wiki-switcher>
+    <button type="button" class="wiki-switcher__trigger" aria-expanded="false" aria-haspopup="listbox">
+      <img class="wiki-switcher__icon" src="icon.png" alt="">
+      <span class="wiki-switcher__label">
+        <span class="name">Allure of the Supernal</span>
+        <span class="sub">Design codex</span>
+      </span>
+      <svg class="wiki-switcher__chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <ul class="wiki-switcher__menu" role="listbox" aria-label="Switch site" hidden>
+      <li>
+        <a class="wiki-switcher__option" role="option" href="../index.html">
+          <img class="wiki-switcher__icon" src="../pinefig%20logo.png" alt="">
+          <span class="wiki-switcher__option-text">
+            <span class="name">Pine Fig</span>
+            <span class="sub">Studio site</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="wiki-switcher__option" role="option" href="../Omurtag%20wiki/index.html">
+          <img class="wiki-switcher__icon" src="../Omurtag%20wiki/icon_tmp.png" alt="">
+          <span class="wiki-switcher__option-text">
+            <span class="name">Omurtag</span>
+            <span class="sub">Design wiki</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="wiki-switcher__option" role="option" href="index.html" aria-current="page">
+          <img class="wiki-switcher__icon" src="icon.png" alt="">
+          <span class="wiki-switcher__option-text">
+            <span class="name">Allure of the Supernal</span>
+            <span class="sub">Design codex</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </div>
   <nav class="nav-links" aria-label="Codex">
     <a href="#/" data-nav="heroes">Directory</a>
     <a href="#/taxonomy" data-nav="tags">Tags</a>
@@ -155,6 +186,7 @@
 <div id="toast-root"></div>
 
 <!-- Seed template, then store/render modules. data/bundle.js lets this file open directly. python server.py writes saves into data/. -->
+<script src="../wiki-switcher.js"></script>
 <script src="data/sample-hero.js"></script>
 <script src="data/bundle.js"></script>
 <script src="js/version.js"></script>

@@ -85,7 +85,8 @@ h1, h2, h3, .display {
   padding: 8px 12px;
   z-index: 50;
 }
-.skip:focus { top: 12px; }
+.skip:focus-visible { top: 12px; }
+.skip:focus:not(:focus-visible) { top: -40px; }
 .sr-only {
   position: absolute;
   width: 1px;

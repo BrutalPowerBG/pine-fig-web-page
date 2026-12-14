@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Omurtag plays — Omurtag</title>
+<meta name="description" content="Omurtag systems wiki. Island cities and ships on the sea.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="icon_tmp.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/wiki.css">
+<link rel="stylesheet" href="../wiki-switcher.css">
+<link rel="stylesheet" href="../theme.css">
+<script src="../theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<button type="button" class="theme-toggle theme-toggle-float" data-theme-toggle aria-pressed="true" aria-label="Switch color mode">
+  <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"/></svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+  <span data-theme-label>Light</span>
+</button>
+
+<header class="nav">
+  <div class="wiki-switcher" data-wiki-switcher>
+    <button type="button" class="wiki-switcher__trigger" aria-expanded="false" aria-haspopup="listbox">
+      <img class="wiki-switcher__icon" src="icon_tmp.png" alt="">
+      <span class="wiki-switcher__label">
+        <span class="name">Omurtag</span>
+        <span class="sub">Design wiki</span>
+      </span>
+      <svg class="wiki-switcher__chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <ul class="wiki-switcher__menu" role="listbox" aria-label="Switch site" hidden>
+      <li>
+        <a class="wiki-switcher__option" role="option" href="../index.html">
+          <img class="wiki-switcher__icon" src="../pinefig%20logo.png" alt="">
+          <span class="wiki-switcher__option-text">
+            <span class="name">Pine Fig</span>
+            <span class="sub">Studio site</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="wiki-switcher__option" role="option" href="index.html#/core/one-page-gdd" aria-current="page">
+          <img class="wiki-switcher__icon" src="icon_tmp.png" alt="">
+          <span class="wiki-switcher__option-text">
+            <span class="name">Omurtag</span>
+            <span class="sub">Design wiki</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="wiki-switcher__option" role="option" href="../AOS%20wiki/index.html">
+          <img class="wiki-switcher__icon" src="../AOS%20wiki/icon.png" alt="">
+          <span class="wiki-switcher__option-text">
+            <span class="name">Allure of the Supernal</span>
+            <span class="sub">Design codex</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </div>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#/core/one-page-gdd" data-nav="core">Core</a>
+    <a href="#/world/overview" data-nav="world">World</a>
+    <a href="#/economy/resources" data-nav="economy">Economy</a>
+    <a href="#/military/ships" data-nav="military">Military</a>
+    <a href="#/society/alliances" data-nav="society">Society</a>
+  </nav>
+  <form class="search" role="search" onsubmit="return false">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="M16 16.5L20 20.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <label class="sr-only" for="omurtag-search">Search the wiki</label>
+    <input id="omurtag-search" data-search type="search" placeholder="Search systems" autocomplete="off">
+    <div class="search-results" data-results></div>
+  </form>
+</header>
+
+<div class="codex-shell">
+  <aside class="page-tree" data-page-tree aria-label="Pages in this section"></aside>
+  <main id="view"></main>
+</div>
+
+<footer class="site">
+  <span>Omurtag — internal design wiki. Draft systems; numbers and copy will move in development.</span>
+  <span><a href="../index.html">Pine Fig</a></span>
+</footer>
+
+<script src="../wiki-switcher.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
