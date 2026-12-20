@@ -1,0 +1,74 @@
+{
+  "id": "missions",
+  "section": "military",
+  "kicker": "Military",
+  "title": "Pillage, occupation, and blockade",
+  "lede": "The mission is chosen before anyone steps off. Piracy and escort happen on the open sea. Pillage, occupation, and blockade apply to towns and harbours.",
+  "blocks": [
+    {
+      "id": "b-6c",
+      "type": "title",
+      "text": "Piracy"
+    },
+    {
+      "id": "b-6d",
+      "type": "paragraph",
+      "text": "A battleship pirates a trade ship, not a town. You need the trader inside the vision of one of your fleets, which is how the sea reveals traffic between islands. Send the battleships onto that ship and they try to take the cargo. The full rules of vision and of the route are on [Ships and routes](#/military/ships)."
+    },
+    {
+      "id": "b-6e",
+      "type": "title",
+      "text": "Escort"
+    },
+    {
+      "id": "b-6f",
+      "type": "paragraph",
+      "text": "Assign battleships to travel with your own trade ships. They load with the convoy or join it, and they sail the same drawn route. A pirate who hits an escorted haul has to fight the escort. Capture becomes harder. It does not become impossible, and the escort can be lost."
+    },
+    {
+      "id": "b-6g",
+      "type": "title",
+      "text": "Pillage"
+    },
+    {
+      "id": "b-6h",
+      "type": "paragraph",
+      "text": "Pillage sends a land force to break the garrison and load whatever the warehouse is not protecting. Cargo ships have to come along or the loot has nowhere to sit. During the loading, each cargo ship takes on goods at a fixed pace, classically fifteen units a minute, no matter how high the port is. Extra ships mean a faster theft, not a bigger warehouse on the way home."
+    },
+    {
+      "id": "b-6i",
+      "type": "paragraph",
+      "text": "You can pillage a neighbour on your own island even if their harbour is blockaded, because that raid walks. You cannot sail a pillage into a blockaded port. The ships turn around as if a fleet were already defending. If a sea raid arrives while a naval battle is still being fought there, it goes home. The harbour has to be yours before the army lands."
+    },
+    {
+      "id": "b-6j",
+      "type": "title",
+      "text": "Occupation"
+    },
+    {
+      "id": "b-6k",
+      "type": "paragraph",
+      "text": "Occupation stations your army in the town after the fight. There is no timer that sends them home. While they stay, upkeep is doubled. You can open that town's view, and your alliance can move troops there and use it as a bridgehead for the next order. You cannot pillage a town you are already occupying. The palace limits how many occupations you may hold at once, the same way it limits colonies: the level is the cap."
+    },
+    {
+      "id": "b-6l",
+      "type": "paragraph",
+      "text": "The owner can still keep forces of their own in the town, and you can see those forces from the occupied view. Ending the occupation is two steps: send your army away, then cancel the occupation from the palace. Leaving the units there and only clicking cancel does not finish it."
+    },
+    {
+      "id": "b-6m",
+      "type": "title",
+      "text": "Blockade"
+    },
+    {
+      "id": "b-6n",
+      "type": "paragraph",
+      "text": "Blockade parks warships on a harbour. The town cannot trade, cannot send or receive goods, cannot attack overseas, and cannot found a colony. Cargo ships that run the cordon lose the cargo and scatter. More than one player can add a fleet to the same blockade. A later fleet does not steal the first player's right. It joins, and that player's own troops can pass only once their own blockade is in place."
+    },
+    {
+      "id": "b-6o",
+      "type": "paragraph",
+      "text": "Breaking it is a mission of its own, free harbour, which starts the sea battle. Sitting in the town and building new ships does not throw those ships into the fight by itself."
+    }
+  ]
+}

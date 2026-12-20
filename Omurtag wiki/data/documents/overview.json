@@ -1,0 +1,55 @@
+{
+  "id": "overview",
+  "section": "world",
+  "kicker": "Omurtag",
+  "title": "How Omurtag plays",
+  "lede": "A persistent city strategy game on islands, archipelagos, and a continent. You choose hexes, share mines with neighbours, trade gold against labour, and armies move in real time before they fight.",
+  "blocks": [
+    {
+      "id": "b-2r",
+      "type": "note",
+      "text": "Pages in this wiki are working design. Numbers and copy will move as implementation catches up. Sea movement is on [Ships and routes](#/military/ships)."
+    },
+    {
+      "id": "b-2s",
+      "type": "title",
+      "text": "The loop"
+    },
+    {
+      "id": "b-2t",
+      "type": "paragraph",
+      "text": "You found a town on an island in an archipelago. The town grows while you are away. Citizens pay gold, or you pull them off that tax roll and send them to cut wood, dig marble, or study. Buildings and units take real time. Goods that move between your towns do not vanish into a report. You see the ships load, and you see them travel the open sea."
+    },
+    {
+      "id": "b-2u",
+      "type": "paragraph",
+      "text": "A session is a set of decisions with delayed results: assign workers, queue a building, spend banked research, load a fleet, answer an incoming raid. The game is not one battle. It is the calendar those battles sit on."
+    },
+    {
+      "id": "b-2v",
+      "type": "title",
+      "text": "Four pressures"
+    },
+    {
+      "id": "b-2w",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Gold against labour. Every worker and scientist is a citizen who stops paying tax.",
+        "The island is shared. Wood and the local luxury are raised by everyone who lives there, so neighbours are both partners and rivals.",
+        "Distance is time. Hex placement sets infrastructure and change delays; fleets move at their slowest member and loading a ship is part of the journey.",
+        "Information is hidden until you pay for it, with spies, or until an army arrives and the report tells you what was there."
+      ]
+    },
+    {
+      "id": "b-2x",
+      "type": "title",
+      "text": "Where to read next"
+    },
+    {
+      "id": "b-2y",
+      "type": "paragraph",
+      "text": "The design argument is on [Pillars](#/core/pillars) and the [One Page Game Design Document](#/core/one-page-gdd). If you play mostly offline, read [Automation and rule blueprints](#/core/automation) next. The systems start with [Islands, land, and settlement](#/world/islands) and [Resources](#/economy/resources). Combat only makes sense after [Travel](#/military/travel): the fight is the last step of a trip you already committed to."
+    }
+  ]
+}

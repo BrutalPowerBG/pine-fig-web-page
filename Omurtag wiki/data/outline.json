@@ -1,0 +1,57 @@
+{
+  "sections": [
+    {
+      "id": "core",
+      "label": "Core",
+      "pages": [
+        "one-page-gdd",
+        "pillars",
+        "automation",
+        "ten-page-gdd"
+      ]
+    },
+    {
+      "id": "world",
+      "label": "World",
+      "pages": [
+        "overview",
+        "islands",
+        "colonies"
+      ]
+    },
+    {
+      "id": "economy",
+      "label": "Economy",
+      "pages": [
+        "resources",
+        "citizens",
+        "buildings",
+        "research",
+        "trade"
+      ]
+    },
+    {
+      "id": "military",
+      "label": "Military",
+      "pages": [
+        "ships",
+        "armies",
+        "travel",
+        "land-battles",
+        "fleets",
+        "missions"
+      ]
+    },
+    {
+      "id": "society",
+      "label": "Society",
+      "pages": [
+        "agents",
+        "alliances",
+        "espionage",
+        "miracles",
+        "government"
+      ]
+    }
+  ]
+}

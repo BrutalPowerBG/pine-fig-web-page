@@ -1,0 +1,131 @@
+{
+  "id": "automation",
+  "section": "core",
+  "kicker": "Core",
+  "title": "Automation and rule blueprints",
+  "lede": "Pillar 6 in practice. You compose small programs from fixed blocks so the empire keeps making decisions when you are not in the client.",
+  "blocks": [
+    {
+      "id": "b-18",
+      "type": "note",
+      "text": "Block list, action catalogue, and blueprint limits are not locked. The intent is script-like power with a capped vocabulary so balance and support stay possible."
+    },
+    {
+      "id": "b-19",
+      "type": "title",
+      "text": "Scope"
+    },
+    {
+      "id": "b-1a",
+      "type": "paragraph",
+      "text": "Automation is not a single feature tucked into the court or the harbour. It is the **default answer** to repetition. Staffing sliders, spending research when the bank is full, launching escorts when a convoy enters danger, swapping an agent after a trait event, picking sea tactics, queueing the next building, and answering espionage reports should all be **delegable**. Some players will touch none of this. Others will run the empire almost entirely through blueprints. Both are in scope."
+    },
+    {
+      "id": "b-1b",
+      "type": "paragraph",
+      "text": "Manual play always wins. A blueprint runs only when you enabled it and only within the rights the game already gives your account. It does not bypass [Pillars](#/core/pillars): it cannot invent a second luxury, hide a convoy from vision, or strip corruption without the buildings and governments that earn the relief."
+    },
+    {
+      "id": "b-1c",
+      "type": "title",
+      "text": "Blueprint editor"
+    },
+    {
+      "id": "b-1d",
+      "type": "paragraph",
+      "text": "A **rule blueprint** is a named script the server evaluates on a schedule and when events fire. The UI should feel **almost like programming**: branches, comparisons, and a readable event log when a rule runs or fails a check. It is **not** arbitrary code. You snap together **limited components** the designers expose, the way a visual language keeps one foot in balance and one foot in expressiveness."
+    },
+    {
+      "id": "b-1e",
+      "type": "title",
+      "text": "Components"
+    },
+    {
+      "id": "b-1f",
+      "type": "paragraph",
+      "text": "The vocabulary is small on purpose. Typical blocks:"
+    },
+    {
+      "id": "b-1g",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**When / On event** — start a run because something happened: building finished, fleet spotted, spy caught, agent trait fired, miracle cooled down, inbound raid timer started, blueprint timer ticked.",
+        "**If** — choose a branch. Combine with checks below.",
+        "**Check** — compare a **parameter** to a value or to another parameter: equals, greater than, between, is true, is in range.",
+        "**And / Or** — group checks. Depth limits are tuning; the design target is enough for real strategies, not enough for obfuscated spaghetti.",
+        "**Then / Else** — run **actions** on the success or failure side.",
+        "**Wait** — defer until a time, a timer, or a condition becomes true.",
+        "**Stop** — end this blueprint run without chaining further actions."
+      ]
+    },
+    {
+      "id": "b-1h",
+      "type": "paragraph",
+      "text": "More blocks will appear as systems ship. Each new block is reviewed so it cannot do work the UI cannot do."
+    },
+    {
+      "id": "b-1i",
+      "type": "title",
+      "text": "Readable parameters"
+    },
+    {
+      "id": "b-1j",
+      "type": "paragraph",
+      "text": "Checks pull from a shared **parameter catalogue**. Design target: **almost any major stat** in the sim can be referenced in a condition. Examples, not an exhaustive list:"
+    },
+    {
+      "id": "b-1k",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**Town and colony** — population cap headroom, happiness, corruption, gold in treasury, warehouse fill and safe amounts, building queue state, citizens assigned to tax, mine, academy, temple.",
+        "**Island and world** — luxury type, miracle faith, coordinates, distance to another town, game time and server time where relevant.",
+        "**Military** — army or fleet size by line, slowest speed in a stack, march or sail ETA, upkeep band, mission type, whether a harbour is blockaded, occupation state.",
+        "**Agents** — occupation held, characteristic values, age modifiers, traits present, recent sabotage or intrigue flags, court policy reputation.",
+        "**Economy and science** — research bank, known technologies, trade offers, convoy loading percent, escort assigned or not.",
+        "**Events** — last event of a category, severity, which town or agent it touched."
+      ]
+    },
+    {
+      "id": "b-1l",
+      "type": "paragraph",
+      "text": "Parameters are typed. You cannot compare wine to a ship name. The editor suggests legal fields so broken blueprints fail at save time, not silently at three in the morning."
+    },
+    {
+      "id": "b-1m",
+      "type": "title",
+      "text": "Actions"
+    },
+    {
+      "id": "b-1n",
+      "type": "paragraph",
+      "text": "**Then** blocks call **actions** the player could have taken in the UI, bounded by the same gates. Assign workers, queue a building, spend research, send or recall a fleet, set escort doctrine, reassign an agent, enable a miracle, file a spy mission, execute court punishment policy, apply an open-sea tactic preset, and similar. If an action is too dangerous to automate without confirmation, the design can require a one-time player toggle on that blueprint or cap how often it may fire."
+    },
+    {
+      "id": "b-1o",
+      "type": "title",
+      "text": "Where blueprints attach"
+    },
+    {
+      "id": "b-1p",
+      "type": "paragraph",
+      "text": "System-specific automation is **the same engine**, not a dozen special cases. [Agents](#/society/agents) court policies are blueprints focused on roster logic. Open-sea [presets and the advisor](#/military/ships) are blueprints focused on tactical categories. Town advisors can surface the first simple rules; the full editor is for players who want one empire-wide program library."
+    },
+    {
+      "id": "b-1q",
+      "type": "paragraph",
+      "text": "Blueprints can call other blueprints only if we add an explicit sub-rule block. The default is flat scripts per domain so debugging a misfire stays human-possible."
+    },
+    {
+      "id": "b-1r",
+      "type": "title",
+      "text": "Failure and logging"
+    },
+    {
+      "id": "b-1s",
+      "type": "paragraph",
+      "text": "When a check fails or an action cannot run, the run should leave a **log line**: which rule, which condition, which missing resource. Silent failure is unacceptable for a system players trust while offline. Players tune rules from the log the way they tune a city from advisors."
+    }
+  ]
+}

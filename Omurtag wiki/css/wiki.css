@@ -176,6 +176,7 @@ h1, h2, h3 {
 }
 .search-results a:hover,
 .search-results a:focus { background: rgba(240, 198, 122, 0.08); }
+.search-results span { display: block; padding: 10px 12px; color: var(--cream-faint); }
 .search-results small {
   display: block;
   color: var(--cream-faint);
@@ -194,6 +195,8 @@ h1, h2, h3 {
   margin: 18px auto 48px;
   align-items: start;
 }
+.codex-main { min-width: 0; }
+.codex-main > .readonly-banner { width: auto; margin: 0 0 12px; }
 .page-tree {
   position: sticky;
   top: calc(var(--nav-full-h) + 16px);

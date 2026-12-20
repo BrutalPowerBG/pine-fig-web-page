@@ -1,0 +1,125 @@
+/* Shared design-document editor. Tokens (--gold, --cream, --line) come from each wiki. */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong, rgba(240, 198, 122, 0.38));
+  background: transparent;
+  color: var(--cream, inherit);
+  text-decoration: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+}
+.btn.primary, .btn[aria-pressed="true"] {
+  background: var(--gold, #f0c67a);
+  color: #1a140c;
+  border-color: transparent;
+}
+.btn.ghost { color: var(--cream-dim, inherit); }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.doc-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.doc-tools svg { width: 16px; height: 16px; flex: none; }
+.gdd.is-editing .doc-tools {
+  position: sticky;
+  top: calc(var(--nav-full-h, var(--nav-h, 76px)) + 8px);
+  z-index: 6;
+  margin: 0 0 12px;
+  padding: 10px 0;
+  background: rgba(7, 6, 12, 0.94);
+}
+html[data-theme="light"] .gdd.is-editing .doc-tools { background: rgba(244, 238, 228, 0.96); }
+.doc-sheet { min-height: 50vh; outline: none; }
+.doc-sheet:focus { outline: none; }
+.doc-sheet .gdd-note { font-style: italic; }
+.hint { margin: 0 0 12px; color: var(--cream-faint, rgba(246, 240, 230, 0.46)); font-size: 14px; }
+.gdd-table-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.gdd-table-tools button {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong, rgba(240, 198, 122, 0.38));
+  background: transparent;
+  color: var(--cream-dim, inherit);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+.doc-fields { display: grid; gap: 10px; margin: 16px 0; max-width: 520px; }
+.doc-fields label { display: grid; gap: 4px; color: var(--cream-dim, inherit); font-size: 13px; }
+.doc-fields input, .doc-fields textarea, .doc-fields select,
+.modal input, .modal textarea, .modal select {
+  width: 100%;
+  color: var(--cream, inherit);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line, rgba(240, 198, 122, 0.16));
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+}
+.edit-row { display: flex; gap: 8px; margin-top: 12px; }
+.readonly-banner {
+  position: relative;
+  z-index: 2;
+  margin: 14px auto 0;
+  width: min(1180px, calc(100% - 64px));
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 115, 64, 0.45);
+  background: rgba(255, 115, 64, 0.1);
+  color: var(--cream-dim, inherit);
+  font-size: 14px;
+}
+.readonly-banner[hidden] { display: none; }
+.readonly-banner strong { margin-right: 4px; }
+.readonly-banner code { font-size: 13px; }
+
+#modal-root { position: relative; z-index: 80; }
+#modal-root.open .modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+.modal {
+  position: fixed;
+  left: 50%;
+  top: 12vh;
+  transform: translateX(-50%);
+  width: min(480px, calc(100% - 32px));
+  padding: 22px;
+  border-radius: 16px;
+  background: #16141f;
+  color: var(--cream, #f6f0e6);
+  border: 1px solid rgba(240, 198, 122, 0.28);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+html[data-theme="light"] .modal { background: #f7f1e6; color: #201a12; }
+.modal h3 { margin: 0 0 10px; font-size: 28px; }
+.modal label { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; font-size: 13px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+#toast-root {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.toast {
+  min-width: 240px;
+  max-width: 380px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #16141f;
+  color: var(--cream, #f6f0e6);
+  border: 1px solid rgba(240, 198, 122, 0.38);
+}
+.toast-ok { border-color: var(--gold, #f0c67a); }
+.toast-err { border-color: #ff7340; }
+.toast.is-out { opacity: 0; }

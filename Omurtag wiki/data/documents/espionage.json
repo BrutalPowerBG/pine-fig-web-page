@@ -1,0 +1,34 @@
+{
+  "id": "espionage",
+  "section": "society",
+  "kicker": "Society",
+  "title": "Espionage",
+  "lede": "The map shows towns. It does not show the garrison, the warehouse, or the research bank. Spies are how you buy a look, and being seen is the price.",
+  "blocks": [
+    {
+      "id": "b-7r",
+      "type": "paragraph",
+      "text": "The hideout is the building, and Espionage on the science line is the gate. Spies are sent at a town the way a raid is sent at a town, but the payload is a report: what is stored, what is stationed, what the academy has spent. Without that report, a pillage is a guess about the wall and the warehouse, and a guess is how you lose the heavy infantry the scatter rule is there to punish."
+    },
+    {
+      "id": "b-7s",
+      "type": "paragraph",
+      "text": "The defender's counterplay is detection. A caught spy is information in the other direction: someone is looking, which is often the real news, because the raid has not left port yet. Higher hideouts and the matching research shift the odds. The exact chance is server math. The design is that information has a failure mode, so scouting is not a free click."
+    },
+    {
+      "id": "b-7t",
+      "type": "paragraph",
+      "text": "Espionage does not move goods and does not join the fifteen-minute rounds. It sits in front of [Travel](#/military/travel). You look, then you load the ships, then the defender still has the whole journey to answer."
+    },
+    {
+      "id": "b-7u",
+      "type": "paragraph",
+      "text": "The empire's **master of spies** is a named agent, not a building level. Their characteristics shift detection odds, mission quality, and how much a caught spy costs either side. Death and reassignment follow the same court rules as a general or an admiral. See [Agents](#/society/agents)."
+    },
+    {
+      "id": "b-7v",
+      "type": "note",
+      "text": "Detection odds and mission labels are still being tuned. The role of the system on this page is the design intent."
+    }
+  ]
+}

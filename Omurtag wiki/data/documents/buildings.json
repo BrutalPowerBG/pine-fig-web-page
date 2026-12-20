@@ -1,0 +1,44 @@
+{
+  "id": "buildings",
+  "section": "economy",
+  "kicker": "Economy",
+  "title": "Buildings",
+  "lede": "A building is a timer paid in materials. Its level is a cap: housing, storage, garrison size, or how many scientists the town can hold.",
+  "blocks": [
+    {
+      "id": "b-3v",
+      "type": "paragraph",
+      "text": "Each town upgrades one building at a time. The action occupies the town until the timer finishes. That single queue is the pace of the early game. A premium currency can open extra convenience, such as another builder, but the design assumes you pick one improvement and live with it."
+    },
+    {
+      "id": "b-3w",
+      "type": "title",
+      "text": "What the levels actually limit"
+    },
+    {
+      "id": "b-3x",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Town hall: how many people the town can house.",
+        "Warehouse: how much you can store, and how much a raid cannot take.",
+        "Academy: how many scientists this town can employ.",
+        "Barracks and shipyard: which units you can train, and how large a battle line the town can field.",
+        "Trading port: how fast ships load, and, with the shipyard, how wide a sea battle is.",
+        "Wall: a defender that must be breached before the field fully opens, and a garrison limit.",
+        "Palace and Governor's Residence: how many colonies you may own, and how much corruption those colonies suffer.",
+        "Tavern, museum, temple, embassy, hideout: happiness, faith, diplomacy, and spies."
+      ]
+    },
+    {
+      "id": "b-3y",
+      "type": "paragraph",
+      "text": "Later researches unlock workshops that reduce the material cost of construction or of units, one material at a time. They do not create resources. They make the resources you already shipped go further, which is why a high-level reducer is an economic building even though it sits next to the barracks."
+    },
+    {
+      "id": "b-3z",
+      "type": "paragraph",
+      "text": "Military buildings also size the battlefield. A low town hall deploys fewer soldiers at once. A low port deploys fewer ships. The rest wait as reserves and step in when a slot dies. Upgrading the building is how you stop winning the first contact and then feeding a larger enemy from a short bench."
+    }
+  ]
+}

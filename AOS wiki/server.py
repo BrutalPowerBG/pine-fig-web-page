@@ -24,6 +24,18 @@ from urllib.parse import quote, urlsplit
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(ROOT)
+
+
+def load_wikidocs():
+    import importlib.util
+    path = os.path.join(SITE, "wiki-docs", "handler.py")
+    spec = importlib.util.spec_from_file_location("wikidocs_handler", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+WIKIDOCS = load_wikidocs()
 DATA = os.path.join(ROOT, "data")
 MAX_BODY = 40 * 1024 * 1024
 
@@ -77,6 +89,8 @@ class CodexHandler(SimpleHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self) -> None:
+        if WIKIDOCS.handle(self, "GET", SITE):
+            return
         route = urlsplit(self.path).path
         if route == "/__codex/status":
             self.send_json({"ok": True})
@@ -87,6 +101,8 @@ class CodexHandler(SimpleHTTPRequestHandler):
         super().do_GET()
 
     def do_POST(self) -> None:
+        if WIKIDOCS.handle(self, "POST", SITE):
+            return
         route = urlsplit(self.path).path
         if route != "/__codex/commit":
             self.send_json({"ok": False, "error": "Unknown request."}, 404)

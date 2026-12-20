@@ -1,0 +1,40 @@
+{
+  "id": "colonies",
+  "section": "world",
+  "kicker": "World",
+  "title": "Colonies",
+  "lede": "One capital, then more towns, each bought so the empire can touch a luxury the capital's island does not have.",
+  "blocks": [
+    {
+      "id": "b-37",
+      "type": "paragraph",
+      "text": "The first town is the capital. Further towns are colonies. A colony is a full town: its own buildings, workers, warehouse, and garrison. It is not a district of the capital. Gold is the exception. Gold is one treasury for the whole empire. Wood, wine, marble, crystal, and sulphur sit in the town that holds them until a ship moves them."
+    },
+    {
+      "id": "b-38",
+      "type": "paragraph",
+      "text": "The Palace in the capital is the gate. Its level decides how many colonies you may found. Each colony needs a Governor's Residence. If that residence is below the number of colonies you own, the colony is corrupt, and corruption cuts what workers and scientists produce there. The rule is spelled out on [Corruption and government](#/society/government)."
+    },
+    {
+      "id": "b-39",
+      "type": "title",
+      "text": "Why found another town"
+    },
+    {
+      "id": "b-3a",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "To stand on an island whose luxury you cannot produce at home.",
+        "To put another academy, barracks, or port into the empire.",
+        "To stage troops closer to a rival, because travel time is the real range of an army.",
+        "To claim a hex position you could not reach from the capital: better terrain, luxury proximity, or alliance geography on [Islands, land, and settlement](#/world/islands)."
+      ]
+    },
+    {
+      "id": "b-3b",
+      "type": "paragraph",
+      "text": "The cost of sprawl is corruption, more buildings to keep fed, and more ports that can be blockaded. A second town that cannot staff its mine is only a long walk for your existing workers' gold."
+    }
+  ]
+}

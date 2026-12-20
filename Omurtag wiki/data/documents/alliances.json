@@ -1,0 +1,24 @@
+{
+  "id": "alliances",
+  "section": "society",
+  "kicker": "Society",
+  "title": "Alliances and treaties",
+  "lede": "The alliance is the unit of war. A cultural treaty is a different contract, and it pays happiness instead of letting you share a garrison.",
+  "blocks": [
+    {
+      "id": "b-7o",
+      "type": "paragraph",
+      "text": "An embassy is how a town joins that political layer. Allies can send armies and fleets to each other's towns, fight in the same land battle when they raid the same target, and stage from a town one of them occupies. Morale in a battle notices when one side has brought more players than the other. A lone city against three alliances' reinforcements is not the same fight as a lone city against one raid."
+    },
+    {
+      "id": "b-7p",
+      "type": "paragraph",
+      "text": "A cultural-goods treaty is signed through museums, not through the embassy. Each exchange of exhibits adds happiness, and the number of such deals you may hold is capped by your museum levels. You can have a cultural treaty with someone who is not an ally, and you can be allied with someone who has never lent you an exhibit. Attacking a cultural partner is one of the acts that stirs corruption. The game treats the broken courtesy as a political cost, not only as a lost happiness icon."
+    },
+    {
+      "id": "b-7q",
+      "type": "paragraph",
+      "text": "Diplomacy beyond that is mostly human. The software does not need a detailed peace conference. The tools that matter are the shared garrison, the shared occupation, and the blockade you can stack with another fleet. Everything else is chat and reputation on that server."
+    }
+  ]
+}

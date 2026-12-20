@@ -6,11 +6,12 @@
 <title>How Omurtag plays — Omurtag</title>
 <meta name="description" content="Omurtag systems wiki. Island cities and ships on the sea.">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="icon_tmp.png" type="image/png">
+<link rel="icon" href="tervel_icon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/wiki.css">
+<link rel="stylesheet" href="../wiki-docs/editor.css">
 <link rel="stylesheet" href="../wiki-switcher.css">
 <link rel="stylesheet" href="../theme.css">
 <script src="../theme.js"></script>
@@ -24,9 +25,9 @@
 </button>
 
 <header class="nav">
-  <div class="wiki-switcher" data-wiki-switcher>
+  <div class="wiki-switcher" data-wiki-switcher data-wiki-kind="game">
     <button type="button" class="wiki-switcher__trigger" aria-expanded="false" aria-haspopup="listbox">
-      <img class="wiki-switcher__icon" src="icon_tmp.png" alt="">
+      <img class="wiki-switcher__icon" src="tervel_icon.png" alt="">
       <span class="wiki-switcher__label">
         <span class="name">Omurtag</span>
         <span class="sub">Design wiki</span>
@@ -35,7 +36,7 @@
     </button>
     <ul class="wiki-switcher__menu" role="listbox" aria-label="Switch site" hidden>
       <li>
-        <a class="wiki-switcher__option" role="option" href="../index.html">
+        <a class="wiki-switcher__option wiki-switcher__option--studio" role="option" href="../index.html">
           <img class="wiki-switcher__icon" src="../pinefig%20logo.png" alt="">
           <span class="wiki-switcher__option-text">
             <span class="name">Pine Fig</span>
@@ -44,8 +45,8 @@
         </a>
       </li>
       <li>
-        <a class="wiki-switcher__option" role="option" href="index.html#/core/one-page-gdd" aria-current="page">
-          <img class="wiki-switcher__icon" src="icon_tmp.png" alt="">
+        <a class="wiki-switcher__option wiki-switcher__option--game" role="option" href="index.html#/core/one-page-gdd" aria-current="page">
+          <img class="wiki-switcher__icon" src="tervel_icon.png" alt="">
           <span class="wiki-switcher__option-text">
             <span class="name">Omurtag</span>
             <span class="sub">Design wiki</span>
@@ -53,7 +54,7 @@
         </a>
       </li>
       <li>
-        <a class="wiki-switcher__option" role="option" href="../AOS%20wiki/index.html">
+        <a class="wiki-switcher__option wiki-switcher__option--game" role="option" href="../AOS%20wiki/index.html">
           <img class="wiki-switcher__icon" src="../AOS%20wiki/icon.png" alt="">
           <span class="wiki-switcher__option-text">
             <span class="name">Allure of the Supernal</span>
@@ -80,7 +81,14 @@
 
 <div class="codex-shell">
   <aside class="page-tree" data-page-tree aria-label="Pages in this section"></aside>
-  <main id="view"></main>
+  <div class="codex-main">
+    <div class="readonly-banner" data-readonly-banner hidden>
+      <strong>Read-only copy.</strong>
+      Saving needs the local wiki server. From the Pine Fig folder run <code>python wiki-docs/server.py</code>,
+      or double-click <b>Open wiki.bat</b> in the wiki-docs folder, then use the address it prints.
+    </div>
+    <main id="view"></main>
+  </div>
 </div>
 
 <footer class="site">
@@ -88,8 +96,12 @@
   <span><a href="../index.html">Pine Fig</a></span>
 </footer>
 
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+<script src="../wiki-docs/store.js"></script>
+<script src="../wiki-docs/editor.js"></script>
+<script src="data/bundle.js"></script>
 <script src="../wiki-switcher.js"></script>
-<script src="js/pages.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

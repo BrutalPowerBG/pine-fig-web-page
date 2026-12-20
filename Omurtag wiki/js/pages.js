@@ -1,4 +1,4 @@
-/* Omurtag — internal systems wiki. Block content lives in pages below. */
+/* Omurtag — page text now lives in data/documents/. This file is the last snapshot before that move. */
 window.IKA = {
   sections: [
     {
@@ -160,10 +160,10 @@ window.IKA = {
           { label: "Player profile", text: "People who like a city that keeps running while they are away, and who will check the sea." }
         ] },
         { type: "title", text: "Game Outline" },
-        { type: "paragraph", text: "Omurtag is a massively multiplayer city strategy game set on a map of Greek islands. Each player rules one capital and, later, colonies. Other players occupy the other slots on those islands. The session is asynchronous: you set workers, a building, a research spend, and a fleet, then you leave. Their timers finish whether you are looking or not." },
+        { type: "paragraph", text: "Omurtag is a massively multiplayer city strategy game on a map of islands, archipelagos, and a continent. Each player rules one capital and, later, colonies placed on chosen hexes. Other players occupy the same landmasses under their own territory locks. The session is asynchronous: you set workers, a building, a research spend, and a fleet, then you leave. Their timers finish whether you are looking or not." },
         { type: "paragraph", text: "The outline is the six pillars on [Pillars](#/core/pillars). Gold against labour. A shared island and a private town. One luxury per island. Travel time as the first phase of war. You only fully receive what you can govern. Automate what you will not babysit, through [rule blueprints](#/core/automation)." },
         { type: "title", text: "Game Story Summary" },
-        { type: "paragraph", text: "The fiction is the classical Aegean, not a campaign. You are the ruler of a polis among other poleis. The gods are not narrators. They are the island miracle: Ares, Athena, Poseidon, and the rest, funded by the neighbours and switched on for a few hours." },
+        { type: "paragraph", text: "The fiction is a classical age of city states, not a campaign. You are the ruler of one polis among rivals on shared land and sea. The gods are not narrators. They are the island miracle: Ares, Athena, Poseidon, and the rest, funded by the neighbours and switched on for a few hours." },
         { type: "paragraph", text: "The story that actually accumulates is the server's. Who paid for the saw mill. Who signed the cultural treaty. Who was still at sea when the harbour closed. There is no final chapter. A world ends when the server does, or when the towns on it go quiet." },
         { type: "title", text: "Game Flow" },
         { type: "paragraph", text: "Open the town. Read the advisors: building done, research bank full, a raid on the clock. Then look at the map. Goods you sent are ships, first loading, then underway on a drawn route. Assign citizens between tax, the mine, the academy, and the temple. Queue the one building this town is allowed to work on. If the point bank covers a technology, spend it. If a convoy is about to sail into someone else's vision, decide whether it has an escort." },
@@ -173,8 +173,8 @@ window.IKA = {
         { type: "paragraph", text: "**Move goods on purpose.** A colony on a marble island does not feed a capital that needed sulphur. The haul is a trade ship you can see load and then sail. A battleship escort is how you keep it. A pirate is how someone else takes it. Closing a harbour with a blockade is how you shut the port itself." },
         { type: "paragraph", text: "**Commit the force before you see the result.** You pick pillage, occupation, or blockade at departure. The battle, if there is one, is fifteen-minute rounds on a field sized by the defender's buildings. Morale can end it before the last unit does." },
         { type: "title", text: "Game World" },
-        { type: "paragraph", text: "The world is a coordinate grid of islands. Every island has a saw mill, exactly one luxury deposit, a fixed set of town slots, and one miracle. Two towns on the same island are half a spacing apart and their armies walk. Two towns on different islands are the straight-line distance, and the troops must fit on ships." },
-        { type: "paragraph", text: "Nothing on the map is neutral wilderness you clear for loot. The other slots are other accounts. An empty-looking island is either young, abandoned, or full of people who have not logged in. The systems pages for this are [Islands and towns](#/world/islands) and [Colonies](#/world/colonies)." },
+        { type: "paragraph", text: "The world mixes small islands, typical islands, giant islands with satellites, archipelagos, and a continent. Full detail is on [Islands, land, and settlement](#/world/islands). Every island still has a saw mill, one luxury, and one miracle. Cities are placed on hexes with expanding territory locks, not on fixed slots. Distance to resources demands infrastructure and delays changes unless gold rushes the clock." },
+        { type: "paragraph", text: "Nothing on the map is neutral wilderness you clear for loot. Locked hexes and other empires are the map. An empty-looking island is either young, poorly placed, abandoned, or full of people who have not logged in. Colonies are spelled out on [Colonies](#/world/colonies)." },
         { type: "title", text: "Game Experience" },
         { type: "paragraph", text: "**The slider should feel expensive.** Adding four weak workers for one more log is a visible bad rate. The player should feel the gold leave." },
         { type: "paragraph", text: "**The sea should be a place.** You should be able to point at your own convoy, watch it load, and watch it cross. Where your fleet has vision, other people's ships are in that place too. A timer in an advisor is not enough." },
@@ -216,7 +216,7 @@ window.IKA = {
           "Information is hidden until you pay for it, with spies, or until an army arrives and the report tells you what was there."
         ] },
         { type: "title", text: "Where to read next" },
-        { type: "paragraph", text: "The design argument is on [Pillars](#/core/pillars) and the [One Page Game Design Document](#/core/one-page-gdd). If you play mostly offline, read [Automation and rule blueprints](#/core/automation) next. The systems start with [Islands and towns](#/world/islands) and [Resources](#/economy/resources). Combat only makes sense after [Travel](#/military/travel): the fight is the last step of a trip you already committed to." }
+        { type: "paragraph", text: "The design argument is on [Pillars](#/core/pillars) and the [One Page Game Design Document](#/core/one-page-gdd). If you play mostly offline, read [Automation and rule blueprints](#/core/automation) next. The systems start with [Islands, land, and settlement](#/world/islands) and [Resources](#/economy/resources). Combat only makes sense after [Travel](#/military/travel): the fight is the last step of a trip you already committed to." }
       ]
     },
     islands: {
@@ -454,7 +454,7 @@ window.IKA = {
         { type: "paragraph", text: "Time in minutes is 1,200 divided by that speed, multiplied by the straight-line distance between the two islands' coordinates. 1,200 minutes is twenty hours, which is why the speed number is 'per twenty hours'. A trip between two towns on the same island uses a distance of one half, and the troops do not board ships. They step off immediately and walk." },
         { type: "paragraph", text: "Leaving the island is a picture, not only a formula. Troops occupy cargo space the way goods do. You see the ships load at the port, then you see them on the route. A higher port, or a hull fitted to load faster, shortens the wait at the dock. Only then does the sea leg start. Recall and a new order are decisions about a force that is already on the water. You do not retarget a battle that has already joined." },
         { type: "paragraph", text: "Your own voyages stay on your map. Someone else's voyage shows up when it enters the vision of one of your fleets. That is what makes piracy possible, and what makes an escort worth assigning. You cannot sail a pillage into a harbour someone else has blockaded. Interception on the route is [Ships and routes](#/military/ships)." },
-        { type: "note", text: "Same-island distance of 0.5 is a rule of the travel model, not a measurement of the town slots on the island picture." }
+        { type: "note", text: "Same-island distance of 0.5 is a rule of the travel model between coordinate anchors, not hex-by-hex walks. Territorial lock and infrastructure distance are on [Islands, land, and settlement](#/world/islands)." }
       ]
     },
     "land-battles": {

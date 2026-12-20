@@ -1,0 +1,134 @@
+{
+  "id": "one-page-gdd",
+  "section": "core",
+  "kicker": "Omurtag",
+  "title": "One Page Game Design Document",
+  "lede": "Project overview. The fundamentals the rest of the wiki is measured against.",
+  "blocks": [
+    {
+      "id": "b-1",
+      "type": "fact",
+      "label": "Platform",
+      "text": "WEB"
+    },
+    {
+      "id": "b-2",
+      "type": "fact",
+      "label": "Target age of players",
+      "text": "13-60+"
+    },
+    {
+      "id": "b-3",
+      "type": "fact",
+      "label": "Age rating",
+      "text": "13+"
+    },
+    {
+      "id": "b-4",
+      "type": "fact",
+      "label": "Player profile",
+      "text": "Strategists, 4X enjoyers, Real-time MMO, Automation seekers, People who don't have time to play too much time manually"
+    },
+    {
+      "id": "b-5",
+      "type": "note",
+      "text": "Draft. Sea logistics and ship fitting are spelled out on [Ships and routes](#/military/ships)."
+    },
+    {
+      "id": "b-6",
+      "type": "title",
+      "text": "Game Summary"
+    },
+    {
+      "id": "b-mxohk60qbtldgs",
+      "type": "paragraph",
+      "text": "Omurtag is a persistent island strategy game. You rule a town on an island you share with other players. Citizens either pay gold or go to work. The island's wood and its one luxury are raised together and stored apart. When goods leave a town they leave as ships you can watch: loading at the dock, then crossing open water along a drawn route."
+    },
+    {
+      "id": "b-8",
+      "type": "title",
+      "text": "Game Outline"
+    },
+    {
+      "id": "b-mxohk60qw6d5qh",
+      "type": "paragraph",
+      "text": "There is no match clock and no scripted campaign. Progress is a set of timers: one building at a time, units in the barracks, research points in a bank, ships on the water. A session is the decisions that set those timers. The world continues after you leave."
+    },
+    {
+      "id": "b-mxohk60qzt26fl",
+      "type": "paragraph",
+      "text": "**Choose labour or gold.** Every worker, scientist, and priest is a citizen who stops paying tax."
+    },
+    {
+      "id": "b-mxohk60qiidcv1",
+      "type": "paragraph",
+      "text": "**Share the mine, keep the warehouse.** Neighbours raise the same saw mill and the same luxury pit. Only your town owns what you store and who you train."
+    },
+    {
+      "id": "b-mxohk60qnvhl4f",
+      "type": "paragraph",
+      "text": "**Lack something on purpose.** Each island makes wood and one luxury. Trade, a colony, or a raid are three answers to the material you cannot cut at home."
+    },
+    {
+      "id": "b-mxohk60q5zo84i",
+      "type": "paragraph",
+      "text": "**Let the journey be the opening of the fight.** A stack moves at its slowest member. Loading is visible at the dock. The route is drawn across the sea. A fleet gives vision, and inside that vision other players' ships are on the map. Battleships pirate trade ships. An escort makes the capture harder."
+    },
+    {
+      "id": "b-mxohk60qe4n4mt",
+      "type": "paragraph",
+      "text": "**Govern what you take.** More colonies than your residences can watch, and the output is taxed. Occupied ground costs double upkeep. The palace caps how far either can go."
+    },
+    {
+      "id": "b-mxohk60qpulmqa",
+      "type": "paragraph",
+      "text": "**Automate what you will not babysit.** Almost any recurring decision can run on player-written [rule blueprints](#/core/automation): workers, research, convoys, court policy, battle presets, and more."
+    },
+    {
+      "id": "b-g",
+      "type": "title",
+      "text": "Unique Selling Points"
+    },
+    {
+      "id": "b-mxohk60q0kqnjy",
+      "type": "paragraph",
+      "text": "**(ordered by priority)**"
+    },
+    {
+      "id": "b-mxohk60q2pbx55",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Gold against labour",
+        "A shared island and a private town",
+        "One luxury per island",
+        "Travel time as the first phase of war, with the route drawn on the sea",
+        "Corruption and caps on what you can hold",
+        "Player-authored automation through rule blueprints"
+      ]
+    },
+    {
+      "id": "b-mxohk60qqupj4y",
+      "type": "paragraph",
+      "text": "The same six, written as design rules, are on [Pillars](#/core/pillars). Blueprint syntax is on [Automation and rule blueprints](#/core/automation)."
+    },
+    {
+      "id": "b-k",
+      "type": "title",
+      "text": "Competitive Products"
+    },
+    {
+      "id": "b-mxohk60qazigg5",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Travian",
+        "Tribal Wars",
+        "OGame",
+        "Grepolis",
+        "Gladiatus",
+        "Forge of Empires"
+      ]
+    }
+  ]
+}

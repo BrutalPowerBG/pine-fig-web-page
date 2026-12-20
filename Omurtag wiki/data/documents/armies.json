@@ -1,0 +1,85 @@
+{
+  "id": "armies",
+  "section": "military",
+  "kicker": "Military",
+  "title": "Armies",
+  "lede": "Units are trained over time, paid for in materials, and kept with gold. On the field they are not a single stack of hit points. They fill named lines.",
+  "blocks": [
+    {
+      "id": "b-5b",
+      "type": "table",
+      "rows": [
+        [
+          "Line",
+          "Examples",
+          "Job"
+        ],
+        [
+          "Front",
+          "Hoplite, Steam Giant",
+          "Hold the line. Steam Giants are the late, heavier front."
+        ],
+        [
+          "Flank",
+          "Spearman, Swordsman",
+          "Guard the sides. If the flank breaks, ranged troops behind it are exposed."
+        ],
+        [
+          "Long range",
+          "Slinger, Archer, Sulphur Carabineer",
+          "Shoot from behind the front. When the ammunition is gone they can be pushed into the front."
+        ],
+        [
+          "Artillery",
+          "Ram, Catapult, Mortar",
+          "Break the wall. Without them a fortified town stays closed."
+        ],
+        [
+          "Air",
+          "Gyrocopter, Balloon-Bombardier",
+          "Gyrocopters contest the air. Balloons bomb."
+        ],
+        [
+          "Support",
+          "Cook, Doctor",
+          "Cooks hold morale. Doctors recover losses. They are not the line that has to die for the battle to end."
+        ]
+      ]
+    },
+    {
+      "id": "b-5c",
+      "type": "paragraph",
+      "text": "The barracks trains them. A workshop, once researched, improves a unit rather than adding a new name to the list."
+    },
+    {
+      "id": "b-5d",
+      "type": "title",
+      "text": "Upkeep"
+    },
+    {
+      "id": "b-5e",
+      "type": "paragraph",
+      "text": "Gold upkeep uses one rate while the army is **stationed in a friendly town**, and another while it is **marching** on the island or **embarked on ships** that have not yet returned to a friendly harbour. The rule is the same for land stacks and for fleets. Full detail of the march multiplier is on [Travel](#/military/travel)."
+    },
+    {
+      "id": "b-5f",
+      "type": "paragraph",
+      "text": "While occupying someone else's town, upkeep is doubled on top of whichever rate applies. An army you cannot feed is a gold decision, not only a combat one."
+    },
+    {
+      "id": "b-5g",
+      "type": "paragraph",
+      "text": "A force that arrives without heavy infantry can scatter instead of fighting. The front line is not optional flavour. The game treats a raid of only archers or only artillery as a mob that will not stand."
+    },
+    {
+      "id": "b-5h",
+      "type": "paragraph",
+      "text": "How many of each line can stand at once depends on the defender's town. A larger town hall opens a larger field. Everyone else is a reserve and replaces a casualty. Training three hundred hoplites does not mean three hundred fight in the first round."
+    },
+    {
+      "id": "b-5i",
+      "type": "paragraph",
+      "text": "Assign a **general** from your court to the marching stack. Their characteristics feed combat and march decisions. When the general dies, the slot is empty until you promote or recruit a replacement. Full rules are on [Agents](#/society/agents)."
+    }
+  ]
+}

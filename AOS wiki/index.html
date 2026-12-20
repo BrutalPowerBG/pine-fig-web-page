@@ -40,7 +40,7 @@
 </button>
 
 <header class="nav">
-  <div class="wiki-switcher" data-wiki-switcher>
+  <div class="wiki-switcher" data-wiki-switcher data-wiki-kind="game">
     <button type="button" class="wiki-switcher__trigger" aria-expanded="false" aria-haspopup="listbox">
       <img class="wiki-switcher__icon" src="icon.png" alt="">
       <span class="wiki-switcher__label">
@@ -51,7 +51,7 @@
     </button>
     <ul class="wiki-switcher__menu" role="listbox" aria-label="Switch site" hidden>
       <li>
-        <a class="wiki-switcher__option" role="option" href="../index.html">
+        <a class="wiki-switcher__option wiki-switcher__option--studio" role="option" href="../index.html">
           <img class="wiki-switcher__icon" src="../pinefig%20logo.png" alt="">
           <span class="wiki-switcher__option-text">
             <span class="name">Pine Fig</span>
@@ -60,8 +60,8 @@
         </a>
       </li>
       <li>
-        <a class="wiki-switcher__option" role="option" href="../Omurtag%20wiki/index.html">
-          <img class="wiki-switcher__icon" src="../Omurtag%20wiki/icon_tmp.png" alt="">
+        <a class="wiki-switcher__option wiki-switcher__option--game" role="option" href="../Omurtag%20wiki/index.html">
+          <img class="wiki-switcher__icon" src="../Omurtag%20wiki/tervel_icon.png" alt="">
           <span class="wiki-switcher__option-text">
             <span class="name">Omurtag</span>
             <span class="sub">Design wiki</span>
@@ -69,7 +69,7 @@
         </a>
       </li>
       <li>
-        <a class="wiki-switcher__option" role="option" href="index.html" aria-current="page">
+        <a class="wiki-switcher__option wiki-switcher__option--game" role="option" href="index.html" aria-current="page">
           <img class="wiki-switcher__icon" src="icon.png" alt="">
           <span class="wiki-switcher__option-text">
             <span class="name">Allure of the Supernal</span>
@@ -202,6 +202,7 @@
 <script src="js/history-view.js"></script>
 <script src="js/taxonomy.js"></script>
 <script src="js/setup-page.js"></script>
+<script src="../wiki-docs/editor.js"></script>
 <script src="js/gdd-page.js"></script>
 <script src="js/editor.js"></script>
 <script src="js/router.js"></script>

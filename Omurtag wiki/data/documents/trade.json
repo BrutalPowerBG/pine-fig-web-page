@@ -1,0 +1,29 @@
+{
+  "id": "trade",
+  "section": "economy",
+  "kicker": "Economy",
+  "title": "Trade",
+  "lede": "No town makes every luxury. A shipment is a ship. Between your own towns you always see it. On the open sea, other people see it only where their fleets are.",
+  "blocks": [
+    {
+      "id": "b-46",
+      "type": "paragraph",
+      "text": "Send wood, wine, marble, crystal, or sulphur from one of your towns to another and the order is drawn. At the origin the trade ships sit and load. When they cast off, the route runs across the open sea and the hulls move along it. Arrival is the end of that picture, not a line in a report that replaces it."
+    },
+    {
+      "id": "b-47",
+      "type": "paragraph",
+      "text": "The trading post still lists offers: a quantity, a price in gold, and a town that will send or receive it. Those offers also become ships once they leave. A higher port loads faster, and so does a hull fitted for loading. Hermes' miracle still spikes that speed for a few hours. The full fitting rules are on [Ships and routes](#/military/ships)."
+    },
+    {
+      "id": "b-48",
+      "type": "paragraph",
+      "text": "Your own convoys are always visible to you. Other players' trade ships appear where one of your fleets has vision. In that patch of sea you see them passing between islands. Outside it, their routes are not on your map."
+    },
+    {
+      "id": "b-49",
+      "type": "paragraph",
+      "text": "A trade ship with no escort is a prize. Battleships pirate cargo they can see. You answer by assigning battleships to sail with the traders, which makes the capture harder and does not make it impossible. A blockaded harbour cannot send or receive. See [Missions](#/military/missions)."
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "id": "ships",
+  "section": "military",
+  "kicker": "Military",
+  "title": "Ships and routes",
+  "lede": "A shipment is not a number moving between warehouses. It is a ship on a route.",
+  "blocks": [
+    {
+      "id": "b-4a",
+      "type": "note",
+      "text": "Slot counts and capture odds are design targets. Player-facing behaviour below is what we are building toward."
+    },
+    {
+      "id": "b-4b",
+      "type": "title",
+      "text": "Loading, then the open sea"
+    },
+    {
+      "id": "b-4c",
+      "type": "paragraph",
+      "text": "Send resources from one of your towns to another. At the origin you see the trade ships being loaded. When they are full they cast off, and the route is drawn across the open sea between the islands. The ships travel that line. You can move the map to where they are and watch them. Your own voyages stay visible to you for the whole trip."
+    },
+    {
+      "id": "b-4d",
+      "type": "paragraph",
+      "text": "Troop ships use the same picture once they leave an island. Same-island marches still walk. They do not become a sea route."
+    },
+    {
+      "id": "b-4e",
+      "type": "title",
+      "text": "Vision"
+    },
+    {
+      "id": "b-4f",
+      "type": "paragraph",
+      "text": "You do not see every ship on the ocean. Vision comes from your fleets. Where one of your fleets is, you can see that part of the sea. Trade ships, escorts, and transports whose routes pass through that vision are drawn, including other players' ships moving between islands. A busy lane with none of your fleets nearby is blank on your map."
+    },
+    {
+      "id": "b-4g",
+      "type": "title",
+      "text": "Piracy and escort"
+    },
+    {
+      "id": "b-4h",
+      "type": "paragraph",
+      "text": "Battleships raid trade ships, and battleships can be sent against an enemy fleet you have in vision. Either contact begins an open-sea engagement on the route, not a blockade of a harbour and not a pillage of a town."
+    },
+    {
+      "id": "b-4i",
+      "type": "paragraph",
+      "text": "For your own security, assign battleships as escort to your trade ships. They travel the same route. An escorted convoy is harder to capture. The escort can still lose, and a determined attacker can still take the cargo. The escort is a risk you choose to spend, not a lock."
+    },
+    {
+      "id": "b-4j",
+      "type": "paragraph",
+      "text": "Every hull on the move pays march upkeep on [Travel](#/military/travel): at least five times the stationary rate in a friendly harbour, up to fifteen times depending on distance from the closest friendly city. Long escorts and long raids are paid twice, once in vulnerability and once in gold."
+    },
+    {
+      "id": "b-4k",
+      "type": "title",
+      "text": "Open-sea engagement"
+    },
+    {
+      "id": "b-4l",
+      "type": "fact",
+      "label": "Base round",
+      "text": "Fifteen minutes"
+    },
+    {
+      "id": "b-4m",
+      "type": "fact",
+      "label": "Scope",
+      "text": "Fleets and traders on the route"
+    },
+    {
+      "id": "b-4n",
+      "type": "fact",
+      "label": "Outcome",
+      "text": "Fight, escape, or stalemate"
+    },
+    {
+      "id": "b-4o",
+      "type": "paragraph",
+      "text": "Once attacker and target are committed, the chase resolves in rounds. The baseline wait per round is about fifteen minutes. That is the same rhythm as other battles in the game: time to read the situation, set tactics, and let the clock run. Several rounds can pass before guns settle it, before the defender slips away, or before both sides hold the same distance and try again next round."
+    },
+    {
+      "id": "b-4p",
+      "type": "paragraph",
+      "text": "Before each round, both sides pick tactics. The model is one pre-battle decision in Endless Space 2, expanded here into **categories**. You still choose one option per category for that round, not a single button for everything."
+    },
+    {
+      "id": "b-4q",
+      "type": "title",
+      "text": "Attacker approach"
+    },
+    {
+      "id": "b-4r",
+      "type": "paragraph",
+      "text": "**Speed toward the enemy** sets how hard you close. **Full sails ahead** closes fast and strips defense: you arrive quicker but you are easier to hit and your formation suffers. A **controlled approach** keeps discipline and armor, and it eats more of the fifteen-minute round to close distance."
+    },
+    {
+      "id": "b-4s",
+      "type": "paragraph",
+      "text": "**Formation** is the second category. A fast rush spreads the fleet. Ships arrive less bunched and a defender's fire can pick them off more easily. A slower, controlled line stays tighter: less easy to isolate, less ground gained this round."
+    },
+    {
+      "id": "b-4t",
+      "type": "paragraph",
+      "text": "More tactic sets will slot into the same pattern. Each category offers a trade the advisor can name before you commit."
+    },
+    {
+      "id": "b-4u",
+      "type": "title",
+      "text": "Defender response"
+    },
+    {
+      "id": "b-4v",
+      "type": "paragraph",
+      "text": "The attacked fleet or convoy can **try to escape**. Fast hulls matter. Each round, quick defenders roll against the engagement: speed, crew, and the tactic chosen that round decide whether distance opens or closes."
+    },
+    {
+      "id": "b-4w",
+      "type": "paragraph",
+      "text": "If the defender's speed is much higher than the attacker's, escape is almost certain. The gap widens until the attacker breaks off or loses vision. When speeds are closer, each round is a contest: roll for **engagement** or **disengagement**. Neither side fully commits; distance jitters until someone wins the roll or a stalemate holds."
+    },
+    {
+      "id": "b-4x",
+      "type": "paragraph",
+      "text": "**Stalemate** means both fleets end the round at roughly the same range. Nothing decisive happens. The same fifteen-minute clock starts again, tactics are chosen again, and the chase continues."
+    },
+    {
+      "id": "b-4y",
+      "type": "title",
+      "text": "Bait and break contact"
+    },
+    {
+      "id": "b-4z",
+      "type": "paragraph",
+      "text": "A defender can split the fleet. Set a **percent of ships to leave behind** as bait while the rest run. The bait keeps the attacker busy or draws fire. The escaping portion tries to break contact and leave the fight."
+    },
+    {
+      "id": "b-50",
+      "type": "paragraph",
+      "text": "The more hulls left as bait, the harder it is for the attacker to keep a clean fix on the fleeing group. Too small a bait and the main body is still chased. Too large a bait and the trader loses its cargo or its escort. The percent is a slider in the tactic panel for that round."
+    },
+    {
+      "id": "b-51",
+      "type": "title",
+      "text": "Pursuit after escape"
+    },
+    {
+      "id": "b-52",
+      "type": "paragraph",
+      "text": "When a fleet escapes, it does not vanish. It picks a destination from **several adjacent sea tiles** on the map and moves there along a new route. The attacker may guess which tile and pursue. Vision, speed, and whether the hunt was preset all decide if the chase starts another engagement."
+    },
+    {
+      "id": "b-53",
+      "type": "title",
+      "text": "Presets and the advisor"
+    },
+    {
+      "id": "b-54",
+      "type": "paragraph",
+      "text": "Every choice above can be played by hand or automated through [rule blueprints](#/core/automation). The common case is **presets**: if you have not configured a situation, defaults run. When contact opens, an **advisor** explains what is happening, suggests attacker or defender options, and can apply your saved doctrine unless you override."
+    },
+    {
+      "id": "b-55",
+      "type": "paragraph",
+      "text": "Players who want control can step in each round. Players who live on timers should set once how to approach traders, how to run when raided, how much bait to leave, and how aggressively to pursue a fleeing fleet. Manual play stays available; the game is not meant to punish you for leaving sensible defaults on."
+    },
+    {
+      "id": "b-56",
+      "type": "title",
+      "text": "Components"
+    },
+    {
+      "id": "b-57",
+      "type": "paragraph",
+      "text": "Trade ships and battleships are fitted, not climbed as a single level. Each hull has slots. You add components, in the same spirit as a ship design in Endless Space 2: the hull is the frame, and the fit decides what this particular ship is good at. A component pushes one of these."
+    },
+    {
+      "id": "b-58",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Speed. The route takes less time.",
+        "Toughness. The hull lasts longer when it is hit.",
+        "Firepower. Battleships hit harder. A trade ship can carry some, and then it is less of a pure victim.",
+        "Crew. The people aboard. A better crew sails and fights better than the same timber with an empty fit.",
+        "Loading speed. How fast the ship takes cargo on at the dock, before the route starts."
+      ]
+    },
+    {
+      "id": "b-59",
+      "type": "paragraph",
+      "text": "Slots are the constraint. A fast, thin trader outruns a slow battleship and dies if it is caught. A tough, slow convoy with a heavy escort wins the fight and arrives late. The fit is the decision. Slot counts and component tiers are still being tuned."
+    },
+    {
+      "id": "b-5a",
+      "type": "paragraph",
+      "text": "Fights tied to a harbour, formation lines, and blockades are on [Fleets and sea battles](#/military/fleets). Open-sea contact is what this page defines."
+    }
+  ]
+}

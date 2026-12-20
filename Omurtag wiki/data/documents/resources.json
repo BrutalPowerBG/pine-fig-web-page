@@ -1,0 +1,98 @@
+{
+  "id": "resources",
+  "section": "economy",
+  "kicker": "Economy",
+  "title": "Resources",
+  "lede": "Five materials, plus gold. Materials are local. Gold is imperial. Labour is the conversion between them.",
+  "blocks": [
+    {
+      "id": "b-3c",
+      "type": "fact",
+      "label": "Wood",
+      "text": "Every island"
+    },
+    {
+      "id": "b-3d",
+      "type": "fact",
+      "label": "Luxury",
+      "text": "One type per island"
+    },
+    {
+      "id": "b-3e",
+      "type": "fact",
+      "label": "Gold",
+      "text": "One treasury"
+    },
+    {
+      "id": "b-3f",
+      "type": "table",
+      "rows": [
+        [
+          "Material",
+          "Where it comes from",
+          "What it is for"
+        ],
+        [
+          "Wood",
+          "Saw mill on every island",
+          "Almost every building, ship, and colony"
+        ],
+        [
+          "Wine",
+          "Vineyard islands",
+          "Tavern servings, and therefore happiness"
+        ],
+        [
+          "Marble",
+          "Quarry islands",
+          "Masonry, walls, many civic buildings"
+        ],
+        [
+          "Crystal",
+          "Crystal islands",
+          "Research buildings, glass, later units"
+        ],
+        [
+          "Sulphur",
+          "Sulphur islands",
+          "Powder units, some ships, military industry"
+        ]
+      ]
+    },
+    {
+      "id": "b-3g",
+      "type": "title",
+      "text": "The worker slider"
+    },
+    {
+      "id": "b-3h",
+      "type": "paragraph",
+      "text": "On the island view you assign citizens of that town as workers at the saw mill and, after the Wealth research, at the luxury pit. The base bargain is simple: one worker yields one unit of that material per hour and removes three gold per hour from the town's tax income."
+    },
+    {
+      "id": "b-3i",
+      "type": "paragraph",
+      "text": "Helping Hands lets a town send extra, less skilled workers, up to half again as many. Those extras produce about a quarter of a normal worker, so four of them yield one more unit per hour and still cost the full tax of four citizens. The research does not remove the gold tradeoff. It lets you buy a worse rate when the mine is the bottleneck."
+    },
+    {
+      "id": "b-3j",
+      "type": "paragraph",
+      "text": "Corruption multiplies the yield down. It does not give the gold back. A corrupt colony can spend the tax and still receive only part of the wood."
+    },
+    {
+      "id": "b-3k",
+      "type": "title",
+      "text": "Storage"
+    },
+    {
+      "id": "b-3l",
+      "type": "paragraph",
+      "text": "Each town has a warehouse. It sets a capacity and a protected stash. Fill past the capacity and further deliveries are lost. Goods above the protected amount can be taken by a successful pillage. Goods inside the protected amount stay. The warehouse is therefore both a silo and a safe, and Athena's miracle temporarily deepens the safe."
+    },
+    {
+      "id": "b-3m",
+      "type": "note",
+      "text": "The one-for-one worker rate and the three gold tax trade are the current design baseline. Corruption, reduction buildings, and boosts sit on top."
+    }
+  ]
+}

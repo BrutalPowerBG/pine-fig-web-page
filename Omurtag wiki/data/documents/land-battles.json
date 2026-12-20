@@ -1,0 +1,49 @@
+{
+  "id": "land-battles",
+  "section": "military",
+  "kicker": "Military",
+  "title": "Land battles",
+  "lede": "A land battle is a pillage or an occupation that found a garrison. It is fought in rounds of fifteen minutes, on a field sized by the town, and it can end by collapse of morale as well as by death.",
+  "blocks": [
+    {
+      "id": "b-5y",
+      "type": "paragraph",
+      "text": "The fight does not really open while the wall is intact. Artillery breaks a breach. Until then the wall can hurt the attacker, and if the defender has more troops than the wall can garrison, the wall stays out of the way until the surplus is gone. Showing up without rams, catapults, or mortars against a walled town is how an army spends its rounds on a door."
+    },
+    {
+      "id": "b-5z",
+      "type": "title",
+      "text": "Who shoots, and when"
+    },
+    {
+      "id": "b-60",
+      "type": "paragraph",
+      "text": "Each round, the same lines on both sides act together. The order is air defence, then bombers, then artillery, then long-range weapons, then the front, then the flanks. A line that dies before its turn does not answer. Reserves fill empty slots for the next round. The battle ends when one side has lost its front, flank, and long-range troops, or when either side surrenders, or when morale breaks and the units run."
+    },
+    {
+      "id": "b-61",
+      "type": "paragraph",
+      "text": "Artillery, air units, and support do not have to be wiped for that end condition. You can still have mortars on the field and have already lost, because the people who were holding the ground are gone."
+    },
+    {
+      "id": "b-62",
+      "type": "title",
+      "text": "Morale"
+    },
+    {
+      "id": "b-63",
+      "type": "paragraph",
+      "text": "Both sides start at full morale. It falls by about a tenth each round if nothing restores it, and it falls further when you are losing men, when you are outnumbered, or when you are outnumbered in allies. Cooks are the unit that pushes morale back up. Without them a battle has a hard cap of roughly ten rounds even if both fronts are still alive. That cap is why a defender does not need to kill every attacker. They need to last."
+    },
+    {
+      "id": "b-64",
+      "type": "paragraph",
+      "text": "The general assigned to the stack supplies part of what morale and discipline mean on the field. Characteristics and death rules are on [Agents](#/society/agents)."
+    },
+    {
+      "id": "b-65",
+      "type": "paragraph",
+      "text": "If two players raid the same town, their armies fight the garrison together. The report is shared. Occupation and pillage are the missions that cause this fight. What you are allowed to take afterward is on [Missions](#/military/missions)."
+    }
+  ]
+}

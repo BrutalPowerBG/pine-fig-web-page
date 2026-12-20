@@ -1,0 +1,139 @@
+{
+  "id": "islands",
+  "section": "world",
+  "kicker": "World",
+  "title": "Islands, land, and settlement",
+  "lede": "The map mixes small islands, giant islands with satellites, archipelagos, and a continent. You choose where your city sits on hexes, not on pre-assigned slots.",
+  "blocks": [
+    {
+      "id": "b-2z",
+      "type": "fact",
+      "label": "Shared",
+      "text": "Saw mill and one luxury per island"
+    },
+    {
+      "id": "b-30",
+      "type": "fact",
+      "label": "Private",
+      "text": "Each player's town, warehouse, and garrison"
+    },
+    {
+      "id": "b-31",
+      "type": "fact",
+      "label": "Placement",
+      "text": "Player-chosen hex, territory lock"
+    },
+    {
+      "id": "b-is-scale-title",
+      "type": "title",
+      "text": "Scale of land"
+    },
+    {
+      "id": "b-is-scale-p",
+      "type": "paragraph",
+      "text": "The world is not one island size. Small outcrops, typical islands, **giant islands** ringed by lesser rocks, **archipelagos** tied to a **continent**, and the mainland itself all share the same rules at different capacities. How many cities can thrive in a region is a design target, not a hard cap on every rock."
+    },
+    {
+      "id": "b-is-scale-table",
+      "type": "table",
+      "rows": [
+        ["Land type", "Cities that can thrive (design target)", "Role"],
+        ["Small island", "Up to 3", "Early fights over proximity and chokepoints"],
+        ["Typical island", "About 8 on average", "The default shared-mine puzzle"],
+        ["Giant island", "Up to 24", "Many smaller islands orbit it; room for alliances and feuds"],
+        ["Archipelago", "About 20", "Bridge between sea and mainland; strategic chains"],
+        ["Continent", "About 100", "Main land mass; archipelagos link into it"]
+      ]
+    },
+    {
+      "id": "b-is-strat",
+      "type": "paragraph",
+      "text": "Where you put your capital and colonies is a **strategy** choice: distance to luxuries, defensible terrain, room to grow, alliance geography, and who you are willing to press against. Two empires on the same giant island are not interchangeable; they chose different hexes for different reasons."
+    },
+    {
+      "id": "b-32",
+      "type": "title",
+      "text": "Shared island economy"
+    },
+    {
+      "id": "b-32a",
+      "type": "paragraph",
+      "text": "Every island has a saw mill, so wood is available everywhere. Each island also has exactly one luxury deposit: vineyard, quarry, crystal mine, or sulphur pit. A town on that island can gather that luxury and no other, which is why trade and colonies exist."
+    },
+    {
+      "id": "b-33",
+      "type": "paragraph",
+      "text": "Several players can hold towns on the same landmass. They do not share warehouses or armies. They do share the mine levels. Donating to raise the saw mill or the luxury pit helps every town on the island, including people who did not pay. That is the cooperation trap: a high mine is worth more, and a neighbour can harvest it."
+    },
+    {
+      "id": "b-34",
+      "type": "paragraph",
+      "text": "An island also carries one miracle. Faith in it is a group project, described under [Miracles](#/society/miracles)."
+    },
+    {
+      "id": "b-hex-title",
+      "type": "title",
+      "text": "Hex placement, not fixed slots"
+    },
+    {
+      "id": "b-hex-p1",
+      "type": "paragraph",
+      "text": "There are **no dedicated settlement slots**. When you found or occupy a town, you **choose the hex** on that landmass, subject to what is still open. Natural obstacles, landmarks, luxury placement, and other players' territory all shape what a good site looks like. The city's life and character follow from that position: a port tucked behind cliffs, a capital on open ground near the mine, a colony marooned on a poor loop of coast."
+    },
+    {
+      "id": "b-hex-p2",
+      "type": "paragraph",
+      "text": "When a hex is **settled or occupied** for a player's city, **nearby hexes lock immediately**. The lock is not only the six touching neighbours. **Several rings** of hexes in each direction become unavailable, so players cannot stack towns cheek by jowl and so expansion has a footprint from day one."
+    },
+    {
+      "id": "b-hex-p3",
+      "type": "paragraph",
+      "text": "When a town **upgrades to a larger city**, its locked territory **grows again**. That pushes pressure outward: neighbours who were comfortable at arm's length may find themselves crowded, and **razing** a growing city becomes a rational alliance play before the lock zone swallows the resources they wanted."
+    },
+    {
+      "id": "b-dist-title",
+      "type": "title",
+      "text": "Distance, infrastructure, and delays"
+    },
+    {
+      "id": "b-dist-p1",
+      "type": "paragraph",
+      "text": "Settlement **farther from a resource** is legal but expensive. You build **more infrastructure** (roads, hauls, ports as the design requires) to reach wood, luxury, or shared facilities. That infrastructure has **maintenance** in gold or materials. Skip the build and you still hold the hex, but you **yield far less** from the distant deposit."
+    },
+    {
+      "id": "b-dist-p2",
+      "type": "paragraph",
+      "text": "**Distance also slows change.** Worker assignments, building queues, and other town changes start a **countdown** before the new state takes effect; longer distance lengthens the wait. Pay **gold** to skip or shorten that countdown when you need the empire to react now. Automation and [rule blueprints](#/core/automation) must respect the same timers unless a blueprint explicitly spends gold to rush."
+    },
+    {
+      "id": "b-obst-title",
+      "type": "title",
+      "text": "Obstacles and competition"
+    },
+    {
+      "id": "b-obst-p1",
+      "type": "paragraph",
+      "text": "**Natural obstacles** are not only scenery. Cliffs, marshes, reefs, and similar tiles shape **defence and offence**: chokes for armies, awkward harbours for blockades, safe backwaters for warehouses. A player who ignored terrain when placing may still win; a player who read it spent fewer units doing so."
+    },
+    {
+      "id": "b-obst-p2",
+      "type": "paragraph",
+      "text": "**Resource proximity** and **territory lock** together create tension between neighbours. The best hex near the luxury may already be locked. The second-best may require infrastructure your rival does not need. Giant islands and archipelagos magnify that race; small islands turn it into a knife fight in three towns."
+    },
+    {
+      "id": "b-35",
+      "type": "title",
+      "text": "Coordinates and travel"
+    },
+    {
+      "id": "b-35a",
+      "type": "paragraph",
+      "text": "The strategic map still uses **coordinates** between landmasses. Travel time between two islands is the straight-line distance between those coordinates. Two towns on the **same** landmass are not distance zero. The trip is treated as half an island-spacing, and the troops walk instead of boarding ships. Hex distance inside a town's own logistics is separate from that naval model. See [Travel](#/military/travel)."
+    },
+    {
+      "id": "b-36",
+      "type": "note",
+      "text": "Ring counts for territory lock, infrastructure tiers, and rush-gold costs are balance work. The intent is positional strategy on a shared map, not a row of identical town slots."
+    }
+  ]
+}

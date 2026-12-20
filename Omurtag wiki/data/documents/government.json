@@ -1,0 +1,61 @@
+{
+  "id": "government",
+  "section": "society",
+  "kicker": "Society",
+  "title": "Corruption and government",
+  "lede": "Corruption is the tax on having more colonies than your governors can watch. A form of government is a second, voluntary version of that tax, taken in exchange for something else.",
+  "blocks": [
+    {
+      "id": "b-83",
+      "type": "title",
+      "text": "Colonies"
+    },
+    {
+      "id": "b-84",
+      "type": "paragraph",
+      "text": "Corruption belongs to colonies, not to the capital, until a government adds its own. A colony becomes corrupt when you own more colonies than that town's Governor's Residence has levels. Matching the residence to the colony count clears that source. Raising it is the first job of a new colony, because every other bonus is weaker until you do."
+    },
+    {
+      "id": "b-85",
+      "type": "paragraph",
+      "text": "On goods and research, the cut is straight. Workers who would have cut one hundred wood an hour, under twenty percent corruption, cut eighty. Scientists lose points in the same proportion. Gold from citizens who are not working is not reduced. You still pay the opportunity cost of the workers. You just receive less material for it."
+    },
+    {
+      "id": "b-86",
+      "type": "paragraph",
+      "text": "On happiness, corruption discounts the bonuses instead of subtracting a flat sadness. Wine, museum treaties, and research happiness all shrink. Spending more wine to outgrow a low residence is the expensive way to solve a building problem."
+    },
+    {
+      "id": "b-87",
+      "type": "title",
+      "text": "Governments"
+    },
+    {
+      "id": "b-88",
+      "type": "paragraph",
+      "text": "Government Formation opens a constitution. It applies to the empire, and several of them add or remove corruption even in the capital. Effects called out in this wiki:"
+    },
+    {
+      "id": "b-89",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Anarchy, the in-between while you switch, raises corruption in every town.",
+        "Aristocracy and Oligarchy add a small corruption.",
+        "Nomocracy removes a small corruption.",
+        "Democracy adds research points for each cultural good you are showing. Technocracy adds a percentage to each scientist. Theocracy takes a percentage off each scientist.",
+        "Xenocracy, where it appears, tends to grant half of the democracy-style cultural bonus."
+      ]
+    },
+    {
+      "id": "b-8a",
+      "type": "paragraph",
+      "text": "The rest of a constitution is happiness, military, and trade colour on top of those levers. Pick it the way you pick a worker slider: name which number you are willing to worsen, and which number has to rise to make the empire's plan possible."
+    },
+    {
+      "id": "b-8b",
+      "type": "note",
+      "text": "Percentages here are the current design targets for corruption and government bonuses. They will move in tuning."
+    }
+  ]
+}

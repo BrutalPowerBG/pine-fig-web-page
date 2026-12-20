@@ -1,0 +1,242 @@
+{
+  "id": "ten-page-gdd",
+  "section": "core",
+  "kicker": "Omurtag",
+  "title": "Ten Page Game Design Document",
+  "lede": "The same fundamentals as the one-pager, written out by system.",
+  "blocks": [
+    {
+      "id": "b-1t",
+      "type": "fact",
+      "label": "Platform",
+      "text": "WEB"
+    },
+    {
+      "id": "b-1u",
+      "type": "fact",
+      "label": "Target age of players",
+      "text": "13-60+"
+    },
+    {
+      "id": "b-1v",
+      "type": "fact",
+      "label": "Age rating",
+      "text": "13+"
+    },
+    {
+      "id": "b-1w",
+      "type": "fact",
+      "label": "Player profile",
+      "text": "Strategists, 4X enjoyers, Real-time MMO, Automation seekers, People who don't have time to play too much time manually."
+    },
+    {
+      "id": "b-profile-table",
+      "type": "table",
+      "rows": [
+        [
+          "Audience",
+          "Study type",
+          "Source"
+        ],
+        [
+          "Strategists",
+          "Mastermind",
+          "[BrainHex](https://doi.org/10.1016/j.entcom.2013.06.002) (Nacke, Bateman, and Mandryk, 2014)"
+        ],
+        [
+          "Strategists and system optimizers",
+          "Manager",
+          "[Demographic Game Design](https://dl.digra.org/index.php/dl/article/view/538) (Bateman, DGD1; discussed in Bateman, Lowenhaupt, and Nacke, 2011)"
+        ],
+        [
+          "4X growth, resources, and power",
+          "Achiever",
+          "[Bartle (1996)](https://mud.co.uk/richard/hcds.htm); also [BrainHex](https://doi.org/10.1016/j.entcom.2013.06.002) Achiever"
+        ],
+        [
+          "4X growth, resources, and power",
+          "Power",
+          "[Quantic Foundry Gamer Motivation Model](https://quanticfoundry.com/gamer-motivation-model/) (Yee)"
+        ],
+        [
+          "Reading the rules and automating them",
+          "Mechanics",
+          "[Yee (2006)](https://doi.org/10.1089/cpb.2006.9.772), MMORPG motivations"
+        ],
+        [
+          "Real-time MMO, other players",
+          "Competition, Socializing, Teamwork",
+          "[Yee (2006)](https://doi.org/10.1089/cpb.2006.9.772)"
+        ],
+        [
+          "Real-time MMO, imposing on others",
+          "Killer",
+          "[Bartle (1996)](https://mud.co.uk/richard/hcds.htm)"
+        ],
+        [
+          "Little time at the keyboard",
+          "Casual mentality",
+          "[Kallio, Mäyrä, and Kaipainen (2011)](https://doi.org/10.1177/1555412010391089)"
+        ]
+      ]
+    },
+    {
+      "id": "b-1x",
+      "type": "title",
+      "text": "Game Outline"
+    },
+    {
+      "id": "b-mxoif87261s1jq",
+      "type": "paragraph",
+      "text": "Omurtag is a massively multiplayer city strategy game on a map of islands, archipelagos, and a continent. Each player rules one capital and, later, colonies placed on chosen hexes. Other players occupy the same landmasses under their own territory locks. The session is asynchronous: you set workers, a building, a research spend, and a fleet, then you leave. Their timers finish whether you are looking or not."
+    },
+    {
+      "id": "b-mxoif872zgqr9s",
+      "type": "paragraph",
+      "text": "The outline is the six pillars on [Pillars](#/core/pillars). Gold against labour. A shared island and a private town. One luxury per island. Travel time as the first phase of war. You only fully receive what you can govern. Automate what you will not babysit, through [rule blueprints](#/core/automation)."
+    },
+    {
+      "id": "b-20",
+      "type": "title",
+      "text": "Game Story Summary"
+    },
+    {
+      "id": "b-mxoif872quuf3e",
+      "type": "paragraph",
+      "text": "The fiction is a classical age of city states, not a campaign. You are the ruler of one polis among rivals on shared land and sea. The gods are not narrators. They are the island miracle: Ares, Athena, Poseidon, and the rest, funded by the neighbours and switched on for a few hours."
+    },
+    {
+      "id": "b-mxoif872o7m26w",
+      "type": "paragraph",
+      "text": "The story that actually accumulates is the server's. Who paid for the saw mill. Who signed the cultural treaty. Who was still at sea when the harbour closed. There is no final chapter. A world ends when the server does, or when the towns on it go quiet."
+    },
+    {
+      "id": "b-23",
+      "type": "title",
+      "text": "Game Flow"
+    },
+    {
+      "id": "b-mxoif872uclqtd",
+      "type": "paragraph",
+      "text": "Open the town. Read the advisors: building done, research bank full, a raid on the clock. Then look at the map. Goods you sent are ships, first loading, then underway on a drawn route. Assign citizens between tax, the mine, the academy, and the temple. Queue the one building this town is allowed to work on. If the point bank covers a technology, spend it. If a convoy is about to sail into someone else's vision, decide whether it has an escort."
+    },
+    {
+      "id": "b-mxoif872rft5oo",
+      "type": "paragraph",
+      "text": "Then leave. Growth, points, and sail time continue. The next session starts from whatever those clocks became, not from a save you paused. Players who prefer not to click every slider attach [rule blueprints](#/core/automation) so the same decisions happen under explicit if-check conditions while they are away."
+    },
+    {
+      "id": "b-26",
+      "type": "title",
+      "text": "Gameplay"
+    },
+    {
+      "id": "b-mxoif872atuzu6",
+      "type": "paragraph",
+      "text": "**Staff the town.** Happiness grows the population toward the town hall. The slider spends that population. Wine in the tavern and exhibits in the museum are how you buy the right to have more people to assign."
+    },
+    {
+      "id": "b-mxoif87263eqk7",
+      "type": "paragraph",
+      "text": "**Move goods on purpose.** A colony on a marble island does not feed a capital that needed sulphur. The haul is a trade ship you can see load and then sail. A battleship escort is how you keep it. A pirate is how someone else takes it. Closing a harbour with a blockade is how you shut the port itself."
+    },
+    {
+      "id": "b-mxoif872n2xefg",
+      "type": "paragraph",
+      "text": "**Commit the force before you see the result.** You pick pillage, occupation, or blockade at departure. The battle, if there is one, is fifteen-minute rounds on a field sized by the defender's buildings. Morale can end it before the last unit does."
+    },
+    {
+      "id": "b-2a",
+      "type": "title",
+      "text": "Game World"
+    },
+    {
+      "id": "b-mxoif872oyefse",
+      "type": "paragraph",
+      "text": "The world mixes small islands, typical islands, giant islands with satellites, archipelagos, and a continent. Full detail is on [Islands, land, and settlement](#/world/islands). Every island still has a saw mill, one luxury, and one miracle. Cities are placed on hexes with expanding territory locks, not on fixed slots. Distance to resources demands infrastructure and delays changes unless gold rushes the clock."
+    },
+    {
+      "id": "b-mxoif8728sbbpu",
+      "type": "paragraph",
+      "text": "Nothing on the map is neutral wilderness you clear for loot. Locked hexes and other empires are the map. An empty-looking island is either young, poorly placed, abandoned, or full of people who have not logged in. Colonies are spelled out on [Colonies](#/world/colonies)."
+    },
+    {
+      "id": "b-2d",
+      "type": "title",
+      "text": "Game Experience"
+    },
+    {
+      "id": "b-mxoif872egb2rb",
+      "type": "paragraph",
+      "text": "**The slider should feel expensive.** Adding four weak workers for one more log is a visible bad rate. The player should feel the gold leave."
+    },
+    {
+      "id": "b-mxoif872ezw5mt",
+      "type": "paragraph",
+      "text": "**The sea should be a place.** You should be able to point at your own convoy, watch it load, and watch it cross. Where your fleet has vision, other people's ships are in that place too. A timer in an advisor is not enough."
+    },
+    {
+      "id": "b-mxoif8723fwjry",
+      "type": "paragraph",
+      "text": "**The neighbour should feel unavoidable.** You cannot raise your mine without also raising theirs. You cannot get their luxury without a deal, a new town, or a fight. The island is the social level of the game."
+    },
+    {
+      "id": "b-2h",
+      "type": "title",
+      "text": "Gameplay Mechanics & Unique Selling Points"
+    },
+    {
+      "id": "b-mxoif872c2kujx",
+      "type": "paragraph",
+      "text": "**(ordered by priority)**"
+    },
+    {
+      "id": "b-mxoif872fgzupc",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Gold against labour. Citizens, workers, scientists, and priests are one pool.",
+        "A shared island and a private town. Mines and miracles are collective. Warehouses and garrisons are not.",
+        "One luxury per island. Trade, colonies, and pillage answer the same shortage.",
+        "Travel time as the first phase of war. The route is drawn. Fleets grant vision. Battleships pirate traders, and escorts answer them.",
+        "You only fully receive what you can govern. Corruption, the palace cap, double occupation upkeep.",
+        "Player-authored automation. Rule blueprints with events, checks, and actions on almost every major stat."
+      ]
+    },
+    {
+      "id": "b-mxoif872m84epn",
+      "type": "paragraph",
+      "text": "Under those, the mechanics that express them: the warehouse safe, the single building queue, the research bank, formation lines and fifteen-minute rounds, blockade versus a same-island walk, spies as paid information, [agents](#/society/agents) who lead armies and fleets, miracles as a temporary bend in one clock, and [automation](#/core/automation) that lets you script responses to all of the above. Each of those has its own page in Core, Economy, Military, and Society."
+    },
+    {
+      "id": "b-2l",
+      "type": "title",
+      "text": "Factions"
+    },
+    {
+      "id": "b-mxoif872sb3z0k",
+      "type": "paragraph",
+      "text": "There is one ruleset. Players are not offered a race with a different economy. What differs is the island you founded on, the research you spent the bank on, the constitution you adopted, and the alliance you can call."
+    },
+    {
+      "id": "b-mxoif872x78vyf",
+      "type": "paragraph",
+      "text": "Alliances are the political factions: shared garrisons, stacked blockades, occupations used as bridgeheads. Cultural treaties are a separate contract and pay happiness, not troops. The miracles are the only sided powers, and they come from where you settled, then apply to your whole empire once priests can light them."
+    },
+    {
+      "id": "b-2o",
+      "type": "title",
+      "text": "Monetization"
+    },
+    {
+      "id": "b-mxoif872u4o94x",
+      "type": "paragraph",
+      "text": "Monetization is not locked. A likely shape is free to play with premium spent on convenience and on compressing timers. Whether a paid speed-up may touch a visible voyage is an open product question."
+    },
+    {
+      "id": "b-mxoif8722b8grl",
+      "type": "paragraph",
+      "text": "Premium must not sell exceptions to the pillars. Paying does not give an island a second luxury, does not hide a convoy from a fleet that can see it, does not remove the need to govern a colony, and does not grant blueprint actions a free account cannot perform."
+    }
+  ]
+}

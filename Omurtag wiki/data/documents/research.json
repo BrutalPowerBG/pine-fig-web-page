@@ -1,0 +1,64 @@
+{
+  "id": "research",
+  "section": "economy",
+  "kicker": "Economy",
+  "title": "Research",
+  "lede": "Scientists mint points over time. You spend the bank on one technology when you have enough. Nothing is researched by clicking a building and waiting on that building alone.",
+  "blocks": [
+    {
+      "id": "b-40",
+      "type": "paragraph",
+      "text": "An academy lets you assign citizens as scientists. One scientist produces one research point per hour before bonuses, and corruption in that town cuts the points the same way it cuts wood. Points accumulate for the empire. When the bank covers a technology, you choose to apply them. Until then the points just sit there, which means a player can save through a war and suddenly unlock a unit the defender did not plan for."
+    },
+    {
+      "id": "b-41",
+      "type": "title",
+      "text": "Five lines"
+    },
+    {
+      "id": "b-42",
+      "type": "table",
+      "rows": [
+        [
+          "Line",
+          "What it opens"
+        ],
+        [
+          "Seafaring",
+          "Ships, ports, loading, charts, and the right to found across the sea"
+        ],
+        [
+          "Economy",
+          "Wealth so luxuries can be gathered, wine, trade, and happier towns"
+        ],
+        [
+          "Science",
+          "Paper and better laboratories, culture, espionage, and forms of government"
+        ],
+        [
+          "Military",
+          "Professional troops, siege, logistics, and powder"
+        ],
+        [
+          "Mythology",
+          "The divine line that supports miracles and a few unusual bonuses"
+        ]
+      ]
+    },
+    {
+      "id": "b-43",
+      "type": "paragraph",
+      "text": "The science line is the one that changes the point rate itself. Paper, ink, and the mechanical pen each add a percentage on top of the one-point base, and later scientific futures add a smaller repeatable bump. Other lines do not make scientists smarter. They spend the points those scientists already earned."
+    },
+    {
+      "id": "b-44",
+      "type": "paragraph",
+      "text": "A form of government can tilt the same rate. Democracy pays extra points for cultural goods on display. Technocracy adds a percentage per scientist. Theocracy takes a percentage away. The full trade is on [Corruption and government](#/society/government)."
+    },
+    {
+      "id": "b-45",
+      "type": "note",
+      "text": "Point costs run from a handful into the hundreds of thousands, and then into repeatable future levels. The full price list is balance data. The structure is a shared point bank and five gates."
+    }
+  ]
+}

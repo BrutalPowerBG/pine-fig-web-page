@@ -1,0 +1,90 @@
+{
+  "id": "travel",
+  "section": "military",
+  "kicker": "Military",
+  "title": "Travel",
+  "lede": "Movement is the weapon. The battle cannot start until the slowest soldier or the slowest ship in the order arrives, and the defender watches the countdown.",
+  "blocks": [
+    {
+      "id": "b-5j",
+      "type": "fact",
+      "label": "Same island",
+      "text": "The army walks"
+    },
+    {
+      "id": "b-5k",
+      "type": "fact",
+      "label": "Another island",
+      "text": "Cargo ships carry the troops"
+    },
+    {
+      "id": "b-5l",
+      "type": "fact",
+      "label": "Speed",
+      "text": "Always the slowest member"
+    },
+    {
+      "id": "b-5m",
+      "type": "title",
+      "text": "March and sail upkeep"
+    },
+    {
+      "id": "b-5n",
+      "type": "paragraph",
+      "text": "A land army or a fleet in a **friendly** town pays the **stationary** upkeep rate. The same units pay the **march** rate from the moment they are ordered to move until they are back in a friendly town or harbour, including loading at the dock and every tile of the open-sea route."
+    },
+    {
+      "id": "b-5o",
+      "type": "fact",
+      "label": "Moving",
+      "text": "At least five times stationary"
+    },
+    {
+      "id": "b-5p",
+      "type": "fact",
+      "label": "Maximum",
+      "text": "Fifteen times stationary"
+    },
+    {
+      "id": "b-5q",
+      "type": "fact",
+      "label": "Distance",
+      "text": "To the closest friendly city"
+    },
+    {
+      "id": "b-5r",
+      "type": "paragraph",
+      "text": "March upkeep is never less than **five times** the stationary bill. It rises toward **fifteen times** as the force gets farther from the **closest friendly city** you own. Near your own harbours and coasts you still pay the minimum march multiplier. Deep on the map, or on a long raid with no town nearby, you pay toward the top of the band. Exact curve is balance work. The intent is that standing troops are affordable and roaming troops are a deliberate drain on gold."
+    },
+    {
+      "id": "b-5s",
+      "type": "paragraph",
+      "text": "Fleets use the same multiplier while underway. Trade convoys and battle groups both count as moving. Ships tied up in a friendly harbour return to stationary upkeep even if they still hold cargo."
+    },
+    {
+      "id": "b-5t",
+      "type": "paragraph",
+      "text": "Each unit and each hull has a speed, measured as how many island-spacings it can cover in twenty hours. A mixed group uses the lowest speed in the group. Putting one slow mortar into a fast raid makes the whole raid slow. That is the logistics tax on siege."
+    },
+    {
+      "id": "b-5u",
+      "type": "paragraph",
+      "text": "Time in minutes is 1,200 divided by that speed, multiplied by the straight-line distance between the two islands' coordinates. 1,200 minutes is twenty hours, which is why the speed number is 'per twenty hours'. A trip between two towns on the same island uses a distance of one half, and the troops do not board ships. They step off immediately and walk."
+    },
+    {
+      "id": "b-5v",
+      "type": "paragraph",
+      "text": "Leaving the island is a picture, not only a formula. Troops occupy cargo space the way goods do. You see the ships load at the port, then you see them on the route. A higher port, or a hull fitted to load faster, shortens the wait at the dock. Only then does the sea leg start. Recall and a new order are decisions about a force that is already on the water. You do not retarget a battle that has already joined."
+    },
+    {
+      "id": "b-5w",
+      "type": "paragraph",
+      "text": "Your own voyages stay on your map. Someone else's voyage shows up when it enters the vision of one of your fleets. That is what makes piracy possible, and what makes an escort worth assigning. You cannot sail a pillage into a harbour someone else has blockaded. Interception on the route is [Ships and routes](#/military/ships)."
+    },
+    {
+      "id": "b-5x",
+      "type": "note",
+      "text": "Same-island distance of 0.5 is a rule of the travel model between coordinate anchors, not the hex-by-hex walk inside a landmass. Territorial lock and infrastructure distance are on [Islands, land, and settlement](#/world/islands)."
+    }
+  ]
+}

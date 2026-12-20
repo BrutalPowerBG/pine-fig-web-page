@@ -1,0 +1,49 @@
+{
+  "id": "citizens",
+  "section": "economy",
+  "kicker": "Economy",
+  "title": "Citizens, happiness, and gold",
+  "lede": "Population is the fuel. Happiness decides whether it grows. The job you give a citizen decides whether they pay you or produce something else.",
+  "blocks": [
+    {
+      "id": "b-3n",
+      "type": "paragraph",
+      "text": "A town's people are one pool. Left in town, they are citizens: they pay tax, and that tax is the main source of gold. Sent to a mine, they are workers. Sent to the academy, they are scientists. Sent to the temple, they are priests. The same person is not two of these at once. Hiring is how you turn gold income into wood, research, or faith."
+    },
+    {
+      "id": "b-3o",
+      "type": "title",
+      "text": "Happiness"
+    },
+    {
+      "id": "b-3p",
+      "type": "paragraph",
+      "text": "Every town has a happiness score. A new town starts from a base. Population itself is then subtracted, so a larger town is harder to keep cheerful. Positive happiness grows the population toward the town hall's housing cap. If happiness fails, growth stops and people can leave, including the workers you thought you had assigned."
+    },
+    {
+      "id": "b-3q",
+      "type": "paragraph",
+      "text": "The tavern adds happiness for each level, and more again for each serving of wine you choose to pour. Wine is therefore not a building material first. It is the consumable that buys satisfaction. The museum adds happiness for each level, and a cultural-goods treaty with another player adds a further bonus. You cannot sign more treaties than the total levels of all your museums."
+    },
+    {
+      "id": "b-3r",
+      "type": "paragraph",
+      "text": "Research and your form of government add or remove happiness on top. Corruption does not subtract a flat number. It discounts the positive bonuses, which is why pouring more wine into a corrupt colony is a weak fix compared with raising the Governor's Residence."
+    },
+    {
+      "id": "b-3s",
+      "type": "title",
+      "text": "Gold"
+    },
+    {
+      "id": "b-3t",
+      "type": "paragraph",
+      "text": "Gold is spent on upkeep, trade, and some actions, and it is earned by citizens who are not working plus by selling goods. Because the treasury is shared, a rich capital can fund a poor colony, and a colony full of workers can quietly drain an empire that looked profitable on one screen."
+    },
+    {
+      "id": "b-3u",
+      "type": "note",
+      "text": "A fresh town starts near 196 happiness. Tavern, wine, and museum are the main levers. Exact bonuses per level are still being tuned."
+    }
+  ]
+}

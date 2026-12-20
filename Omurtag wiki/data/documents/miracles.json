@@ -1,0 +1,81 @@
+{
+  "id": "miracles",
+  "section": "society",
+  "kicker": "Society",
+  "title": "Miracles",
+  "lede": "Each island has one miracle. The neighbours fund it, priests power it, and the blessing hits every town you own, not only the town on that island.",
+  "blocks": [
+    {
+      "id": "b-7w",
+      "type": "paragraph",
+      "text": "Faith has a handful of levels. To raise them, people on the island donate resources that the island itself does not produce. Wood on a marble island does not push the miracle. The gift has to be something the local mine cannot make, so funding a wonder is another reason to trade."
+    },
+    {
+      "id": "b-7x",
+      "type": "paragraph",
+      "text": "Activating it needs a temple, and full strength needs the towns on the island to put a share of their citizens in as priests, on the order of a fifth of each town. Inactive towns and towns with no temple are left out of that sum. Corruption does not skim the priests. Once the blessing is on, it runs for a duration and then cools down. A second miracle of the same kind, on another island where you also have a temple, shortens the wait."
+    },
+    {
+      "id": "b-7y",
+      "type": "title",
+      "text": "What they are for"
+    },
+    {
+      "id": "b-7z",
+      "type": "table",
+      "rows": [
+        [
+          "Miracle",
+          "Design role"
+        ],
+        [
+          "Ares' Stronghold",
+          "Pushes morale each round for armies in your cities, and it pushes the attacker's morale too."
+        ],
+        [
+          "Colossus",
+          "Drives off a share of enemy troops and ships and makes them stay scattered longer."
+        ],
+        [
+          "Demeter's Gardens",
+          "Adds population growth per hour, if housing and happiness still have room."
+        ],
+        [
+          "Hades' Holy Grove",
+          "Returns part of the material cost of units that die defending your own cities."
+        ],
+        [
+          "Hephaistos' Forge",
+          "Adds damage, and at higher faith armour, for your combat units."
+        ],
+        [
+          "Athena's Parthenon",
+          "Raises how much of the warehouse a pillage cannot touch."
+        ],
+        [
+          "Temple of Hermes",
+          "Speeds loading at your ports."
+        ],
+        [
+          "Temple of Poseidon",
+          "Speeds warships and transports that set out while the blessing is up."
+        ]
+      ]
+    },
+    {
+      "id": "b-80",
+      "type": "paragraph",
+      "text": "Higher faith strengthens the same effect. It does not change which god you built. Level tables are balance work. The choice is which clock you want to bend: morale, loading, sail time, growth, or the warehouse safe."
+    },
+    {
+      "id": "b-81",
+      "type": "paragraph",
+      "text": "The **arch-priest** who tends the miracle layer of your empire is an agent. Priests in the slider still fund faith on each island; the arch-priest is who you assign when you want the blessing timed and strengthened by a person's stats, not only by the temple count. See [Agents](#/society/agents)."
+    },
+    {
+      "id": "b-82",
+      "type": "note",
+      "text": "UI may say Wonder for the island monument and Miracle for the blessing. One building, one timed effect."
+    }
+  ]
+}

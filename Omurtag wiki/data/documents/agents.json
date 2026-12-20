@@ -1,0 +1,210 @@
+{
+  "id": "agents",
+  "section": "society",
+  "kicker": "Society",
+  "title": "Agents and the court",
+  "lede": "Named leaders who age, scheme, and can die without warning. You can run the court by hand, automate it entirely, or mix policies with manual override. They are not citizens on the slider and not the Governor's Residence on a colony.",
+  "blocks": [
+    {
+      "id": "b-6p",
+      "type": "note",
+      "text": "Characteristic names, trait tables, court-intrigue odds, and policy weights are not locked. Willpower is the worked example for shared stats; age bars, automation, and punishment reputation describe player-facing behaviour we are building toward."
+    },
+    {
+      "id": "b-6q",
+      "type": "title",
+      "text": "Roster"
+    },
+    {
+      "id": "b-6r",
+      "type": "paragraph",
+      "text": "Your empire keeps a **court**: a small roster of agents with names, portraits, and stats. Each agent holds **one occupation** at a time. You assign them when you send a stack, attach a fleet, open an espionage push, or lean on the miracle layer. An army without a general and a fleet without an admiral can still move and fight. They simply do not get the leadership bonuses a staffed court provides."
+    },
+    {
+      "id": "b-6s",
+      "type": "paragraph",
+      "text": "Agents are persisted characters with an **age** and a **family name**. The palace and colony governor buildings govern **territory**. Agents govern **who leads** the forces and offices that territory pays for."
+    },
+    {
+      "id": "b-6t",
+      "type": "title",
+      "text": "Occupations"
+    },
+    {
+      "id": "b-6u",
+      "type": "paragraph",
+      "text": "An **occupation** is the job title an agent wears today. You may **reassign** an agent from one occupation to another when they are not locked to a mission, subject to whatever seat is free. A brilliant admiral can become a general next season. A spymaster recalled from a failed ring can be sent to hold a colony's garrison until you trust them again. The design intent is flexibility: characteristics are not class-locked, even when occupations favour different numbers."
+    },
+    {
+      "id": "b-6v",
+      "type": "table",
+      "rows": [
+        [
+          "Occupation",
+          "Leads",
+          "Touched on"
+        ],
+        [
+          "General",
+          "A land army or garrison stack",
+          "[Armies](#/military/armies), [Land battles](#/military/land-battles)"
+        ],
+        [
+          "Admiral",
+          "A fleet, blockade, or escort group",
+          "[Fleets and sea battles](#/military/fleets), [Ships and routes](#/military/ships)"
+        ],
+        [
+          "Arch-priest",
+          "Miracle timing and faith-facing bonuses empire-wide",
+          "[Miracles](#/society/miracles)"
+        ],
+        [
+          "Master of spies",
+          "Espionage missions and counter-intelligence",
+          "[Espionage](#/society/espionage)"
+        ]
+      ]
+    },
+    {
+      "id": "b-6w",
+      "type": "paragraph",
+      "text": "More occupations will appear as systems need a face: trade, diplomacy, the academy, occupation governorship, and others. They slot into the same rules: one agent, one post, characteristics feed the post, death empties the post until you refill it."
+    },
+    {
+      "id": "b-6x",
+      "type": "title",
+      "text": "Risk, random death, and growth"
+    },
+    {
+      "id": "b-6y",
+      "type": "paragraph",
+      "text": "Agents **can die at random**, not only when a battle report says someone fell. The game rolls death chance while they are on duty. The **more risk** you put on a post, the **higher** that chance: a general on a long overseas pillage dies more often than a general sitting in a friendly garrison, and a spymaster running loud missions dies more often than one on counter-intelligence at home."
+    },
+    {
+      "id": "b-6z",
+      "type": "paragraph",
+      "text": "Risk is a trade. The same dangerous duty that raises death odds also raises the chance to **gain certain characteristics**: courage after a bloody win, cunning after a chase, scars that cut one stat and raise another. Safe posts age an agent slowly in story terms but do not grow them as fast. Aggressive play is how you mint veterans, and veterans are how you lose people you cared about."
+    },
+    {
+      "id": "b-70",
+      "type": "title",
+      "text": "Age, family names, and succession"
+    },
+    {
+      "id": "b-71",
+      "type": "paragraph",
+      "text": "Agents also die of **old age**. On a live server that is measured in **a long time**: months or years of play, not a handful of sessions. The design is that dynasties can form without the calendar forcing you to replace your court every week."
+    },
+    {
+      "id": "b-72",
+      "type": "paragraph",
+      "text": "When agents have **children**, those children can eventually appear in the recruitment pool. The game does **not** show an official **family tree** UI. Lineage is **implied**: the same family name on two agents suggests parent and child, or uncle and niece, and flavour text can nod at it. **Most new agents are not children** of your old ones. Recruitment, promotions, gifts from allies, and random offers still fill the roster. Blood ties are colour, not the main spawn rule."
+    },
+    {
+      "id": "b-73",
+      "type": "title",
+      "text": "Death and replacement"
+    },
+    {
+      "id": "b-74",
+      "type": "paragraph",
+      "text": "Combat, espionage blowback, miracle politics, random duty rolls, and old age all empty a seat. When an agent dies, their occupation is **vacant** until you fill it. The army or fleet they led keeps operating under a deputy ruleset still being tuned, but it does not receive full leadership bonuses."
+    },
+    {
+      "id": "b-75",
+      "type": "paragraph",
+      "text": "Replacements come from the pool above: promoted officers, port-trained admirals, purchased courtiers, event recruits, and occasionally a familiar surname. The player should feel the gap between a veteran stack and a green replacement."
+    },
+    {
+      "id": "b-76",
+      "type": "title",
+      "text": "Characteristics and age on the sheet"
+    },
+    {
+      "id": "b-77",
+      "type": "paragraph",
+      "text": "Each agent carries **characteristics**: shared stats that **rise or fall with events** and with risky work. They describe the person, not the hat. **Willpower** is the worked example: high willpower adds a bonus in **every** occupation, because nerve is not tied to deck or temple. A general with iron will holds morale longer. An admiral with the same trait keeps formation under fire. An arch-priest resists panic when faith dips. A spymaster runs a calmer network when detection pressure rises."
+    },
+    {
+      "id": "b-78",
+      "type": "paragraph",
+      "text": "**Age** modifies those same stats on top of the base value. Young agents may run hot on physique and cold on authority. Old agents may be wise and brittle. In the UI each characteristic shows a **base bar** and a thin **age overlay**: **green** when age is helping that stat, **red** when age is dragging it down. The player reads total effect at a glance without a separate age screen."
+    },
+    {
+      "id": "b-79",
+      "type": "paragraph",
+      "text": "Other characteristics are still to be named and wired. Likely families include intellect, cunning, authority, piety, and tact. Each should matter in more than one post, with occupations weighting them differently. Exact mapping is balance work."
+    },
+    {
+      "id": "b-7a",
+      "type": "title",
+      "text": "Traits and random events"
+    },
+    {
+      "id": "b-7b",
+      "type": "paragraph",
+      "text": "Beside characteristics, each agent has **traits**: tags that can **fire random events** while they work or while they are on a mission. Events land at **low** importance (flavour, a small buff or annoyance) or **medium** importance (a visible swing in stats, gold, morale, or spy exposure). They can be **positive or negative**. A superstitious arch-priest might calm the temple or start a rumour. A reckless admiral might catch a trader or run aground."
+    },
+    {
+      "id": "b-7c",
+      "type": "paragraph",
+      "text": "The straightforward answer to a bad trait on a bad day is to **swap characters**: pull the agent off the post, assign someone calmer or younger, and let the trouble follow the person you removed. Risky posts plus volatile traits are why the court is not a fire-and-forget assignment unless you choose automation."
+    },
+    {
+      "id": "b-7d",
+      "type": "title",
+      "text": "Agency and court intrigue"
+    },
+    {
+      "id": "b-7e",
+      "type": "paragraph",
+      "text": "Agents are not only passive bonuses. High **cunning** and certain traits let an agent pursue **their own court tactics** while they hold a post or wait in the roster. They may lobby for a fleet, undermine a rival, **sabotage a mission** they dislike, or in extreme cases **kill another agent** to open a seat or remove a threat. Those acts serve the agent's goals, not a menu the player clicked. Reports should make the outcome legible even when the player was not watching."
+    },
+    {
+      "id": "b-7f",
+      "type": "paragraph",
+      "text": "The same person can be **excellent on the right mission** and **poisonous in the wrong company**. A spymaster with very high cunning may run loud networks brilliantly yet arrange accidents in the capital when two arch-priests disagree. A general with towering tact may win land battles and still falsify supply orders to embarrass an admiral. The player who automates everything still lives with these personalities unless policies fence them in."
+    },
+    {
+      "id": "b-7g",
+      "type": "paragraph",
+      "text": "Letting agents **assert themselves** is part of how characteristics **thrive**. Stunted courts that never clash produce fewer stat gains from risky work and fewer veterans forged under pressure. A tame roster is easier to schedule and slower to mint talent."
+    },
+    {
+      "id": "b-7h",
+      "type": "title",
+      "text": "Court automation and policies"
+    },
+    {
+      "id": "b-7i",
+      "type": "paragraph",
+      "text": "You may hand the **entire court** to automation: assignments, swaps when trait events fire, recruitment picks, and responses to intrigue. Simple **priority lists** are the onboarding path. Deeper players rewrite the same logic as [rule blueprints](#/core/automation): **if** an agent trait event is medium severity **and** cunning is above a threshold **then** swap occupation or **then** execute per your disloyalty policy. The automaton **runs what you authored**, including accepting higher risk if you ranked speed over safety. Manual override always remains."
+    },
+    {
+      "id": "b-7j",
+      "type": "paragraph",
+      "text": "**Policies** are stronger than single priorities. They are standing doctrines the algorithm and the court culture both read. Example: **execute any agent caught sabotaging a mission**. Automation can apply that sentence without asking each time. The danger is **false positives and context**: the same high-stat schemer who derailed a rival's convoy may be the only master of spies who can run your next raid. One-click execution clears today's problem and deletes tomorrow's best asset."
+    },
+    {
+      "id": "b-7k",
+      "type": "paragraph",
+      "text": "Repeat the same punishment and the court **learns your reputation**. If you kill or disinherit disloyal agents often enough, the **probability** that someone sabotages or betrays another agent **falls**: people fear severe punishment. That deterrence is real balance, not flavour. It also **selects against** the personalities you keep killing. After a purge you may have **fewer high-cunning agents** in the pool, which hurts [Espionage](#/society/espionage) directly. You may also have **fewer brilliant generals**, because the survivors are cautious and because you denied the court the infighting that used to raise their stats."
+    },
+    {
+      "id": "b-7l",
+      "type": "paragraph",
+      "text": "The design tension is visible in policy, not hidden in a difficulty slider. A **lenient** court tolerates cunning, gains talent, and eats intrigue. A **severe** court buys quiet at the cost of specialists. A **mixed** player writes different rules per post: automate execution for saboteurs on trade routes, but manually keep the one volatile spymaster who wins wars. The wiki cannot pick the right doctrine for your server. It only states that **automate everything** is allowed, and **automate punishments** is allowed, and both have trades you should recognize."
+    },
+    {
+      "id": "b-7m",
+      "type": "title",
+      "text": "Not the tactical advisor"
+    },
+    {
+      "id": "b-7n",
+      "type": "paragraph",
+      "text": "Open-sea engagement uses an automated **advisor** that suggests tactics and runs presets. That advisor is interface and saved doctrine, not a member of the court. Named agents are the generals and admirals whose characteristics change what your stacks can bear. Both layers can sit in the same battle without being the same system."
+    }
+  ]
+}

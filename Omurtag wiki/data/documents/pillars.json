@@ -1,0 +1,119 @@
+{
+  "id": "pillars",
+  "section": "core",
+  "kicker": "Core",
+  "title": "Pillars",
+  "lede": "Six rules the rest of the design is not allowed to break. If a system does not serve one of these, it is decoration.",
+  "blocks": [
+    {
+      "id": "b-m",
+      "type": "note",
+      "text": "Ordered by how much of the game falls over when the rule is removed. Pillar 4 is implemented on the map as [Ships and routes](#/military/ships). Pillar 6 is implemented as [Automation and rule blueprints](#/core/automation)."
+    },
+    {
+      "id": "b-n",
+      "type": "title",
+      "text": "1. Gold against labour"
+    },
+    {
+      "id": "b-o",
+      "type": "paragraph",
+      "text": "A citizen pays tax, or they work, study, or pray. They do not do both. One worker is one material an hour and three gold an hour you will not collect. Scientists and priests are the same trade with a different product. Happiness only matters because it decides how many people you have to assign."
+    },
+    {
+      "id": "b-p",
+      "type": "paragraph",
+      "text": "Remove this and production is free. The tavern, the academy, and the mine slider stop being decisions."
+    },
+    {
+      "id": "b-q",
+      "type": "title",
+      "text": "2. A shared island and a private town"
+    },
+    {
+      "id": "b-r",
+      "type": "paragraph",
+      "text": "The saw mill, the luxury pit, and the miracle belong to the island. The warehouse, the garrison, and the building queue belong to the town. Donating to the mine helps everyone on the rock, including the player who did not pay. That neighbour is the content. There is no separate PvE map that replaces them."
+    },
+    {
+      "id": "b-s",
+      "type": "paragraph",
+      "text": "Remove this and the game becomes a solo city with a chat window."
+    },
+    {
+      "id": "b-t",
+      "type": "title",
+      "text": "3. One luxury per island"
+    },
+    {
+      "id": "b-u",
+      "type": "paragraph",
+      "text": "Wood is everywhere. Wine, marble, crystal, and sulphur are not. A town can gather only the luxury under its own island, and only after Wealth is known. Trade, colonies, and pillage are not three modes. They are three ways to get a good your mine will never produce."
+    },
+    {
+      "id": "b-v",
+      "type": "paragraph",
+      "text": "Remove this and the port, the palace, and the raid are optional."
+    },
+    {
+      "id": "b-w",
+      "type": "title",
+      "text": "4. Travel time is the first phase of war"
+    },
+    {
+      "id": "b-x",
+      "type": "paragraph",
+      "text": "Nothing teleports. A mixed force moves at its slowest member. Leaving the island is a route you can see: the ships load at the dock, then they cross open water. Your own convoys are always on your map. Vision of everyone else comes from your fleets. Where a fleet of yours is, other players' ships passing between islands are drawn too. Battleships can pirate a trade ship in that vision. Escorting your own traders with battleships makes the capture harder, not impossible. Same-island raids still walk. A harbour fight still waits until the force arrives."
+    },
+    {
+      "id": "b-y",
+      "type": "paragraph",
+      "text": "Remove this and combat becomes a click with no warning, and the wall, the cooks, and the allies' reinforcements have nothing to arrive in time for."
+    },
+    {
+      "id": "b-z",
+      "type": "title",
+      "text": "5. You only fully receive what you can govern"
+    },
+    {
+      "id": "b-10",
+      "type": "paragraph",
+      "text": "The palace limits colonies and occupations. A Governor's Residence below your colony count corrupts that town: workers and scientists yield less, and happiness bonuses are discounted. Gold from citizens who are not working is spared. Units sitting in someone else's town cost double upkeep. Growth without government is a leak, not a win."
+    },
+    {
+      "id": "b-11",
+      "type": "paragraph",
+      "text": "Remove this and the correct number of towns is all of them."
+    },
+    {
+      "id": "b-12",
+      "type": "title",
+      "text": "6. Automate what you will not babysit"
+    },
+    {
+      "id": "b-13",
+      "type": "paragraph",
+      "text": "The player should be able to **automate almost any action or process** they do not want to click through, or cannot sit on the device to manage. Defaults and advisors are not enough. The product ships a **rule blueprint** editor: a small, script-like language made of **limited blocks**, not a full programming environment. You wire **if** branches, **check** conditions on live stats, reactions to **events**, and **then** actions the game is allowed to take on your behalf."
+    },
+    {
+      "id": "b-14",
+      "type": "paragraph",
+      "text": "Every major meter in the sim should be readable inside a blueprint: town and colony numbers, warehouses and queues, armies and fleets on the map, march and sail timers, research banks, happiness and corruption, [agent](#/society/agents) characteristics and traits, world time, and the event feed when something happens you care about. If a stat matters to a human decision, it should be attachable to a condition unless there is a hard anti-cheat reason not to."
+    },
+    {
+      "id": "b-15",
+      "type": "paragraph",
+      "text": "Remove this pillar and Omurtag becomes a game that punishes people who sleep. Timers keep running, but only the player who stares at the UI gets a fair court, a fair port, and a fair spy network. That profile is not the audience."
+    },
+    {
+      "id": "b-16",
+      "type": "title",
+      "text": "What is not a pillar"
+    },
+    {
+      "id": "b-17",
+      "type": "paragraph",
+      "text": "Unit names, miracle percentages, and the research price list change underneath these six. Espionage, agents, governments, the gods, and per-system presets are strong systems, and each one serves a pillar: spies buy the information the travel clock makes valuable, named leaders make a raid more than a stack of units, blueprints let you act on that information while offline, a constitution edits corruption and research, a miracle bends one clock for a while. None of them replace the six."
+    }
+  ]
+}

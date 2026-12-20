@@ -1,0 +1,80 @@
+{
+  "id": "fleets",
+  "section": "military",
+  "kicker": "Military",
+  "title": "Fleets and sea battles",
+  "lede": "A fight for the harbour. Open-sea movement, vision, and piracy are on [Ships and routes](#/military/ships).",
+  "blocks": [
+    {
+      "id": "b-66",
+      "type": "table",
+      "rows": [
+        [
+          "Class",
+          "Examples",
+          "Job"
+        ],
+        [
+          "Heavy",
+          "Steam Ram, Fire Ship",
+          "The front. Steam Rams are the hull you build the line around."
+        ],
+        [
+          "Light",
+          "Ram-Ship",
+          "A lighter front hull."
+        ],
+        [
+          "Long range",
+          "Ballista Ship, Catapult Ship, Mortar Ship",
+          "Shoot from behind the heavies. Mortars are the serious version."
+        ],
+        [
+          "First strike",
+          "Diving Boat, Rocket Ship",
+          "Act before the front line can answer."
+        ],
+        [
+          "Carrier",
+          "Balloon Carrier",
+          "Puts balloons over the fight."
+        ],
+        [
+          "Evasion",
+          "Paddle Speedboat",
+          "The answer to carriers. They shoot earlier than the carriers do."
+        ],
+        [
+          "Support",
+          "Tender",
+          "The cook of the sea: morale, not a ram."
+        ]
+      ]
+    },
+    {
+      "id": "b-67",
+      "type": "paragraph",
+      "text": "Warships and troop transports in a friendly harbour use stationary upkeep. Under way they use the same march multiplier as land armies: at least five times stationary, up to fifteen, by distance to the nearest friendly city. See [Travel](#/military/travel)."
+    },
+    {
+      "id": "b-68",
+      "type": "paragraph",
+      "text": "The round is again fifteen minutes, and the battle ends on the same three conditions as on land: the enemy's fighting line is gone, someone surrenders, or morale fails. Trade ships are not this line. They carry goods and troops along a drawn route. Battleships leave this formation when you send them to pirate a trader or to escort your own. Those two jobs are fitted hulls on the open sea, not another slot in the harbour battle."
+    },
+    {
+      "id": "b-69",
+      "type": "paragraph",
+      "text": "Firing order at sea is not the land order. Evasion craft shoot, then carriers, then first-strike hulls, then the flank, then long-range ships, then the front. The point of that order is that a diving boat can hit the front before the front hits back, and a speedboat can hit a carrier before the carrier drops its balloons. If a flank is breached, the flank's fire can also catch the enemy's long-range ships before those ships shoot."
+    },
+    {
+      "id": "b-6a",
+      "type": "paragraph",
+      "text": "You do not get a sea battle by sailing past. You get one by contesting the port: blockading it, or freeing a harbour someone else has closed. A town's own newly built ships do not wander into a battle already sitting on their doorstep. Someone has to give the free-harbour order."
+    },
+    {
+      "id": "b-6b",
+      "type": "paragraph",
+      "text": "An **admiral** assigned to the fleet adds the same kind of leadership bonuses an army gets from its general. Open-sea tactics and the automated battle **advisor** on [Ships and routes](#/military/ships) are separate: the advisor is doctrine and UI, not a named agent. See [Agents](#/society/agents)."
+    }
+  ]
+}
