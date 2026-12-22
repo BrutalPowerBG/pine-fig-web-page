@@ -20,12 +20,7 @@ If `corepack enable` fails with a permissions error, run `npm install -g pnpm` i
 
 ## A1: GitHub repo for the game (DONE)
 
-The repo is https://github.com/BrutalPowerBG/omurtag and its `main` branch is pushed. Only the website repo is left to push:
-
-```powershell
-cd "C:\Tests\Test 1"
-git push
-```
+Both repos are pushed: <https://github.com/BrutalPowerBG/omurtag> and the website repo. Nothing to do here.
 
 ## A2: Postgres 17 database (HUMAN_CHECKLIST A2)
 
