@@ -5,7 +5,8 @@ $templates = Join-Path $KitRoot 'templates'
 
 if (-not (Test-Path -LiteralPath $RepoPath)) { New-Item -ItemType Directory -Path $RepoPath | Out-Null }
 if (-not (Test-Path -LiteralPath (Join-Path $RepoPath '.git'))) {
-    & git -C $RepoPath init -b main | Out-Null
+    # GitHub repos for this account are SHA-256; a SHA-1 local repo cannot be pushed to them.
+    & git -C $RepoPath init -b main --object-format=sha256 | Out-Null
     Write-Output "git init $RepoPath"
 }
 

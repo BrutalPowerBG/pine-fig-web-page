@@ -4,7 +4,7 @@ These are things only you can do. Tick an item once it is done. The agent checks
 
 ## A. Before local development (needed for the MVP)
 - [ ] **A0** Install Node.js 24 LTS and enable pnpm. Needed by MVP-01 and MVP-02.
-- [ ] **A1** Create an empty GitHub repository for the game and add it as a remote. Needed by MVP-03 (CI).
+- [x] **A1** Create an empty GitHub repository for the game and add it as a remote. Needed by MVP-03 (CI).
 - [ ] **A2** Provide a Postgres 17 database and put its URLs in `<RepoPath>\.env`. Needed by MVP-05.
 
 ## B. Before a public URL exists (P5)

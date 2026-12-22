@@ -3,8 +3,8 @@
 The agent stopped here because these steps need you. When everything is done, tell the agent **"done"**.
 It will delete this file and continue with MVP-01 and MVP-02.
 
-The game repo already exists locally at `C:\Tests\omurtag` (sibling of this website repo). It has one commit: the
-bootstrapped templates.
+The game repo already exists locally at `C:\Tests\omurtag` (sibling of this website repo) and is pushed to
+<https://github.com/BrutalPowerBG/omurtag>.
 
 ## A0: Install Node.js 24 LTS and pnpm (HUMAN_CHECKLIST A0)
 
@@ -18,23 +18,14 @@ pnpm -v
 
 If `corepack enable` fails with a permissions error, run `npm install -g pnpm` instead.
 
-## A1: Put the game repo on GitHub (HUMAN_CHECKLIST A1)
+## A1: GitHub repo for the game (DONE)
 
-1. On GitHub, create an **empty** repository, for example `BrutalPowerBG/omurtag`. Make it private, and don't add a README, `.gitignore` or licence.
-2. Push the local repo:
+The repo is https://github.com/BrutalPowerBG/omurtag and its `main` branch is pushed. Only the website repo is left to push:
 
-   ```powershell
-   cd C:\Tests\omurtag
-   git remote add origin https://github.com/BrutalPowerBG/omurtag.git
-   git push -u origin main
-   ```
-
-3. Push the website repo too, so that the kit and `PROGRESS.md` reach the other machine:
-
-   ```powershell
-   cd "C:\Tests\Test 1"
-   git push
-   ```
+```powershell
+cd "C:\Tests\Test 1"
+git push
+```
 
 ## A2: Postgres 17 database (HUMAN_CHECKLIST A2)
 

@@ -51,7 +51,7 @@ Both must be pushed to GitHub.
 
    ```powershell
    git clone https://github.com/BrutalPowerBG/pine-fig-web-page.git "Test 1"
-   git clone <game repo URL> omurtag
+   git clone https://github.com/BrutalPowerBG/omurtag.git omurtag
    ```
 
    If you use other folder names, set `$env:OMURTAG_REPO` to the game repo path.

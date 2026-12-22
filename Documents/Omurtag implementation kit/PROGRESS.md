@@ -16,16 +16,17 @@ Update this section at the end of every session.
 - **Kit state:** all templates are written, including `ci.yml`, `0000_init.sql`, `write-path.ts` and `_later\`.
   The scripts have been smoke-tested on Windows PowerShell 5.1.
 - **Game repo:** created at `RepoPath` with `git init -b main`, and `bootstrap-monorepo.ps1` has been run.
-  It has one commit (`MVP-02 (partial)`) and no remote yet. No step is ticked, because `check-prereqs` fails without
+  It has one commit (`MVP-02 (partial)`) and is pushed to https://github.com/BrutalPowerBG/omurtag (private, uses
+  **SHA-256** object format; clone it normally). No step is ticked, because `check-prereqs` fails without
   Node 24 and pnpm (HUMAN A0).
-- **Waiting on the human:** A0 (Node 24 and pnpm), A1 (GitHub remote and push), A2 (Postgres and `.env`). The details are in
+- **Waiting on the human:** A0 (Node 24 and pnpm), A2 (Postgres and `.env`). The details are in
   [HUMAN_TODO.md](HUMAN_TODO.md). Do not start a step while that file exists.
 - **Next action for an agent:** once `HUMAN_TODO.md` is gone, re-run `check-prereqs.ps1` and tick MVP-01. Then finish
   MVP-02 from step 2 (`pnpm install`, dependencies, workspace wiring). The template files are already copied.
 
 ## MVP
 - [ ] MVP-01 Prerequisites and local repository
-  - partial: repo created; waiting on HUMAN A0/A1
+  - partial: repo created and pushed (A1 done); waiting on HUMAN A0
 - [ ] MVP-02 Monorepo bootstrap
   - partial: templates copied and committed; pnpm install + deps + workspace wiring remain
 - [ ] MVP-03 Tooling and CI
