@@ -114,6 +114,8 @@ Name concrete technologies for:
 
 Justify each choice against maintainability, robustness, customizability, cost, AI-buildability, and human setup burden. If a technology is optional at launch, say so.
 
+Also recommend the **best AI models for developing this project**: the top 5 models, each from a **different company**. For each, give its strengths, its weaknesses, and the role it should play (for example lead architect and agentic coder, reviewer, long-context or multimodal work, cheap bulk tests and content, open-weights or self-hostable backup). Say how to split work between them, how to keep them from contradicting each other (one plan, one repo, tests as the referee), and how to cut costs. State the date your ranking is based on, and tell the owner to re-check it, because model rankings change every few months.
+
 ### 4. Data and simulation design
 - Core entities and ownership (account, empire, town, hex, island, warehouse, fleet, army, battle, blueprint, alliance).
 - How time is stored and advanced without ticking every town every second.
@@ -150,6 +152,7 @@ End with:
 - recommended launch stack
 - recommended post-1000 stack
 - the three decisions that matter most
+- the top 5 AI models (from 5 different companies) to build it with, and the role of each
 - the human setup the owner must complete
 - open questions the team must answer before coding
 
