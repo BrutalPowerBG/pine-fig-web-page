@@ -1,0 +1,19 @@
+{
+  "name": "omurtag",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter ./apps/* dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r exec tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "content:check": "pnpm --filter @omurtag/content check",
+    "db:migrate": "pnpm --filter @omurtag/server db:migrate",
+    "db:seed": "pnpm --filter @omurtag/server db:seed",
+    "db:reset": "pnpm --filter @omurtag/server db:reset"
+  }
+}

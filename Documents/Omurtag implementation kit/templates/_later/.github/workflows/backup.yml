@@ -1,0 +1,28 @@
+# P5-06. Nightly encrypted pg_dump to Cloudflare R2. Secrets: HUMAN_CHECKLIST B3.
+name: backup
+on:
+  schedule: [{ cron: "17 3 * * *" }]
+  workflow_dispatch:
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install pg client 17
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y postgresql-client-17
+      - name: Dump, encrypt, upload
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL_PROD }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+        run: |
+          f="omurtag-$(date -u +%Y%m%dT%H%M%SZ).dump"
+          pg_dump --format=custom --no-owner "$DATABASE_URL" -f "$f"
+          gpg --batch --symmetric --cipher-algo AES256 --passphrase "$BACKUP_PASSPHRASE" "$f"
+          aws s3 cp "$f.gpg" "s3://${{ secrets.R2_BUCKET }}/daily/$f.gpg" \
+            --endpoint-url "https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com"

@@ -1,0 +1,37 @@
+# Placeholder balance numbers; tune in P3. produces = milli-units/hour.
+- id: town_hall
+  name: Town Hall
+  maxLevel: 3
+  levels:
+    - { cost: { wood: 0, stone: 0 },          durationSec: 1,    produces: { gold: 10000 } }
+    - { cost: { wood: 200000, stone: 150000 }, durationSec: 600,  produces: { gold: 20000 } }
+    - { cost: { wood: 600000, stone: 450000 }, durationSec: 3600, produces: { gold: 35000 } }
+- id: sawmill
+  name: Sawmill
+  maxLevel: 3
+  levels:
+    - { cost: { wood: 50000, stone: 20000 },   durationSec: 60,   produces: { wood: 30000 } }
+    - { cost: { wood: 120000, stone: 60000 },  durationSec: 300,  produces: { wood: 60000 } }
+    - { cost: { wood: 300000, stone: 150000 }, durationSec: 1200, produces: { wood: 100000 } }
+- id: quarry
+  name: Quarry
+  maxLevel: 3
+  levels:
+    - { cost: { wood: 60000 },  durationSec: 60,   produces: { stone: 25000 } }
+    - { cost: { wood: 150000 }, durationSec: 300,  produces: { stone: 50000 } }
+    - { cost: { wood: 350000 }, durationSec: 1200, produces: { stone: 85000 } }
+- id: farm
+  name: Farm
+  maxLevel: 3
+  levels:
+    - { cost: { wood: 40000 },  durationSec: 60,   produces: { food: 40000 } }
+    - { cost: { wood: 100000 }, durationSec: 300,  produces: { food: 80000 } }
+    - { cost: { wood: 250000 }, durationSec: 1200, produces: { food: 130000 } }
+- id: warehouse
+  name: Warehouse
+  maxLevel: 3
+  requires: { town_hall: 1 }
+  levels:
+    - { cost: { wood: 80000, stone: 40000 },   durationSec: 120,  capacity: { wood: 2000000, stone: 2000000, food: 2000000 } }
+    - { cost: { wood: 200000, stone: 120000 }, durationSec: 600,  capacity: { wood: 5000000, stone: 5000000, food: 5000000 } }
+    - { cost: { wood: 500000, stone: 300000 }, durationSec: 2400, capacity: { wood: 12000000, stone: 12000000, food: 12000000 } }

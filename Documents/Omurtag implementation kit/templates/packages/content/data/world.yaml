@@ -1,0 +1,4 @@
+hexRadiusPerTown: 2
+startingResources: { wood: 300000, stone: 200000, food: 200000, gold: 100000 }
+buildQueue: { active: 1, queued: 2 }   # DECISIONS D7
+cancelRefundPermille: 800              # DECISIONS D7

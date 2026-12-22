@@ -37,5 +37,24 @@ A step-by-step, model-agnostic build kit for **Omurtag**. It follows the archite
 
 ## Where the game code lives
 
-By default, the game is a **separate repository** (recommended), for example `C:\Tests\omurtag`.
-Set it once in `PROGRESS.md` under `RepoPath:`. Every script reads it from there.
+The game is a **separate git repository**. `RepoPath:` in `PROGRESS.md` is `..\..\..\omurtag`, relative to this
+kit folder, which means a folder named `omurtag` **next to** this website repo. Every script reads it from there.
+To use a different location on one machine only, set `$env:OMURTAG_REPO` instead of editing the file.
+
+## Continuing on another machine
+
+Two repositories carry all the state: this website repo (the kit and `PROGRESS.md`) and the game repo (the code).
+Both must be pushed to GitHub.
+
+1. Install git, Node.js 24 LTS and pnpm (`corepack enable pnpm`).
+2. Clone both repos side by side:
+
+   ```powershell
+   git clone https://github.com/BrutalPowerBG/pine-fig-web-page.git "Test 1"
+   git clone <game repo URL> omurtag
+   ```
+
+   If you use other folder names, set `$env:OMURTAG_REPO` to the game repo path.
+3. In the game repo, run `pnpm install` and create `.env` from `.env.example` (HUMAN_CHECKLIST A2).
+4. Read the **Current status / handoff** section of [PROGRESS.md](PROGRESS.md), then run `scripts\check-prereqs.ps1`
+   and `scripts\next-step.ps1`.

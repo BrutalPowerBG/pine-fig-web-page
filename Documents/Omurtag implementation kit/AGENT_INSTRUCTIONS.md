@@ -6,16 +6,20 @@ If this kit and the plan disagree, follow the plan and point out the conflict.
 
 ## Workflow for "implement the next step"
 
-1. Read [PROGRESS.md](PROGRESS.md) and get `RepoPath`.
+0. If [HUMAN_TODO.md](HUMAN_TODO.md) exists, the human has unfinished setup. Ask whether it is done. Do not start a step until they confirm, then delete the file.
+1. Read [PROGRESS.md](PROGRESS.md), especially **Current status / handoff**. `RepoPath` is relative to this kit folder (or comes from `$env:OMURTAG_REPO`). If the game repo is missing on this machine, clone it there (see "Continuing on another machine" in [README.md](README.md)) or ask the human for its URL.
 2. Run `powershell -ExecutionPolicy Bypass -File scripts\next-step.ps1` from this kit folder. It prints exactly one step.
 3. If the step has a **HUMAN** prerequisite that is not ticked in [HUMAN_CHECKLIST.md](HUMAN_CHECKLIST.md), stop. Tell the user exactly what to do, then wait.
 4. Implement **only that step**, inside `RepoPath`. Don't start the next step and don't refactor code that isn't related to it.
 5. Add or update the tests listed under *Acceptance*. Tests decide whether the step is done.
 6. Run `scripts\verify.ps1`, plus `-Build` or `-E2E` if the step says so. Fix failures until it passes.
 7. Run `scripts\mark-step-done.ps1 -StepId <ID>`.
-8. Commit inside `RepoPath` with the message `<ID>: <title>`. Add this trailer:
+8. Update **Current status / handoff** in `PROGRESS.md`. Then make two commits, each with the message `<ID>: <title>` and this trailer:
    `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>`
-   Do **not** push. The human pushes.
+   - one in `RepoPath` for the code
+   - one in the website repo for `PROGRESS.md`
+
+   Do **not** push. The human pushes both repos, so another machine can continue.
 9. Reply with:
    - what you changed
    - the verify output summary

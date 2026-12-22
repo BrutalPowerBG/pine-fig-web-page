@@ -1,0 +1,5 @@
+# Amounts are milli-units (1000 = 1 unit)
+- { id: wood,  name: Wood,  baseCapacity: 1000000 }
+- { id: stone, name: Stone, baseCapacity: 1000000 }
+- { id: food,  name: Food,  baseCapacity: 1000000 }
+- { id: gold,  name: Gold,  baseCapacity: 100000000 }

@@ -1,0 +1,34 @@
+# P5-04. Copy to the repo root. Check current Render plan names and prices before applying.
+services:
+  - type: web
+    name: omurtag
+    runtime: node
+    plan: starter
+    region: frankfurt
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm build
+    preDeployCommand: pnpm db:migrate
+    startCommand: node apps/server/dist/main.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SERVER_ROLE
+        value: all
+      - key: DATABASE_URL
+        fromDatabase:
+          name: omurtag-db
+          property: connectionString
+      - key: COOKIE_SECRET
+        generateValue: true
+      - key: RESEND_API_KEY
+        sync: false
+      - key: SENTRY_DSN
+        sync: false
+      - key: TURNSTILE_SECRET
+        sync: false
+
+databases:
+  - name: omurtag-db
+    plan: basic-256mb
+    region: frankfurt
+    postgresMajorVersion: "17"

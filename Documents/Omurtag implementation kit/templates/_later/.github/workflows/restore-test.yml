@@ -1,0 +1,32 @@
+# P5-06. Weekly: restore the newest backup into a throwaway PG17 and run sanity checks.
+name: restore-test
+on:
+  schedule: [{ cron: "41 4 * * 0" }]
+  workflow_dispatch:
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_USER: r, POSTGRES_PASSWORD: r, POSTGRES_DB: restore }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U r" --health-interval 5s --health-retries 10
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      R2: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+    steps:
+      - run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Fetch newest backup
+        run: |
+          key=$(aws s3 ls "s3://${{ secrets.R2_BUCKET }}/daily/" --endpoint-url "$R2" | sort | tail -n1 | awk '{print $4}')
+          aws s3 cp "s3://${{ secrets.R2_BUCKET }}/daily/$key" backup.gpg --endpoint-url "$R2"
+          gpg --batch --decrypt --passphrase "${{ secrets.BACKUP_PASSPHRASE }}" -o backup.dump backup.gpg
+      - name: Restore and check
+        env: { PGPASSWORD: r }
+        run: |
+          pg_restore --no-owner -h localhost -U r -d restore backup.dump
+          psql -h localhost -U r -d restore -v ON_ERROR_STOP=1 -c "SELECT count(*) FROM world;" \
+            -c "SELECT count(*) FROM town_resource WHERE amount < 0;"

@@ -1,0 +1,19 @@
+{
+  "name": "@omurtag/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/main.js",
+    "db:migrate": "tsx src/db/migrate.ts",
+    "db:seed": "tsx src/seed.ts",
+    "db:reset": "tsx src/db/reset.ts"
+  },
+  "dependencies": {
+    "@omurtag/content": "workspace:*",
+    "@omurtag/shared": "workspace:*",
+    "@omurtag/sim": "workspace:*"
+  }
+}

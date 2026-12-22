@@ -1,0 +1,3 @@
+# Used from P4. Kept here so the schema is exercised from MVP-04.
+- { id: spearman, name: Spearman, cost: { food: 50000, wood: 20000, gold: 10000 }, trainSec: 120, upkeepGoldPerHour: 500, attack: 10, defence: 15, speed: 4000 }
+- { id: cog,      name: Cog,      cost: { wood: 400000, gold: 100000 },             trainSec: 1800, upkeepGoldPerHour: 3000, attack: 5, defence: 20, speed: 8000, cargo: 500000 }
