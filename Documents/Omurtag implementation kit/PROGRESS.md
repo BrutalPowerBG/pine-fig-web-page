@@ -12,18 +12,19 @@ Format: `- [ ] ID Title`. Scripts parse this file, so keep the format. Tick a st
 
 Update this section at the end of every session.
 
-- **Last updated by:** Grok 4.7, 2026-12-23, machine-sync, Neon databases, and replicate script.
-- **Kit state:** all templates are written, including `ci.yml`, `0000_init.sql`, `write-path.ts` and `_later\`.
-  The scripts have been smoke-tested on Windows PowerShell 5.1.
-- **Game repo:** pushed to https://github.com/BrutalPowerBG/omurtag (private, SHA-256). Neon project
-  `rough-base-93395388` is linked. Databases are `omurtag` and `omurtag_test` on branch `production`.
+- **Last updated by:** Copilot (second Windows machine, `C:\Tests`), batch MVP-05 to MVP-07.
+- **Game repo:** https://github.com/BrutalPowerBG/omurtag (private). Local commits are NOT pushed yet:
+  MVP-02 `191713e`, MVP-03 `cb60e59`, MVP-04 `7622b21`, MVP-05 `9343591`, MVP-06 `bb7ff88`, MVP-07 `6105603`.
+  Neon project `rough-base-93395388`. Databases `omurtag` (dev, migrated to v0) and `omurtag_test`.
+- **State:** `verify.ps1` gives VERIFY OK (lint, typecheck, 36 tests). `packages/sim` now has fixed-point
+  maths and accrual, towns, the build queue (`town.ts`, `commands.ts`, `events.ts`) and property tests. The sim
+  stays browser-safe, with no node imports, so its tests use an inline content fixture.
 - **Skills:** canonical pack is `.agents/skills/`. On a new machine run
   `node .agents/skills/machine-sync/scripts/replicate.mjs`. See `MACHINE_HANDOFF.md`.
-- **Waiting on the human:** confirm `HUMAN_TODO.md` is done. A0 and A2 are done on the first machine;
-  another machine reruns `replicate.mjs` and `neon login` if asked. Do not start a step while that file exists.
-  Neon MCP still needs confirmation before any key is minted.
-- **Next action for an agent:** once `HUMAN_TODO.md` is gone, re-run `check-prereqs.ps1` and tick MVP-01. Then finish
-  MVP-02 from step 2 (`pnpm install`, dependencies, workspace wiring). The template files are already copied.
+- **Waiting on the human:** do the items in `HUMAN_TODO.md` on the other machine, then delete the file.
+  Do not start a step while that file exists.
+- **Next action for an agent:** pull both repos, run `verify.ps1`, then start MVP-08 (the §4.3 write path and
+  scheduled events). Read `IMPLEMENTATION_PLAN.md` MVP-08 and `templates\write-path.ts`.
 
 ## MVP
 - [x] MVP-01 Prerequisites and local repository
@@ -32,7 +33,7 @@ Update this section at the end of every session.
 - [x] MVP-04 Shared DTOs and content package
 - [x] MVP-05 Database schema v0 and migrations
 - [x] MVP-06 Sim: fixed-point maths, clock and RNG, accrual
-- [ ] MVP-07 Sim: towns, buildings, build queue (pure)
+- [x] MVP-07 Sim: towns, buildings, build queue (pure)
 - [ ] MVP-08 §4.3 write path and scheduled events
 - [ ] MVP-09 Fenced executor
 - [ ] MVP-10 HTTP API: health, state, commands, idempotency
