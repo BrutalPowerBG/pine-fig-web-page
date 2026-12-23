@@ -1,0 +1,40 @@
+{
+  "updated": "2026-12-23",
+  "repos": {
+    "website": "https://github.com/BrutalPowerBG/pine-fig-web-page.git",
+    "game": "https://github.com/BrutalPowerBG/omurtag.git",
+    "layout": "Clone both repos side by side. The game folder is named omurtag."
+  },
+  "tools": {
+    "node": ">=24",
+    "pnpm": true,
+    "neonCli": true
+  },
+  "neon": {
+    "orgId": "org-red-cake-41263646",
+    "projectId": "rough-base-93395388",
+    "projectName": "omurtag",
+    "defaultBranch": "production",
+    "database": "omurtag",
+    "testDatabase": "omurtag_test",
+    "testBranch": "test",
+    "auth": false
+  },
+  "skills": [
+    "machine-sync",
+    "neon",
+    "neon-ai-gateway",
+    "neon-auth",
+    "neon-functions",
+    "neon-object-storage",
+    "neon-postgres",
+    "neon-realtime"
+  ],
+  "skillSourceOfTruth": ".agents/skills",
+  "machineLocal": [
+    "Neon CLI login (neon login) on each machine",
+    "Game repo .env and .env.local",
+    "MCP bearer tokens in user agent config",
+    "User-level skill copies under the home directory"
+  ]
+}

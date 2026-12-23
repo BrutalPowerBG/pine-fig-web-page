@@ -12,15 +12,16 @@ Format: `- [ ] ID Title`. Scripts parse this file, so keep the format. Tick a st
 
 Update this section at the end of every session.
 
-- **Last updated by:** Claude Opus 5.5 (kit author), at the start of the MVP.
+- **Last updated by:** Grok 4.7, 2026-12-23, machine-sync, Neon databases, and replicate script.
 - **Kit state:** all templates are written, including `ci.yml`, `0000_init.sql`, `write-path.ts` and `_later\`.
   The scripts have been smoke-tested on Windows PowerShell 5.1.
-- **Game repo:** created at `RepoPath` with `git init -b main`, and `bootstrap-monorepo.ps1` has been run.
-  It has one commit (`MVP-02 (partial)`) and is pushed to https://github.com/BrutalPowerBG/omurtag (private, uses
-  **SHA-256** object format; clone it normally). No step is ticked, because `check-prereqs` fails without
-  Node 24 and pnpm (HUMAN A0).
-- **Waiting on the human:** A0 (Node 24 and pnpm), A2 (Postgres and `.env`). The details are in
-  [HUMAN_TODO.md](HUMAN_TODO.md). Do not start a step while that file exists.
+- **Game repo:** pushed to https://github.com/BrutalPowerBG/omurtag (private, SHA-256). Neon project
+  `rough-base-93395388` is linked. Databases are `omurtag` and `omurtag_test` on branch `production`.
+- **Skills:** canonical pack is `.agents/skills/`. On a new machine run
+  `node .agents/skills/machine-sync/scripts/replicate.mjs`. See `MACHINE_HANDOFF.md`.
+- **Waiting on the human:** confirm `HUMAN_TODO.md` is done. A0 and A2 are done on the first machine;
+  another machine reruns `replicate.mjs` and `neon login` if asked. Do not start a step while that file exists.
+  Neon MCP still needs confirmation before any key is minted.
 - **Next action for an agent:** once `HUMAN_TODO.md` is gone, re-run `check-prereqs.ps1` and tick MVP-01. Then finish
   MVP-02 from step 2 (`pnpm install`, dependencies, workspace wiring). The template files are already copied.
 

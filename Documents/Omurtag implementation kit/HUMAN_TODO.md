@@ -29,13 +29,14 @@ Pick **one** option:
 - **Neon (free, no Docker):** create a project at <https://neon.tech> with Postgres 17. Create two databases, `omurtag` and `omurtag_test`, and copy both connection strings.
 - **Docker:** `cd C:\Tests\omurtag; docker compose up -d`. The URLs are already in `.env.example`.
 
-Then create the env file. It is gitignored, so you must repeat this on every machine:
+The databases `omurtag` and `omurtag_test` already exist on Neon project `rough-base-93395388`.
+`.env` is gitignored, so each machine recreates it with:
 
 ```powershell
-cd C:\Tests\omurtag
-Copy-Item .env.example .env
-notepad .env   # set DATABASE_URL and TEST_DATABASE_URL
+node .agents/skills/machine-sync/scripts/replicate.mjs
 ```
+
+If that exits with code 2, run `neon login` once and rerun the script.
 
 ## Check
 
@@ -48,5 +49,6 @@ It should report no `[FAIL]` lines. Tick A0–A2 in [HUMAN_CHECKLIST.md](HUMAN_C
 
 ## On a different machine
 
-Do A0. Clone both repos side by side, as described in [README.md](README.md) under "Continuing on another machine".
-Then do the `.env` part of A2.
+Clone both repos side by side, as described in [README.md](README.md) under "Continuing on another machine".
+Then run `node .agents/skills/machine-sync/scripts/replicate.mjs` from the website repo root.
+If that script asks for Neon sign-in, run `neon login` once and rerun it. Do not paste connection strings.

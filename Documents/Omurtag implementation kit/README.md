@@ -24,6 +24,8 @@ A step-by-step, model-agnostic build kit for **Omurtag**. It follows the archite
 | [DECISIONS.md](DECISIONS.md) | Default answers to the open questions (§11), which can be overridden |
 | `templates\` | Starter files that `bootstrap-monorepo.ps1` copies into the game repo |
 | `scripts\` | PowerShell 5.1-compatible helpers |
+| `../../.agents/skills/` | Canonical agent skills, including `machine-sync` |
+| `../../MACHINE_HANDOFF.md` | Portable setup record for the next machine |
 
 ## Scripts
 
@@ -43,18 +45,23 @@ To use a different location on one machine only, set `$env:OMURTAG_REPO` instead
 
 ## Continuing on another machine
 
-Two repositories carry all the state: this website repo (the kit and `PROGRESS.md`) and the game repo (the code).
-Both must be pushed to GitHub.
+Two repositories carry all the state: this website repo (the kit, `PROGRESS.md`, and the skill pack) and the game
+repo (the code, `neon.ts`, and a copy of the skill pack). Both must be pushed to GitHub. Secrets stay on each machine.
 
-1. Install git, Node.js 24 LTS and pnpm (`corepack enable pnpm`).
+1. Install git and Node.js 24 LTS if they are missing.
 2. Clone both repos side by side:
 
    ```powershell
-   git clone https://github.com/BrutalPowerBG/pine-fig-web-page.git "Test 1"
+   git clone https://github.com/BrutalPowerBG/pine-fig-web-page.git "Pine Fig web page"
    git clone https://github.com/BrutalPowerBG/omurtag.git omurtag
    ```
 
    If you use other folder names, set `$env:OMURTAG_REPO` to the game repo path.
-3. In the game repo, run `pnpm install` and create `.env` from `.env.example` (HUMAN_CHECKLIST A2).
-4. Read the **Current status / handoff** section of [PROGRESS.md](PROGRESS.md), then run `scripts\check-prereqs.ps1`
-   and `scripts\next-step.ps1`.
+3. From the website repo root, let the agent replicate setup:
+
+   ```powershell
+   node .agents/skills/machine-sync/scripts/replicate.mjs
+   ```
+
+   If that exits with code 2, run `neon login` once and rerun the script. Do not copy `.env` through git.
+4. Read [MACHINE_HANDOFF.md](../../MACHINE_HANDOFF.md) and the **Current status / handoff** section of [PROGRESS.md](PROGRESS.md), then run `scripts\check-prereqs.ps1` and `scripts\next-step.ps1`.
