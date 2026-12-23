@@ -30,7 +30,7 @@ Update this section at the end of every session.
 - [x] MVP-02 Monorepo bootstrap
 - [x] MVP-03 Tooling and CI
 - [x] MVP-04 Shared DTOs and content package
-- [ ] MVP-05 Database schema v0 and migrations
+- [x] MVP-05 Database schema v0 and migrations
 - [ ] MVP-06 Sim: fixed-point maths, clock and RNG, accrual
 - [ ] MVP-07 Sim: towns, buildings, build queue (pure)
 - [ ] MVP-08 §4.3 write path and scheduled events
