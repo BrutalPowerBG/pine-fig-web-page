@@ -28,7 +28,7 @@ Update this section at the end of every session.
 ## MVP
 - [x] MVP-01 Prerequisites and local repository
 - [x] MVP-02 Monorepo bootstrap
-- [ ] MVP-03 Tooling and CI
+- [x] MVP-03 Tooling and CI
 - [ ] MVP-04 Shared DTOs and content package
 - [ ] MVP-05 Database schema v0 and migrations
 - [ ] MVP-06 Sim: fixed-point maths, clock and RNG, accrual
