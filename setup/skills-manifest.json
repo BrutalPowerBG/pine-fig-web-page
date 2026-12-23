@@ -12,7 +12,7 @@
     "neon-realtime"
   ],
   "hashes": {
-    "machine-sync": "9e11eef7c0bf0437ebe736f16308f1b7923e692386d0bcd4e1da3c21769383d0",
+    "machine-sync": "eb0d224d64e146732f52fcac7284ee55997fd41acb687c71deb34499581b58f5",
     "neon": "efde1d72e196596d3a0eb50c1f78b11651cc11e7c20cae472597b488438a99c7",
     "neon-ai-gateway": "c878266a5474d4cb272ac20263a64582914fa8becc6be1a8be4e15a3cd7bdc77",
     "neon-auth": "0482782187e3498bca5dcc118e30f009f426fafcdbce33a3fc1bacf5aab2b4e4",

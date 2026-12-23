@@ -143,11 +143,28 @@ function hashTree(root) {
   return hash.digest("hex");
 }
 
+function sleep(ms) {
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+}
+
 function copySkill(fromRoot, toRoot, name) {
   const from = join(fromRoot, name);
   const to = join(toRoot, name);
   mkdirSync(toRoot, { recursive: true });
-  if (existsSync(to)) rmSync(to, { recursive: true, force: true });
+  if (existsSync(to)) {
+    let lastError;
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+      try {
+        rmSync(to, { recursive: true, force: true });
+        lastError = null;
+        break;
+      } catch (error) {
+        lastError = error;
+        sleep(200 * (attempt + 1));
+      }
+    }
+    if (lastError) throw lastError;
+  }
   cpSync(from, to, { recursive: true });
 }
 

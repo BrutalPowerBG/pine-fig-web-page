@@ -19,10 +19,21 @@ import { fileURLToPath } from "node:url";
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 
+function quoteWin(arg) {
+  if (!/[\s"]/u.test(arg)) return arg;
+  return `"${String(arg).replace(/"/g, '\\"')}"`;
+}
+
 function run(command, args, options = {}) {
+  if (process.platform === "win32") {
+    return spawnSync([command, ...args.map(quoteWin)].join(" "), {
+      encoding: "utf8",
+      shell: true,
+      ...options,
+    });
+  }
   return spawnSync(command, args, {
     encoding: "utf8",
-    shell: process.platform === "win32",
     ...options,
   });
 }
