@@ -64,4 +64,6 @@ repo (the code, `neon.ts`, and a copy of the skill pack). Both must be pushed to
    ```
 
    If that exits with code 2, run `neon login` once and rerun the script. Do not copy `.env` through git.
-4. Read [MACHINE_HANDOFF.md](../../MACHINE_HANDOFF.md) and the **Current status / handoff** section of [PROGRESS.md](PROGRESS.md), then run `scripts\check-prereqs.ps1` and `scripts\next-step.ps1`.
+4. Read [MACHINE_HANDOFF.md](../../MACHINE_HANDOFF.md), [HUMAN_TODO.md](HUMAN_TODO.md) if it exists, and the **Current status / handoff** section of [PROGRESS.md](PROGRESS.md), then run `scripts\check-prereqs.ps1` and `scripts\next-step.ps1`.
+
+The coding machine must update `HUMAN_TODO.md`, `PROGRESS.md`, and any other instruction file whose facts changed before the other machine continues.

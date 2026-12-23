@@ -12,21 +12,27 @@ Format: `- [ ] ID Title`. Scripts parse this file, so keep the format. Tick a st
 
 Update this section at the end of every session.
 
-- **Last updated by:** Grok 4.7, 2026-12-23, MVP-07 sim fixes and SHA-256 CI checkout.
-- **Game repo:** https://github.com/BrutalPowerBG/omurtag (private, SHA-256). Local fixes, not pushed yet:
+- **Last updated by:** Grok 4.7, 2026-12-23, MVP-07 sim fixes, SHA-256 CI checkout, and other-machine handoff files.
+- **Game repo:** https://github.com/BrutalPowerBG/omurtag (private, SHA-256). Pushed commit `33165c5`:
   cancel refunds clamp to warehouse capacity, `setLabour` settles production, CI uses `actions/checkout@v7`
   with `GIT_DEFAULT_HASH=sha256`. Neon project `rough-base-93395388`. Databases `omurtag` (dev, migrated to v0)
   and `omurtag_test`.
-- **State:** `verify.ps1 -Build` gives VERIFY OK (lint, typecheck, 39 tests, build). GitHub CI for MVP-07
-  failed because `actions/checkout@v4` inits SHA-1 and cannot fetch this SHA-256 repo. The planning repo
-  `pine-fig-web-page` is still SHA-1; GitHub cannot change a repo's hash algorithm after creation.
+- **Planning repo:** https://github.com/BrutalPowerBG/pine-fig-web-page (SHA-1). Pushed commit `39eed9b`
+  with the matching kit CI templates. GitHub cannot change a repo's hash algorithm after creation.
+- **State:** `verify.ps1 -Build` gives VERIFY OK (lint, typecheck, 39 tests, build). GitHub CI for `33165c5`
+  is green. MVP-07 CI had failed because `actions/checkout@v4` inits SHA-1 and cannot fetch this SHA-256 repo.
+  Pushing `.github/workflows/` needs the GitHub `workflow` scope.
 - **Skills:** canonical pack is `.agents/skills/`. On a new machine run
   `node .agents/skills/machine-sync/scripts/replicate.mjs`. See `MACHINE_HANDOFF.md`.
-- **Waiting on the human:** push both repos so CI can run on the SHA-256 checkout fix. Then do
-  the items in `HUMAN_TODO.md` and delete the file. Do not start a step while that file exists.
-- **Next action for an agent:** after the human pushes and CI is green, pull both repos, run `verify.ps1`,
-  then start MVP-08 (the §4.3 write path and scheduled events). Read `IMPLEMENTATION_PLAN.md` MVP-08 and
+- **Handoff rule:** before the other machine continues, always update `HUMAN_TODO.md`, this section, and any
+  other instruction file whose facts changed.
+- **Waiting on the human:** do the items in `HUMAN_TODO.md` on the other machine, then delete the file.
+  Do not start a step while that file exists.
+- **Next action for an agent:** after `HUMAN_TODO.md` is gone, pull both repos, run `verify.ps1`, then start
+  MVP-08 (the §4.3 write path and scheduled events). Read `IMPLEMENTATION_PLAN.md` MVP-08 and
   `templates\write-path.ts`.
+- **Other machine should test:** refunds do not exceed warehouse capacity; `setLabour` settles production;
+  `verify.ps1 -Build` is VERIFY OK with 39 tests; GitHub CI is green on the SHA-256 checkout.
 
 ## MVP
 - [x] MVP-01 Prerequisites and local repository

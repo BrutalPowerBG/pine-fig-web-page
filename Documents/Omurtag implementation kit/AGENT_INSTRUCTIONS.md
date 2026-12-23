@@ -15,7 +15,7 @@ If this kit and the plan disagree, follow the plan and point out the conflict.
 6. Add or update the tests listed under *Acceptance*. Tests decide whether the step is done.
 7. Run `scripts\verify.ps1`, plus `-Build` or `-E2E` if the step says so. Fix failures until it passes.
 8. Run `scripts\mark-step-done.ps1 -StepId <ID>`.
-9. Update **Current status / handoff** in `PROGRESS.md`. Then make two commits, each with the message `<ID>: <title>` and this trailer:
+9. Update the other-machine instruction files **before** finishing: rewrite [HUMAN_TODO.md](HUMAN_TODO.md), update **Current status / handoff** in `PROGRESS.md`, and update any other instruction file whose facts changed (`MACHINE_HANDOFF.md`, this file, kit `README.md`, `AGENTS.md`, `HUMAN_CHECKLIST.md`). Then make two commits, each with the message `<ID>: <title>` and this trailer:
    `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>`
    - one in `RepoPath` for the code
    - one in the website repo for `PROGRESS.md`
@@ -41,12 +41,19 @@ machine does the coding and the **other machine does testing and human setup**. 
 2. **Other machine can continue:** after `git pull` on both repos plus
    `node .agents/skills/machine-sync/scripts/replicate.mjs`, the documented commands (`pnpm install`, `verify.ps1`,
    and any `pnpm db:*` the step introduced) must work. Run them here before finishing.
-3. **Human setup goes to the other machine:** don't ask the human to do manual setup on the coding machine. Write
+3. **Always update the todo lists and instruction files before passing work on.** Do this at the end of every
+   batch, including bug fixes, CI fixes, and documentation, not only numbered MVP steps. Rewrite
+   [HUMAN_TODO.md](HUMAN_TODO.md) so it matches the current batch: remove stale machine paths and completed
+   items, add the human-only actions that remain, and give copy-paste commands. Also update any other
+   instruction file whose facts changed, including [PROGRESS.md](PROGRESS.md), [MACHINE_HANDOFF.md](../../MACHINE_HANDOFF.md),
+   kit [README.md](README.md), `AGENTS.md`, and [HUMAN_CHECKLIST.md](HUMAN_CHECKLIST.md). The other machine
+   must be able to continue from those files alone after `git pull`.
+4. **Human setup goes to the other machine:** don't ask the human to do manual setup on the coding machine. Write
    any human-only action (accounts, secrets, visual checks, pushes, installs) into [HUMAN_TODO.md](HUMAN_TODO.md),
    addressed to "the other machine", with copy-paste commands. Do the work yourself if a tool can do it safely.
-4. **Handoff:** update **Current status / handoff** in `PROGRESS.md` with the last step done, the next step ID, the
+5. **Handoff:** update **Current status / handoff** in `PROGRESS.md` with the last step done, the next step ID, the
    verify result, and what the other machine should test.
-5. In the reply, remind the human to push both repos.
+6. In the reply, remind the human to push both repos.
 
 ## Non-negotiable invariants
 

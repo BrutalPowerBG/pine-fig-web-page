@@ -40,6 +40,14 @@ That copies the pack into every known agent project folder in both repos and int
 | Extra Neon branch | `test` (expires; recreate if missing) |
 | Config | `omurtag/neon.ts` and `omurtag/.neon` |
 
+## Before handing off to the other machine
+
+Always update the todo lists and instruction files before the other machine continues.
+Rewrite `Documents/Omurtag implementation kit/HUMAN_TODO.md`, update **Current status / handoff**
+in `PROGRESS.md`, and update any other instruction file whose facts changed. Do this after every
+batch, including fixes that are not a numbered MVP step. The other machine should be able to
+continue from those files after `git pull` and `replicate.mjs`.
+
 ## Replicate on another machine
 
 The agent on the other machine should do this. Do not paste connection strings.

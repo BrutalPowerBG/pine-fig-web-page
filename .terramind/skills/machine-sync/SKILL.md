@@ -25,7 +25,8 @@ Read [MACHINE_HANDOFF.md](../../../MACHINE_HANDOFF.md) and
 
 ## Start of every session
 
-1. Read `MACHINE_HANDOFF.md` and `Documents/Omurtag implementation kit/PROGRESS.md`.
+1. Read `MACHINE_HANDOFF.md`, `Documents/Omurtag implementation kit/PROGRESS.md`, and
+   `Documents/Omurtag implementation kit/HUMAN_TODO.md` if it exists.
 2. From the website repo root, replicate setup:
 
 ```bash
@@ -68,3 +69,12 @@ Follow the "Continuing on another machine" section of
 `Documents/Omurtag implementation kit/README.md`. After both repos are cloned
 side by side, run `replicate.mjs`. The human only signs in to Neon if the
 script reports that login is missing.
+
+## Before handing off to the other machine
+
+Always update the todo lists and instruction files before the other machine
+continues. Rewrite `Documents/Omurtag implementation kit/HUMAN_TODO.md` for the
+remaining human actions, update `PROGRESS.md` **Current status / handoff**, and
+update any other instruction file whose facts changed (`MACHINE_HANDOFF.md`,
+kit `README.md`, `AGENTS.md`, `AGENT_INSTRUCTIONS.md`, `HUMAN_CHECKLIST.md`).
+Do this after every batch, including fixes that are not a numbered MVP step.
