@@ -30,6 +30,24 @@ If this kit and the plan disagree, follow the plan and point out the conflict.
 If a step is too large for one session, finish a coherent part of it. Add a sub-bullet under the step in
 `PROGRESS.md` (`  - partial: <what remains>`) and don't tick the step.
 
+## Batch handoff rule (multi-machine)
+
+The human works on more than one machine. A "batch" is one or more steps done in a single request. Usually one
+machine does the coding and the **other machine does testing and human setup**. At the end of **every** batch:
+
+1. **Committable state:** both repos are committed (or only trivially uncommitted). There are no half-applied edits,
+   no machine-local absolute paths in tracked files, and no secrets. `pnpm-lock.yaml` matches every `package.json`,
+   so `pnpm install --frozen-lockfile` works on a fresh clone. `.env.example` lists every variable the code reads.
+2. **Other machine can continue:** after `git pull` on both repos plus
+   `node .agents/skills/machine-sync/scripts/replicate.mjs`, the documented commands (`pnpm install`, `verify.ps1`,
+   and any `pnpm db:*` the step introduced) must work. Run them here before finishing.
+3. **Human setup goes to the other machine:** don't ask the human to do manual setup on the coding machine. Write
+   any human-only action (accounts, secrets, visual checks, pushes, installs) into [HUMAN_TODO.md](HUMAN_TODO.md),
+   addressed to "the other machine", with copy-paste commands. Do the work yourself if a tool can do it safely.
+4. **Handoff:** update **Current status / handoff** in `PROGRESS.md` with the last step done, the next step ID, the
+   verify result, and what the other machine should test.
+5. In the reply, remind the human to push both repos.
+
 ## Non-negotiable invariants
 
 1. **The sim is pure.** `packages/sim` does no I/O and uses no `Date.now()` or `Math.random()`. Time and RNG are injected. Use integer or fixed-point maths only; no floats in stored state.

@@ -26,10 +26,8 @@ Update this section at the end of every session.
   MVP-02 from step 2 (`pnpm install`, dependencies, workspace wiring). The template files are already copied.
 
 ## MVP
-- [ ] MVP-01 Prerequisites and local repository
-  - partial: repo created and pushed (A1 done); waiting on HUMAN A0
-- [ ] MVP-02 Monorepo bootstrap
-  - partial: templates copied and committed; pnpm install + deps + workspace wiring remain
+- [x] MVP-01 Prerequisites and local repository
+- [x] MVP-02 Monorepo bootstrap
 - [ ] MVP-03 Tooling and CI
 - [ ] MVP-04 Shared DTOs and content package
 - [ ] MVP-05 Database schema v0 and migrations
