@@ -12,19 +12,21 @@ Format: `- [ ] ID Title`. Scripts parse this file, so keep the format. Tick a st
 
 Update this section at the end of every session.
 
-- **Last updated by:** Copilot (second Windows machine, `C:\Tests`), batch MVP-05 to MVP-07.
-- **Game repo:** https://github.com/BrutalPowerBG/omurtag (private). Local commits are NOT pushed yet:
-  MVP-02 `191713e`, MVP-03 `cb60e59`, MVP-04 `7622b21`, MVP-05 `9343591`, MVP-06 `bb7ff88`, MVP-07 `6105603`.
-  Neon project `rough-base-93395388`. Databases `omurtag` (dev, migrated to v0) and `omurtag_test`.
-- **State:** `verify.ps1` gives VERIFY OK (lint, typecheck, 36 tests). `packages/sim` now has fixed-point
-  maths and accrual, towns, the build queue (`town.ts`, `commands.ts`, `events.ts`) and property tests. The sim
-  stays browser-safe, with no node imports, so its tests use an inline content fixture.
+- **Last updated by:** Grok 4.7, 2026-12-23, MVP-07 sim fixes and SHA-256 CI checkout.
+- **Game repo:** https://github.com/BrutalPowerBG/omurtag (private, SHA-256). Local fixes, not pushed yet:
+  cancel refunds clamp to warehouse capacity, `setLabour` settles production, CI uses `actions/checkout@v7`
+  with `GIT_DEFAULT_HASH=sha256`. Neon project `rough-base-93395388`. Databases `omurtag` (dev, migrated to v0)
+  and `omurtag_test`.
+- **State:** `verify.ps1 -Build` gives VERIFY OK (lint, typecheck, 39 tests, build). GitHub CI for MVP-07
+  failed because `actions/checkout@v4` inits SHA-1 and cannot fetch this SHA-256 repo. The planning repo
+  `pine-fig-web-page` is still SHA-1; GitHub cannot change a repo's hash algorithm after creation.
 - **Skills:** canonical pack is `.agents/skills/`. On a new machine run
   `node .agents/skills/machine-sync/scripts/replicate.mjs`. See `MACHINE_HANDOFF.md`.
-- **Waiting on the human:** do the items in `HUMAN_TODO.md` on the other machine, then delete the file.
-  Do not start a step while that file exists.
-- **Next action for an agent:** pull both repos, run `verify.ps1`, then start MVP-08 (the §4.3 write path and
-  scheduled events). Read `IMPLEMENTATION_PLAN.md` MVP-08 and `templates\write-path.ts`.
+- **Waiting on the human:** push both repos so CI can run on the SHA-256 checkout fix. Then do
+  the items in `HUMAN_TODO.md` and delete the file. Do not start a step while that file exists.
+- **Next action for an agent:** after the human pushes and CI is green, pull both repos, run `verify.ps1`,
+  then start MVP-08 (the §4.3 write path and scheduled events). Read `IMPLEMENTATION_PLAN.md` MVP-08 and
+  `templates\write-path.ts`.
 
 ## MVP
 - [x] MVP-01 Prerequisites and local repository
