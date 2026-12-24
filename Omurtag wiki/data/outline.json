@@ -27,6 +27,7 @@
         "citizens",
         "buildings",
         "research",
+        "science-sharing-contracts",
         "trade"
       ]
     },

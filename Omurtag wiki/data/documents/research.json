@@ -56,6 +56,11 @@
       "text": "A form of government can tilt the same rate. Democracy pays extra points for cultural goods on display. Technocracy adds a percentage per scientist. Theocracy takes a percentage away. The full trade is on [Corruption and government](#/society/government)."
     },
     {
+      "id": "b-sharing",
+      "type": "paragraph",
+      "text": "Players can also sign **[science sharing contracts](#/economy/science-sharing-contracts)** with allies who already finished a technology: both pay gold per hour, the requester gets a large discount on that tech’s point cost, and the provider may dedicate scientists for a small extra bonus. It is a social pact, not a market purchase."
+    },
+    {
       "id": "b-45",
       "type": "note",
       "text": "Point costs run from a handful into the hundreds of thousands, and then into repeatable future levels. The full price list is balance data. The structure is a shared point bank and five gates."

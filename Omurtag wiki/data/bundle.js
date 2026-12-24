@@ -28,6 +28,7 @@ window.WikiDocsFiles = {
           "citizens",
           "buildings",
           "research",
+          "science-sharing-contracts",
           "trade"
         ]
       },
@@ -1547,6 +1548,11 @@ window.WikiDocsFiles = {
         "text": "A form of government can tilt the same rate. Democracy pays extra points for cultural goods on display. Technocracy adds a percentage per scientist. Theocracy takes a percentage away. The full trade is on [Corruption and government](#/society/government)."
       },
       {
+        "id": "b-sharing",
+        "type": "paragraph",
+        "text": "Players can also sign **[science sharing contracts](#/economy/science-sharing-contracts)** with allies who already finished a technology: both pay gold per hour, the requester gets a large discount on that tech’s point cost, and the provider may dedicate scientists for a small extra bonus. It is a social pact, not a market purchase."
+      },
+      {
         "id": "b-45",
         "type": "note",
         "text": "Point costs run from a handful into the hundreds of thousands, and then into repeatable future levels. The full price list is balance data. The structure is a shared point bank and five gates."
@@ -1648,6 +1654,182 @@ window.WikiDocsFiles = {
         "id": "b-3m",
         "type": "note",
         "text": "The one-for-one worker rate and the three gold tax trade are the current design baseline. Corruption, reduction buildings, and boosts sit on top."
+      }
+    ]
+  },
+  "data/documents/science-sharing-contracts.json": {
+    "id": "science-sharing-contracts",
+    "section": "economy",
+    "kicker": "Economy",
+    "title": "Science sharing contracts",
+    "lede": "A social research pact between two players—not a shop. One asks for help on a technology the other has already banked and spent; both pay gold per hour to keep the contract alive; only the requester gets cheaper research, but honor and reciprocity are how alliances and feuds grow on the server.",
+    "blocks": [
+      {
+        "id": "b-goal",
+        "type": "title",
+        "text": "Design goal"
+      },
+      {
+        "id": "b-goal-1",
+        "type": "paragraph",
+        "text": "The primary purpose is **socialization**: players seek each other out, negotiate, specialize in different technologies, and **share** what they learned so a partner can catch up at a fraction of the full point cost. There is **no requirement** that the requester match the provider’s overall science line—only that the provider **already finished** the technology being shared."
+      },
+      {
+        "id": "b-goal-2",
+        "type": "paragraph",
+        "text": "This is **not a transaction** (no buyer or seller). It is a **contract**: both players participate, both pay **gold per hour** for as long as the contract stays active, and the provider may assign **scientists** at a small ongoing cost. **Only the player who requested the contract** receives the research discount on that technology—but they may **return the favor** later if they choose to honor the spirit of the agreement. See also [Research](#/economy/research) for how points and scientists work in town."
+      },
+      {
+        "id": "b-goal-3",
+        "type": "paragraph",
+        "text": "Dishonorable behavior should **hurt reputation and diplomacy**, not bankrupt the wronged player. A provider who is stiffed takes **minimal economic damage**, yet remains **strongly incentivized** to act against a malevolent partner—creating **social tension**, player-driven stories, and the rise and fall of [alliances](#/society/alliances) and feuds."
+      },
+      {
+        "id": "b-roles",
+        "type": "title",
+        "text": "Roles (not buyer / seller)"
+      },
+      {
+        "id": "b-roles-list",
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "**Requester** — Asks for a science sharing contract on a specific technology they do not yet have. Receives all research discounts below.",
+          "**Provider** — Already completed that technology. Accepts the contract, pays their share of hourly gold, and may assign scientists. Does **not** gain the shared research discount on that tech from this contract.",
+          "**Both parties** — Must agree to terms; either can cancel according to contract rules (see Honor, betrayal, and feud)."
+        ]
+      },
+      {
+        "id": "b-eligibility",
+        "type": "title",
+        "text": "Eligibility"
+      },
+      {
+        "id": "b-eligibility-list",
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Provider has **fully researched** the chosen technology.",
+          "Requester **does not** already have that technology (or has not finished it—define in implementation whether partial bank spend stacks).",
+          "**No science-level parity** between empires. Friends far apart in overall tech can still use the system; social trust carries the risk.",
+          "One active contract line per **pair + technology** unless design later allows bundles (default: **one tech per contract**)."
+        ]
+      },
+      {
+        "id": "b-benefit",
+        "type": "title",
+        "text": "What the requester gains"
+      },
+      {
+        "id": "b-benefit-facts",
+        "type": "fact",
+        "label": "Contract upkeep (both pay gold / hour)",
+        "text": "**50% reduction** in **research point cost** for the contracted technology while the contract is active."
+      },
+      {
+        "id": "b-benefit-sci",
+        "type": "fact",
+        "label": "Provider scientists (optional)",
+        "text": "**+1%** further reduction per scientist dedicated, applied to **point cost or time to finish** (chosen when signing), up to **50** scientists → **+50%** maximum from scientists."
+      },
+      {
+        "id": "b-benefit-note",
+        "type": "paragraph",
+        "text": "**Example (cost mode):** upkeep only → the tech costs **50%** of normal points; provider assigns **10** scientists → **60%** total cost reduction; **50** scientists → **100%** point cost waived while the contract runs. **Example (time mode):** each scientist cuts **time** by **1%** (up to **50%** faster), while the **50%** point discount from upkeep still applies."
+      },
+      {
+        "id": "b-provider-cost",
+        "type": "title",
+        "text": "What the provider pays"
+      },
+      {
+        "id": "b-provider-1",
+        "type": "paragraph",
+        "text": "Assigning scientists is a **miniature cost**: each dedicated scientist is **unavailable** for the provider’s own academy for the contract duration. At **1%** benefit per scientist, even a large dedication (up to **50**) is cheap compared to the **value** delivered to the requester—by design, so providers are willing to help friends and allies."
+      },
+      {
+        "id": "b-provider-2",
+        "type": "paragraph",
+        "text": "Both players pay **gold per hour** while the contract runs. Split can be negotiated (equal, or requester pays a higher share because they receive the research benefit). Gold is the **price of keeping the channel open**, not a lump-sum purchase of the tech."
+      },
+      {
+        "id": "b-flow",
+        "type": "title",
+        "text": "Contract flow"
+      },
+      {
+        "id": "b-flow-list",
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "Requester proposes: technology, hourly gold split, scientist cap, cost vs time mode for scientist bonus.",
+          "Provider accepts or counters (scientists they will assign, gold split, duration or open-ended until tech completes).",
+          "Contract becomes **active**: hourly gold drains from both treasuries; requester’s spend on that tech uses discounted points/time.",
+          "Contract **ends** when the requester finishes the technology, or is **broken** by cancellation, war, or treachery rules below.",
+          "Requester **may** offer a reciprocal contract later—this is **voluntary honor**, not enforced by the ledger."
+        ]
+      },
+      {
+        "id": "b-coop",
+        "type": "title",
+        "text": "Cooperation pattern"
+      },
+      {
+        "id": "b-coop-1",
+        "type": "paragraph",
+        "text": "At similar progression, two allies can **divide research**: one masters **Tech A**, the other **Tech B**, then each requests a contract from the other so both finish with roughly **half the point effort** on the shared topic—plus whatever scientist bonuses the provider offers."
+      },
+      {
+        "id": "b-coop-2",
+        "type": "paragraph",
+        "text": "At **uneven** progression, a advanced ally can still pull a weaker friend forward on key techs; the weaker player’s **reputation and future reciprocity** (or lack of it) become the real currency."
+      },
+      {
+        "id": "b-honor",
+        "type": "title",
+        "text": "Honor, betrayal, and feud"
+      },
+      {
+        "id": "b-honor-list",
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Track **science sharing history** (who helped whom, who broke contracts early).",
+          "Breaking a contract or refusing reciprocity without cause applies **diplomatic penalties** (trust, willingness of others to contract), not massive gold refunds.",
+          "Wronged providers keep **light economic exposure** so punishing betrayal is about **story and retaliation**, not recovery from ruin.",
+          "Surface hooks in UI: “Honored pact,” “Broken science oath,” optional player notes for alliance roleplay."
+        ]
+      },
+      {
+        "id": "b-guard",
+        "type": "title",
+        "text": "Balance guardrails (implementation)"
+      },
+      {
+        "id": "b-guard-list",
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Cap **total** point discount from one contract at **100%** (50% upkeep + 50% scientists at max dedication). If free research is too strong in playtests, lower the per-scientist rate or the scientist cap—not the social contract frame.",
+          "Cooldown on **new** contracts with the same pair after a broken oath (tunable).",
+          "Scientists locked only while contract active; release on completion or break.",
+          "War / embargo: pause or auto-dissolve contracts (design choice)."
+        ]
+      },
+      {
+        "id": "b-ui",
+        "type": "title",
+        "text": "UI touchpoints"
+      },
+      {
+        "id": "b-ui-list",
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Technology panel: **Request science sharing** (lists allies who finished this tech).",
+          "Diplomacy or embassy: **Science contracts** tab (pending, active, history).",
+          "Active contract card: hourly gold, scientists assigned, discount preview (50% + N%), mode (cost vs time)."
+        ]
       }
     ]
   },

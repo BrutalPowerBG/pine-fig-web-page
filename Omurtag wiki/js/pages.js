@@ -14,7 +14,7 @@ window.IKA = {
     {
       id: "economy",
       label: "Economy",
-      pages: ["resources", "citizens", "buildings", "research", "trade"]
+      pages: ["resources", "citizens", "buildings", "research", "science-sharing-contracts", "trade"]
     },
     {
       id: "military",
