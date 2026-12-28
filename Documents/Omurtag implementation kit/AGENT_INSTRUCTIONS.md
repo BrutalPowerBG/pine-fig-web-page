@@ -7,7 +7,7 @@ If this kit and the plan disagree, follow the plan and point out the conflict.
 ## Workflow for "implement the next step"
 
 0. Follow the `machine-sync` skill. Read `MACHINE_HANDOFF.md` at the website repo root and run `node .agents/skills/machine-sync/scripts/replicate.mjs` from that root so this machine matches the repo setup.
-1. If [HUMAN_TODO.md](HUMAN_TODO.md) exists, the human has unfinished setup. Ask whether it is done. Do not start a step until they confirm, then delete the file.
+1. Always mark completed human actions. Read [HUMAN_CHECKLIST.md](HUMAN_CHECKLIST.md) and [HUMAN_TODO.md](HUMAN_TODO.md) if it exists. Verify each open item and tick every box that is already done. Do not wait for the human to say "done". If [HUMAN_TODO.md](HUMAN_TODO.md) still has an open required item, do not start a step. Delete that file only when every required box is ticked.
 2. Read [PROGRESS.md](PROGRESS.md), especially **Current status / handoff**. `RepoPath` is relative to this kit folder (or comes from `$env:OMURTAG_REPO`). If the game repo is missing on this machine, clone it there (see "Continuing on another machine" in [README.md](README.md)) or ask the human for its URL.
 3. Run `powershell -ExecutionPolicy Bypass -File scripts\next-step.ps1` from this kit folder. It prints exactly one step.
 4. If the step has a **HUMAN** prerequisite that is not ticked in [HUMAN_CHECKLIST.md](HUMAN_CHECKLIST.md), stop. Tell the user exactly what to do, then wait.
@@ -42,8 +42,9 @@ machine does the coding and the **other machine does testing and human setup**. 
    `node .agents/skills/machine-sync/scripts/replicate.mjs`, the documented commands (`pnpm install`, `verify.ps1`,
    and any `pnpm db:*` the step introduced) must work. Run them here before finishing.
 3. **Always update the todo lists and instruction files before passing work on.** Do this at the end of every
-   batch, including bug fixes, CI fixes, and documentation, not only numbered MVP steps. Rewrite
-   [HUMAN_TODO.md](HUMAN_TODO.md) so it matches the current batch: remove stale machine paths and completed
+   batch, including bug fixes, CI fixes, and documentation, not only numbered MVP steps. First tick every
+   human item that is already done in [HUMAN_CHECKLIST.md](HUMAN_CHECKLIST.md) and [HUMAN_TODO.md](HUMAN_TODO.md).
+   Then rewrite [HUMAN_TODO.md](HUMAN_TODO.md) so it matches the current batch: remove stale machine paths and completed
    items, add the human-only actions that remain, and give copy-paste commands. Also update any other
    instruction file whose facts changed, including [PROGRESS.md](PROGRESS.md), [MACHINE_HANDOFF.md](../../MACHINE_HANDOFF.md),
    kit [README.md](README.md), `AGENTS.md`, and [HUMAN_CHECKLIST.md](HUMAN_CHECKLIST.md). The other machine

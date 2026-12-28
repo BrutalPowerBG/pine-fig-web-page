@@ -26,7 +26,8 @@ Read [MACHINE_HANDOFF.md](../../../MACHINE_HANDOFF.md) and
 ## Start of every session
 
 1. Read `MACHINE_HANDOFF.md`, `Documents/Omurtag implementation kit/PROGRESS.md`, and
-   `Documents/Omurtag implementation kit/HUMAN_TODO.md` if it exists.
+   `Documents/Omurtag implementation kit/HUMAN_TODO.md` if it exists. Verify every open human
+   item and tick the ones that are already done.
 2. From the website repo root, replicate setup:
 
 ```bash
@@ -45,11 +46,11 @@ node .agents/skills/machine-sync/scripts/sync.mjs --check
 ## When you add or change a skill
 
 1. Write the skill only under `.agents/skills/<skill-name>/` in the website repo.
-2. Run `node .agents/skills/machine-sync/scripts/sync.mjs --user`.
+2. Run `node .agents/skills/machine-sync/scripts/sync.mjs`.
 3. Update `setup/machine-state.json` skill list and `MACHINE_HANDOFF.md`.
 4. Leave commits and pushes to the human unless they asked you to commit.
 
-Do not install a skill only into a user folder such as `~/.grok/skills` or `~/.cursor/skills`. Those folders are copies. The repo is the source of truth.
+Keep this pack in the website and game repos only. Do not install these skills into user folders such as `~/.grok/skills` or `~/.cursor/skills`. Sync removes leftover user-level copies of the pack.
 
 ## What travels through git
 
@@ -61,7 +62,6 @@ Do not install a skill only into a user folder such as `~/.grok/skills` or `~/.c
 ## What stays on the machine
 
 - `.env`, `.env.local`, API keys, cookies, Neon CLI login, MCP bearer tokens
-- User-level skill copies under the home directory (recreated by `--user`)
 
 ## Other machine
 
@@ -72,7 +72,7 @@ script reports that login is missing.
 
 ## Before handing off to the other machine
 
-Always update the todo lists and instruction files before the other machine
+Always mark completed human actions, then update the todo lists and instruction files before the other machine
 continues. Rewrite `Documents/Omurtag implementation kit/HUMAN_TODO.md` for the
 remaining human actions, update `PROGRESS.md` **Current status / handoff**, and
 update any other instruction file whose facts changed (`MACHINE_HANDOFF.md`,

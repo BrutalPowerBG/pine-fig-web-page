@@ -174,7 +174,6 @@ if (pullGame.status !== 0) {
 
 const sync = run("node", [
   join(websiteRoot, ".agents", "skills", "machine-sync", "scripts", "sync.mjs"),
-  "--user",
 ]);
 if (sync.status !== 0) {
   console.error(sync.stderr || sync.stdout || "skill sync failed");

@@ -25,7 +25,7 @@ After clone or pull, run:
 node .agents/skills/machine-sync/scripts/replicate.mjs
 ```
 
-That copies the pack into every known agent project folder in both repos and into user-level skill folders on this machine.
+That copies the pack into every known agent project folder in both repos and removes leftover user-level copies of the pack.
 
 ## Neon (non-secret)
 
@@ -42,7 +42,7 @@ That copies the pack into every known agent project folder in both repos and int
 
 ## Before handing off to the other machine
 
-Always update the todo lists and instruction files before the other machine continues.
+Always mark completed human actions, then update the todo lists and instruction files before the other machine continues.
 Rewrite `Documents/Omurtag implementation kit/HUMAN_TODO.md`, update **Current status / handoff**
 in `PROGRESS.md`, and update any other instruction file whose facts changed. Do this after every
 batch, including fixes that are not a numbered MVP step. The other machine should be able to

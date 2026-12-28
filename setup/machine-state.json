@@ -34,7 +34,6 @@
   "machineLocal": [
     "Neon CLI login (neon login) on each machine",
     "Game repo .env and .env.local",
-    "MCP bearer tokens in user agent config",
-    "User-level skill copies under the home directory"
+    "MCP bearer tokens in user agent config"
   ]
 }

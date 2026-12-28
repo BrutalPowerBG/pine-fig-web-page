@@ -1,11 +1,10 @@
 #!/usr/bin/env node
 /**
- * Copy the canonical skill pack to every known agent folder, keep the sibling
- * game repo in lockstep, and optionally refresh user-level skill copies.
+ * Copy the canonical skill pack to every known agent folder in the website and
+ * game repos, and remove leftover user-level copies of that pack.
  *
  * Usage:
  *   node .agents/skills/machine-sync/scripts/sync.mjs
- *   node .agents/skills/machine-sync/scripts/sync.mjs --user
  *   node .agents/skills/machine-sync/scripts/sync.mjs --check
  */
 import { createHash } from "node:crypto";
@@ -99,7 +98,6 @@ const USER_SKILL_ROOTS = [
 
 const args = new Set(process.argv.slice(2));
 const checkOnly = args.has("--check");
-const copyUser = args.has("--user");
 
 function findRepoRoot(start) {
   let dir = start;
@@ -145,6 +143,22 @@ function hashTree(root) {
 
 function sleep(ms) {
   Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+}
+
+function removeSkill(root, name) {
+  const dest = join(root, name);
+  if (!existsSync(dest)) return;
+  let lastError;
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    try {
+      rmSync(dest, { recursive: true, force: true });
+      return;
+    } catch (error) {
+      lastError = error;
+      sleep(200 * (attempt + 1));
+    }
+  }
+  throw lastError;
 }
 
 function copySkill(fromRoot, toRoot, name) {
@@ -243,18 +257,20 @@ if (checkOnly) {
 syncProject(websiteRoot);
 if (gameRoot) syncProject(gameRoot);
 
-if (copyUser) {
+{
   const home = homedir();
   for (const rel of USER_SKILL_ROOTS) {
     const destRoot = join(home, rel);
-    if (checkOnly) {
-      checkRoot(`~/${rel}`, destRoot);
-      continue;
+    for (const name of skills) {
+      const dest = join(destRoot, name);
+      if (!existsSync(dest)) continue;
+      if (checkOnly) {
+        problems.push(`~/${rel}: leftover user-level copy of ${name}`);
+        continue;
+      }
+      removeSkill(destRoot, name);
     }
-    for (const name of skills) copySkill(sourceRoot, destRoot, name);
   }
-} else if (checkOnly) {
-  // User copies are machine-local. Check them only when --user is also passed.
 }
 
 const manifest = {
@@ -314,7 +330,7 @@ const scope = [
   `canonical ${sourceRoot}`,
   `website ${websiteRoot}`,
   gameRoot ? `game ${gameRoot}` : "game repo not found",
-  copyUser ? "user-level copies updated" : "user-level copies skipped",
+  checkOnly ? "user-level copies checked" : "user-level pack copies removed",
 ];
 console.log(`Synced ${skills.length} skills: ${skills.join(", ")}`);
 for (const line of scope) console.log(`- ${line}`);

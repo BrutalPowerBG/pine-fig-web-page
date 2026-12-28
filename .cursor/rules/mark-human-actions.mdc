@@ -1,0 +1,16 @@
+---
+description: Always tick human checklist and HUMAN_TODO items that are already done
+alwaysApply: true
+---
+
+# Mark completed human actions
+
+Whenever you check setup, start a session, or the human says they finished something:
+
+1. Read `Documents/Omurtag implementation kit/HUMAN_CHECKLIST.md` and `HUMAN_TODO.md` if it exists.
+2. Verify each open human item against the machine, GitHub, or Neon. Do not tick from memory alone.
+3. Change `- [ ]` to `- [x]` for every item that is done. Leave unfinished items open.
+4. Do this even if the human did not say "done".
+5. Delete `HUMAN_TODO.md` only when every required box in that file is ticked.
+
+Example: if Node 24, pnpm, the GitHub remotes, and `.env` are present, tick A0, A1, and A2.

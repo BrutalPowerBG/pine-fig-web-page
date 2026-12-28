@@ -2,6 +2,8 @@
 
 These are things only you can do. Tick an item once it is done. The agent checks this file before starting any step that needs an item.
 
+**Always mark completed human actions.** At the start of a session, after setup, and whenever the human finishes a task, the agent must verify each open item and tick every box that is already done. Do not wait for the human to say "done".
+
 ## A. Before local development (needed for the MVP)
 - [x] **A0** Install Node.js 24 LTS and enable pnpm. Needed by MVP-01 and MVP-02.
 - [x] **A1** Create an empty GitHub repository for the game and add it as a remote. Needed by MVP-03 (CI).
