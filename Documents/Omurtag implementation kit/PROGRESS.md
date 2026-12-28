@@ -28,9 +28,9 @@ Update this section at the end of every session.
 - **Handoff rule:** always tick completed human actions in `HUMAN_CHECKLIST.md` and `HUMAN_TODO.md`.
   Before the other machine continues, always update `HUMAN_TODO.md`, this section, and any
   other instruction file whose facts changed.
-- **Waiting on the human:** on the other machine, pull both repos and run `replicate.mjs`.
-  See `HUMAN_TODO.md`.
-- **Next action for an agent:** after `HUMAN_TODO.md` is gone, start MVP-08 (the §4.3 write
+- **Waiting on the human:** nothing. Second machine pulled game `5327807` and planning `4034fac`, ran
+  `replicate.mjs` (exit 0) and `verify.ps1 -Build` (VERIFY OK, 39 tests); `HUMAN_TODO.md` deleted.
+- **Next action for an agent:** start MVP-08 (the §4.3 write
   path and scheduled events). Read `IMPLEMENTATION_PLAN.md` MVP-08 and `templates\write-path.ts`.
 
 ## MVP
