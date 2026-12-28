@@ -12,11 +12,12 @@ Format: `- [ ] ID Title`. Scripts parse this file, so keep the format. Tick a st
 
 Update this section at the end of every session.
 
-- **Last updated by:** Grok 4.7, 2026-12-23, project-only skill pack (no user-level copies).
-- **Game repo:** https://github.com/BrutalPowerBG/omurtag (private, SHA-256). Local HEAD is `9ed8261`
-  (`skill updates`). Neon project `rough-base-93395388`. Databases `omurtag` (dev, migrated to v0)
-  and `omurtag_test`.
-- **Planning repo:** https://github.com/BrutalPowerBG/pine-fig-web-page (SHA-1). Local HEAD is `9ddd3a6`.
+- **Last updated by:** Grok 4.7, 2026-12-28, pushed project-only skill pack.
+- **Game repo:** https://github.com/BrutalPowerBG/omurtag (private, SHA-256). Pushed commit `5327807`
+  (`Keep the skill pack in the repo only and stop copying it into user folders.`). Neon project
+  `rough-base-93395388`. Databases `omurtag` (dev, migrated to v0) and `omurtag_test`.
+- **Planning repo:** https://github.com/BrutalPowerBG/pine-fig-web-page (SHA-1). Pushed commit `695ffa1`
+  (`Keep the skill pack in the repos only and always tick completed human actions.`).
 - **State:** `replicate.mjs` succeeded. `.env` points at `omurtag` and `omurtag_test`. `pnpm dev` serves
   the web placeholder at http://localhost:5173/ with heading `Omurtag`. The server app still has no
   `src/main.ts`, so the API process exits; that is expected before MVP-08/MVP-10.
@@ -27,8 +28,8 @@ Update this section at the end of every session.
 - **Handoff rule:** always tick completed human actions in `HUMAN_CHECKLIST.md` and `HUMAN_TODO.md`.
   Before the other machine continues, always update `HUMAN_TODO.md`, this section, and any
   other instruction file whose facts changed.
-- **Waiting on the human:** commit and push both repos so the other machine gets the
-  project-only skill pack. See `HUMAN_TODO.md`.
+- **Waiting on the human:** on the other machine, pull both repos and run `replicate.mjs`.
+  See `HUMAN_TODO.md`.
 - **Next action for an agent:** after `HUMAN_TODO.md` is gone, start MVP-08 (the §4.3 write
   path and scheduled events). Read `IMPLEMENTATION_PLAN.md` MVP-08 and `templates\write-path.ts`.
 
