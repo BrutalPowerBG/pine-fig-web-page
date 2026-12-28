@@ -12,7 +12,7 @@ Format: `- [ ] ID Title`. Scripts parse this file, so keep the format. Tick a st
 
 Update this section at the end of every session.
 
-- **Last updated by:** Grok 4.7, 2026-12-28, pushed project-only skill pack.
+- **Last updated by:** Copilot (this machine), MVP-08 committed locally.
 - **Game repo:** https://github.com/BrutalPowerBG/omurtag (private, SHA-256). Pushed commit `5327807`
   (`Keep the skill pack in the repo only and stop copying it into user folders.`). Neon project
   `rough-base-93395388`. Databases `omurtag` (dev, migrated to v0) and `omurtag_test`.
@@ -28,11 +28,12 @@ Update this section at the end of every session.
 - **Handoff rule:** always tick completed human actions in `HUMAN_CHECKLIST.md` and `HUMAN_TODO.md`.
   Before the other machine continues, always update `HUMAN_TODO.md`, this section, and any
   other instruction file whose facts changed.
-- **Waiting on the human:** nothing. Second machine pulled game `5327807` and planning `4034fac`, ran
-  `replicate.mjs` (exit 0) and `verify.ps1 -Build` (VERIFY OK, 39 tests); `HUMAN_TODO.md` deleted.
-- **Next action for an agent:** start MVP-08 (the §4.3 write
-  path and scheduled events). Read `IMPLEMENTATION_PLAN.md` MVP-08 and `templates\write-path.ts`.
-
+- **Waiting on the human:** push both repos from the other machine and run the review (see `HUMAN_TODO.md`).
+  MVP-08 is committed locally as game `c8881d7` (not pushed). The dev DB `omurtag` is migrated to
+  `0001_write_path` (the shared Neon DB, so no migration is needed on the other machine).
+- **Next action for an agent:** start MVP-09 (fenced executor: world lease, loop, LISTEN,
+  `/health/worker`). Read `IMPLEMENTATION_PLAN.md` MVP-09. MVP-08 code is in
+  `apps/server/src/executor/` (`writePath.ts` = `runInWorld`, `events.ts`, `persist.ts`).
 ## MVP
 - [x] MVP-01 Prerequisites and local repository
 - [x] MVP-02 Monorepo bootstrap
@@ -41,7 +42,7 @@ Update this section at the end of every session.
 - [x] MVP-05 Database schema v0 and migrations
 - [x] MVP-06 Sim: fixed-point maths, clock and RNG, accrual
 - [x] MVP-07 Sim: towns, buildings, build queue (pure)
-- [ ] MVP-08 §4.3 write path and scheduled events
+- [x] MVP-08 §4.3 write path and scheduled events
 - [ ] MVP-09 Fenced executor
 - [ ] MVP-10 HTTP API: health, state, commands, idempotency
 - [ ] MVP-11 Dev login and seed world
