@@ -24,14 +24,24 @@
       `ResourceBar`, `BuildQueuePanel`, `BuildingsPanel`, `LabourPanel`), 250 ms `BigInt` resource
       interpolation, overdue build auto-refetch, idempotent retry-once command client, and live Vite
       proxy smoke verification. Initial JS bundle: `113.72 kB` gzipped (< 250 kB budget).
-- [x] Full verification passed: **106 tests / 16 files**, none skipped; lint, typecheck and build pass.
-      No new dependencies, migrations, credentials or manual setup needed for MVP-12.
-- [ ] Push MVP-12 from the coding checkout in **both** repos (`git push` in each) when ready.
-      Unpushed game commit: `050ea4b` (MVP-12) ahead of `origin/main` `e6babb2`; unpushed planning
-      commit: MVP-12 handoff ahead of `origin/main` `7a3d666`. Neither repo was pushed by the agent.
-- [ ] Run the full **GPT-6 Astra** testing & verification pass on this machine once all MVP steps
-      (through MVP-14) are complete (covering MVP-09 through MVP-14, including the MVP-11 security
-      review on `DEV_AUTH`/`NODE_ENV` gating and HMAC cookie verification).
+- [x] MVP-13 (PixiJS hex map — low tier + art/icon style guide) implemented in game commit `1139902`:
+      lazy-loaded PixiJS v8 2.5D hex map (`apps/web/src/map/{hex.ts,quality.ts,HexMap.tsx}`),
+      8×8 cached-texture chunk rendering & viewport culling, drag pan + wheel/pinch zoom, low-tier
+      detection (mobile & `prefers-reduced-motion`, static water, 30 fps cap, DPR ≤ 1.5),
+      `document.hidden` ticker pause, WebGL DOM town-directory fallback, clickable `HexInfoPanel`,
+      flat-duotone SVG icon set (`apps/web/src/ui/Icons.tsx`), Midjourney-ready visual & icon style
+      guide (`docs/ART_STYLE_AND_ICONS.md`), and `scripts/bundle-size.mjs` wired into CI
+      (`pnpm bundle:check`).
+- [x] Full verification passed: **119 tests / 19 files**, none skipped; lint, typecheck, build, and
+      `pnpm bundle:check` (`116.15 KB` gzip initial JS < `250.00 KB` budget) all pass.
+      No new dependencies, migrations, credentials or manual setup needed for MVP-13.
+- [ ] Push MVP-12 and MVP-13 from the coding checkout in **both** repos (`git push` in each) when
+      ready. Unpushed game commits: `050ea4b` (MVP-12) and `1139902` (MVP-13) ahead of `origin/main`
+      `e6babb2`; unpushed planning commits: `9a2337f` (MVP-12 handoff) + MVP-13 handoff ahead of
+      `origin/main` `7a3d666`. Neither repo was pushed by the agent.
+- [ ] Run the full **GPT-6 Astra** testing & verification pass on this machine once MVP-14 is
+      complete (covering MVP-09 through MVP-14, including the MVP-11 security review on
+      `DEV_AUTH`/`NODE_ENV` gating and HMAC cookie verification).
 - [ ] On the other machine (after pushing), check GitHub Actions on the Node 24 CI runtime and
       rerun the commands below to confirm **VERIFY OK**. Keep secrets local; do not paste connection
       strings.
@@ -49,4 +59,4 @@ Set-Location 'Documents\Omurtag implementation kit'
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\verify.ps1 -Build
 ```
 
-Next implementation step: **MVP-13** (PixiJS hex map — low tier). No MVP-13 code is included here.
+Next implementation step: **MVP-14** (MVP hardening and local runbook). No MVP-14 code is included here.

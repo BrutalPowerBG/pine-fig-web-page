@@ -12,24 +12,27 @@ Format: `- [ ] ID Title`. Scripts parse this file, so keep the format. Tick a st
 
 Update this section at the end of every session.
 
-- **Last updated by:** Copilot, 2026-12-29, MVP-12 web shell implementation.
+- **Last updated by:** Copilot, 2026-12-29, MVP-13 PixiJS low-tier hex map + icon & art style guide.
 - **Game repo:** https://github.com/BrutalPowerBG/omurtag (private, SHA-256). Local main is
-  `050ea4b` (unpushed commit: `050ea4b` MVP-12 web shell & world content endpoint);
-  remote `origin/main` is `e6babb2` (MVP-11). No push performed.
+  `1139902` (unpushed commits: `050ea4b` MVP-12, `1139902` MVP-13 PixiJS low-tier hex map,
+  icons, bundle-size CI gate & art style guide); remote `origin/main` is `e6babb2` (MVP-11).
+  No push performed.
   Neon project `rough-base-93395388`.
   Databases `omurtag` (dev, migrated through `0001_write_path` and seeded with world 1 via
   `pnpm db:seed`) and `omurtag_test`.
 - **Planning repo:** https://github.com/BrutalPowerBG/pine-fig-web-page (SHA-1). Remote
-  `origin/main` is `7a3d666` (unpushed local commit: this MVP-12 handoff). Push both repositories
-  together when ready.
+  `origin/main` is `7a3d666` (unpushed local commits: `9a2337f` MVP-12 handoff + this MVP-13
+  handoff). Push both repositories together when ready.
 - **State:** `replicate.mjs` succeeded. `.env` points at `omurtag` and `omurtag_test` with
   `NODE_ENV=development`, `DEV_AUTH=1`, `COOKIE_SECRET` (43 chars), and `WORLD_SEED=1`.
   `pnpm db:seed` seeded world 1 (40×40 axial grid, 3 connected land islands, 225 land / 1,375 sea
-  hexes). `apps/web` now implements the React 19 + TanStack Query + Zustand web shell (Vite dev
-  server at http://localhost:5173/ proxying `/api` and `/health` to `127.0.0.1:3000`) with dev
-  login, live 250 ms BigInt resource accrual, build queue countdowns + overdue auto-refetch,
-  buildings list, labour slider, and idempotent retry-once commands. Initial production JS bundle
-  is `113.72 kB` gzipped (well below the 250 kB Invariant 8 budget).
+  hexes). `apps/web` now includes both the Town view and the lazy-loaded **PixiJS v8 low-tier
+  2.5D hex world map** (`HexMap.tsx`, `hex.ts`, `quality.ts`) with 8×8 cached-texture chunks,
+  viewport culling, drag pan, wheel + 2-finger pinch zoom, low-tier detection (mobile &
+  `prefers-reduced-motion`, static water, 30 fps cap, DPR ≤ 1.5), `document.hidden` ticker pause,
+  WebGL DOM town-directory fallback, clickable hex info panel, flat-duotone SVG icons (`Icons.tsx`),
+  and Midjourney-ready style guide (`docs/ART_STYLE_AND_ICONS.md`). Initial JS bundle is
+  `116.15 KB` gzipped (enforced `< 250 KB` by `pnpm bundle:check` and CI; PixiJS is lazy-loaded).
 - **Skills:** canonical pack is `.agents/skills/` in the website and game repos only.
   Sync no longer copies `machine-sync` or the Neon skills into user folders such as
   `~/.cursor/skills`. On a new machine run
@@ -37,12 +40,51 @@ Update this section at the end of every session.
 - **Handoff rule:** always tick completed human actions in `HUMAN_CHECKLIST.md` and `HUMAN_TODO.md`.
   Before the other machine continues, always update `HUMAN_TODO.md`, this section, and any
   other instruction file whose facts changed.
-- **Waiting on the human:** push MVP-12 in both repos when ready. Per user preference, full
-  GPT-6 Astra testing and verification across MVP-09 through MVP-14 will be run on this machine
-  after the remaining MVP steps (MVP-13, MVP-14) are finished; remote Node 24 CI check and
-  other-machine validation can follow after push. No new secrets, migrations, dependencies or
-  manual setup required for MVP-12. The separate portable-sync line-ending issue remains open.
-- **Next implementation step:** MVP-13 (PixiJS hex map — low tier). No MVP-13 code was added.
+- **Waiting on the human:** push MVP-12 + MVP-13 in both repos when ready. Per user preference,
+  full GPT-6 Astra testing and verification across MVP-09 through MVP-14 will be run on this
+  machine after MVP-14 is finished; remote Node 24 CI check and other-machine validation can
+  follow after push. No new secrets, migrations, dependencies or manual setup required for MVP-13.
+  The separate portable-sync line-ending issue remains open.
+- **Next implementation step:** MVP-14 (MVP hardening and local runbook). No MVP-14 code was added.
+
+### MVP-13 — PixiJS hex map (low tier) & art style guide, 2026-12-29
+
+- Implemented in game commit `1139902`:
+  - `apps/web/src/map/hex.ts`: pointy-top axial hex math (`axialToPixel`, `pixelToAxial`,
+    `axialRound`, `hexDistance`, `hexPolygonPoints`, 2.5D `hexSouthLipPoints`), 8×8 chunk grouping
+    sorted top-to-bottom (`groupHexesIntoChunks`, `computeHexesWorldBounds`), viewport culling
+    (`getViewportWorldRect`, `rectsIntersect`), camera centering & cursor/pinch-anchored zoom math,
+    and `DEFAULT_WORLD_BBOX` (`0,0,39,39`).
+  - `apps/web/src/map/quality.ts`: quality tier detection (`detectQualityTier` defaulting to
+    `'low'` on mobile and `prefers-reduced-motion: reduce`), `getQualityProfile` (low tier =
+    static water, `maxFps: 30`, `effectiveDpr <= 1.5`), `bindVisibilityPause` pausing PixiJS
+    ticker when `document.hidden` is true, and `isWebGLAvailable`.
+  - `apps/web/src/map/HexMap.tsx`: PixiJS v8 low-tier 2.5D flat-palette world map with dynamic
+    `import('pixi.js')`, one `Graphics` per 8×8 chunk cached via `cacheAsTexture`, viewport chunk
+    culling, drag-to-pan, wheel + 2-finger pinch zoom, HUD controls (`+`/`−`/Center/telemetry),
+    clickable hex selection with `HexInfoPanel`, and automatic DOM town-list fallback
+    (`MapFallbackList`) when WebGL is unavailable or fails.
+  - `apps/web/src/lib/api.ts`, `apps/web/src/lib/queries.ts`, `apps/web/src/state/uiStore.ts`,
+    `apps/web/src/ui/TownPage.tsx`: `fetchWorldMap`, `useWorldMapQuery`, `activeView` (`town` /
+    `map`) & `selectedHexId` UI state, header view switcher, and `React.lazy` `HexMap` loading.
+  - `apps/web/src/ui/Icons.tsx`, `ResourceBar.tsx`, `BuildingsPanel.tsx`: flat-duotone 24×24 SVG
+    icons ("Sun-Baked Maritime Cartography") for resources (`wood`, `stone`, `food`, `gold`),
+    buildings (`town_hall`, `sawmill`, `quarry`, `farm`, `warehouse`), terrain (`land`, `sea`),
+    and navigation tabs.
+  - `docs/ART_STYLE_AND_ICONS.md`: full art style, color token palette, UI element breakdown,
+    icon/entity catalog, and modular Midjourney prompt templates with 5 alternative style presets
+    and asset swap instructions.
+  - `scripts/bundle-size.mjs`, `package.json` (`pnpm bundle:check`), `.github/workflows/ci.yml`:
+    CI gate parsing `apps/web/dist/index.html` and enforcing `< 250 KB` gzip initial JS
+    (Invariant 8).
+  - `apps/web/src/map/{hex.test.ts,quality.test.ts,map.test.tsx}`: unit & SSR tests covering hex
+    geometry, chunking/culling, anchor zoom, low-tier mobile/reduced-motion & DPR cap,
+    `document.hidden` ticker pause/resume, `fetchWorldMap`, WebGL DOM fallback, and `HexInfoPanel`.
+- `scripts\verify.ps1 -Build`: **VERIFY OK**, **19 test files / 119 tests passed**, none skipped;
+  lint, typecheck, and every package build passed.
+- `pnpm bundle:check`: **PASS** — Initial JS `391.40 KB` raw / **`116.15 KB` gzip** (budget
+  `250.00 KB` gzip); PixiJS split into lazy chunks (`HexMap-*.js` + `lib-*.js`).
+- No migration or dependency changes.
 
 ### MVP-12 — Web shell, 2026-12-29
 
@@ -241,7 +283,7 @@ Update this section at the end of every session.
 - [x] MVP-10 HTTP API: health, state, commands, idempotency
 - [x] MVP-11 Dev login and seed world
 - [x] MVP-12 Web shell
-- [ ] MVP-13 PixiJS hex map (low tier)
+- [x] MVP-13 PixiJS hex map (low tier)
 - [ ] MVP-14 MVP hardening and local runbook
 
 ## P3 World and map
