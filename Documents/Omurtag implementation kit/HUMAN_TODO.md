@@ -32,19 +32,27 @@
       flat-duotone SVG icon set (`apps/web/src/ui/Icons.tsx`), Midjourney-ready visual & icon style
       guide (`docs/ART_STYLE_AND_ICONS.md`), and `scripts/bundle-size.mjs` wired into CI
       (`pnpm bundle:check`).
-- [x] Full verification passed: **119 tests / 19 files**, none skipped; lint, typecheck, build, and
-      `pnpm bundle:check` (`116.15 KB` gzip initial JS < `250.00 KB` budget) all pass.
-      No new dependencies, migrations, credentials or manual setup needed for MVP-13.
-- [ ] Push MVP-12 and MVP-13 from the coding checkout in **both** repos (`git push` in each) when
-      ready. Unpushed game commits: `050ea4b` (MVP-12) and `1139902` (MVP-13) ahead of `origin/main`
-      `e6babb2`; unpushed planning commits: `9a2337f` (MVP-12 handoff) + MVP-13 handoff ahead of
-      `origin/main` `7a3d666`. Neither repo was pushed by the agent.
-- [ ] Run the full **GPT-6 Astra** testing & verification pass on this machine once MVP-14 is
-      complete (covering MVP-09 through MVP-14, including the MVP-11 security review on
-      `DEV_AUTH`/`NODE_ENV` gating and HMAC cookie verification).
-- [ ] On the other machine (after pushing), check GitHub Actions on the Node 24 CI runtime and
-      rerun the commands below to confirm **VERIFY OK**. Keep secrets local; do not paste connection
-      strings.
+- [x] MVP-14 (MVP hardening and local runbook) implemented in game commit `7aed064`:
+      optional `clock?: () => Date` in `runInWorld`, 7-day / 50-empire virtual-clock simulation with
+      exact SQL ledger conservation (`apps/server/src/executor/virtualClock.test.ts`), isolated
+      Playwright Chromium E2E smoke test against throwaway `e2e_smoke` schema on `TEST_DATABASE_URL`
+      (`apps/server/src/e2eServer.ts`, `playwright.config.ts`, `tests/e2e/{smoke.spec.ts,global-teardown.ts}`),
+      live `pnpm dev` verification, `docs/RUNBOOK-local.md`, and updated `README.md`.
+- [x] Full verification passed: **`verify.ps1 -Build -E2E` VERIFY OK** — **121 tests / 20 files**
+      (none skipped), Playwright E2E **1/1 passed**, `pnpm content:check` OK, lint, typecheck, build,
+      and `pnpm bundle:check` (`116.15 KB` gzip initial JS < `250.00 KB` budget) all pass.
+- [ ] Run the full **GPT-6 Astra** testing & verification pass on this machine across MVP-09 through
+      MVP-14 (including the MVP-11 security review on `DEV_AUTH`/`NODE_ENV` gating and HMAC cookie
+      verification).
+- [ ] Push MVP-12, MVP-13, and MVP-14 from the coding checkout in **both** repos (`git push` in each)
+      when ready. Unpushed game commits: `050ea4b` (MVP-12), `1139902` (MVP-13), and `7aed064`
+      (MVP-14) ahead of `origin/main` `e6babb2`; unpushed planning commits: `9a2337f` (MVP-12
+      handoff), `3d87d22` (MVP-13 handoff), + MVP-14 handoff ahead of `origin/main` `7a3d666`.
+      Neither repo was pushed by the agent.
+- [ ] On the other machine (after pushing), install the new `@playwright/test` dependency and
+      Chromium binary (`pnpm install` and `pnpm exec playwright install chromium` in `omurtag`),
+      check GitHub Actions on the Node 24 CI runtime, and rerun the commands below to confirm
+      **VERIFY OK**. Keep secrets local; do not paste connection strings.
 - [ ] Separate agent follow-up: fix CRLF/LF false positives in the portable setup check, then rerun
       `node .agents/skills/machine-sync/scripts/sync.mjs --check` from the planning repo.
 - [ ] Tick these items, then delete this file once all are done.
@@ -55,8 +63,12 @@ From the **planning repo root on the other machine**, after both repos have been
 git pull --ff-only
 git -C ..\omurtag pull --ff-only
 node .agents/skills/machine-sync/scripts/replicate.mjs
+pnpm --dir ..\omurtag install
+pnpm --dir ..\omurtag exec playwright install chromium
 Set-Location 'Documents\Omurtag implementation kit'
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts\verify.ps1 -Build
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\verify.ps1 -Build -E2E
+pnpm --dir ..\..\..\omurtag run bundle:check
 ```
 
-Next implementation step: **MVP-14** (MVP hardening and local runbook). No MVP-14 code is included here.
+All MVP steps (**MVP-01 through MVP-14**) are complete! Next up: GPT-6 Astra verification on this
+machine, then push/CI validation.

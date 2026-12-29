@@ -12,27 +12,26 @@ Format: `- [ ] ID Title`. Scripts parse this file, so keep the format. Tick a st
 
 Update this section at the end of every session.
 
-- **Last updated by:** Copilot, 2026-12-29, MVP-13 PixiJS low-tier hex map + icon & art style guide.
+- **Last updated by:** Copilot, 2026-12-29, MVP-14 hardening, virtual-clock simulation, Playwright E2E, and local runbook.
 - **Game repo:** https://github.com/BrutalPowerBG/omurtag (private, SHA-256). Local main is
-  `1139902` (unpushed commits: `050ea4b` MVP-12, `1139902` MVP-13 PixiJS low-tier hex map,
-  icons, bundle-size CI gate & art style guide); remote `origin/main` is `e6babb2` (MVP-11).
-  No push performed.
+  `7aed064` (unpushed commits: `050ea4b` MVP-12, `1139902` MVP-13, `7aed064` MVP-14 virtual-clock
+  simulation, Playwright E2E smoke test, and local runbook); remote `origin/main` is `e6babb2`
+  (MVP-11). No push performed.
   Neon project `rough-base-93395388`.
   Databases `omurtag` (dev, migrated through `0001_write_path` and seeded with world 1 via
   `pnpm db:seed`) and `omurtag_test`.
 - **Planning repo:** https://github.com/BrutalPowerBG/pine-fig-web-page (SHA-1). Remote
-  `origin/main` is `7a3d666` (unpushed local commits: `9a2337f` MVP-12 handoff + this MVP-13
-  handoff). Push both repositories together when ready.
-- **State:** `replicate.mjs` succeeded. `.env` points at `omurtag` and `omurtag_test` with
-  `NODE_ENV=development`, `DEV_AUTH=1`, `COOKIE_SECRET` (43 chars), and `WORLD_SEED=1`.
-  `pnpm db:seed` seeded world 1 (40×40 axial grid, 3 connected land islands, 225 land / 1,375 sea
-  hexes). `apps/web` now includes both the Town view and the lazy-loaded **PixiJS v8 low-tier
-  2.5D hex world map** (`HexMap.tsx`, `hex.ts`, `quality.ts`) with 8×8 cached-texture chunks,
-  viewport culling, drag pan, wheel + 2-finger pinch zoom, low-tier detection (mobile &
-  `prefers-reduced-motion`, static water, 30 fps cap, DPR ≤ 1.5), `document.hidden` ticker pause,
-  WebGL DOM town-directory fallback, clickable hex info panel, flat-duotone SVG icons (`Icons.tsx`),
-  and Midjourney-ready style guide (`docs/ART_STYLE_AND_ICONS.md`). Initial JS bundle is
-  `116.15 KB` gzipped (enforced `< 250 KB` by `pnpm bundle:check` and CI; PixiJS is lazy-loaded).
+  `origin/main` is `7a3d666` (unpushed local commits: `9a2337f` MVP-12 handoff, `3d87d22` MVP-13
+  handoff + this MVP-14 handoff). Push both repositories together when ready.
+- **State:** **All MVP steps (MVP-01 through MVP-14) are implemented and verified.** `replicate.mjs`
+  succeeded. `.env` points at `omurtag` and `omurtag_test` with `NODE_ENV=development`, `DEV_AUTH=1`,
+  `COOKIE_SECRET` (43 chars), and `WORLD_SEED=1`. `pnpm dev` starts Fastify API + fenced ExecutorLoop
+  (`http://127.0.0.1:3000`) and Vite (`http://localhost:5173`, proxying `/api` and `/health`) cleanly
+  together. `runInWorld` accepts an optional injected `clock?: () => Date`, verified by a 7-day /
+  50-empire SQL ledger conservation simulation (`virtualClock.test.ts`). Playwright (`@playwright/test`
+  `1.66.1` + Chromium) runs an isolated E2E smoke test against throwaway schema `e2e_smoke` on
+  `TEST_DATABASE_URL` (`pnpm test:e2e`). Initial JS bundle is `116.15 KB` gzipped (budget `< 250 KB`,
+  verified by `pnpm bundle:check`).
 - **Skills:** canonical pack is `.agents/skills/` in the website and game repos only.
   Sync no longer copies `machine-sync` or the Neon skills into user folders such as
   `~/.cursor/skills`. On a new machine run
@@ -40,12 +39,50 @@ Update this section at the end of every session.
 - **Handoff rule:** always tick completed human actions in `HUMAN_CHECKLIST.md` and `HUMAN_TODO.md`.
   Before the other machine continues, always update `HUMAN_TODO.md`, this section, and any
   other instruction file whose facts changed.
-- **Waiting on the human:** push MVP-12 + MVP-13 in both repos when ready. Per user preference,
-  full GPT-6 Astra testing and verification across MVP-09 through MVP-14 will be run on this
-  machine after MVP-14 is finished; remote Node 24 CI check and other-machine validation can
-  follow after push. No new secrets, migrations, dependencies or manual setup required for MVP-13.
-  The separate portable-sync line-ending issue remains open.
-- **Next implementation step:** MVP-14 (MVP hardening and local runbook). No MVP-14 code was added.
+- **Waiting on the human:**
+  1. Run the planned **GPT-6 Astra** full testing & verification pass on this machine across
+     MVP-09 through MVP-14 (including the MVP-11 security review on `DEV_AUTH`/`NODE_ENV` gating
+     and HMAC cookie verification).
+  2. Push MVP-12, MVP-13, and MVP-14 in both repos when ready.
+  3. On the other machine after pulling, run `pnpm install` and
+     `pnpm exec playwright install chromium` (new root devDependency `@playwright/test`), then verify
+     with `scripts\verify.ps1 -Build -E2E` and `pnpm bundle:check`, and check GitHub Actions on the
+     Node 24 CI runtime.
+  4. The separate portable-sync line-ending issue remains open.
+- **Next implementation step:** Full MVP (MVP-01–MVP-14) complete! Next up is GPT-6 Astra verification
+  on this machine, then human push/CI check, then Phase 2 / post-MVP planning.
+
+### MVP-14 — MVP hardening and local runbook, 2026-12-29
+
+- Implemented in game commit `7aed064`:
+  - `apps/server/src/executor/writePath.ts`: added optional `clock?: () => Date` to `RunOptions` so
+    `runInWorld` supports deterministic virtual-clock simulation while preserving monotonic
+    `greatest($2::timestamptz, c.watermark)` semantics.
+  - `apps/server/src/executor/virtualClock.test.ts`: two real-Postgres integration tests — watermark
+    monotonicity under clock regression, and a **7-day / 50-empire** random simulation through
+    `executeCommand` / `runInWorld` (builds, mid-build cancel refunds, labour reallocations, and
+    multi-day offline catch-up) asserting exact SQL ledger conservation
+    (`town_resource.amount = COALESCE(SUM(ledger_entries.delta), 0)`), non-negative stock, zero
+    overdue pending events, and full ledger reason coverage (`starting_grant`, `production`,
+    `build:*`, `refund:*`).
+  - `package.json` & `pnpm-lock.yaml`: added `@playwright/test` (`1.66.1`) to root devDependencies.
+  - `apps/server/src/e2eServer.ts`, `playwright.config.ts`, `tests/tsconfig.json`,
+    `tests/e2e/global-teardown.ts`, `tests/e2e/smoke.spec.ts`, `eslint.config.js`: isolated
+    Playwright Chromium smoke test running Fastify (`127.0.0.1:3100`, throwaway `e2e_smoke` schema
+    on `TEST_DATABASE_URL`) + Vite (`127.0.0.1:5174`) covering dev login, queueing `Sawmill` Lv. 1,
+    active Build Queue (`1 / 3`), reload persistence, World Map navigation, zero `pageerror`s, and
+    guaranteed `e2e_smoke` schema teardown.
+  - `docs/RUNBOOK-local.md` & `README.md`: complete local runbook (prerequisites, `.env`, Docker/Neon,
+    migrate/seed/reset, `pnpm dev` & split API/worker roles, unit/virtual-clock/E2E/bundle tests,
+    troubleshooting) and updated project status & script table.
+- Verified `pnpm dev` live: `http://127.0.0.1:3000/health`, `http://localhost:5173/health`,
+  `http://localhost:5173/health/worker` (active fenced executor lease), and `http://localhost:5173/`
+  all returned HTTP 200.
+- `scripts\verify.ps1 -Build -E2E`: **VERIFY OK** — `pnpm lint`, `pnpm typecheck`, `pnpm test`
+  (**20 test files / 121 tests passed**, none skipped), `pnpm build`, and `pnpm test:e2e`
+  (**1/1 passed** in `12.8s`).
+- `pnpm content:check` (`4 resources, 5 buildings, 2 units`) and `pnpm bundle:check`
+  (**`116.15 KB` gzip** initial JS vs `250.00 KB` budget) both PASS.
 
 ### MVP-13 — PixiJS hex map (low tier) & art style guide, 2026-12-29
 
@@ -284,7 +321,7 @@ Update this section at the end of every session.
 - [x] MVP-11 Dev login and seed world
 - [x] MVP-12 Web shell
 - [x] MVP-13 PixiJS hex map (low tier)
-- [ ] MVP-14 MVP hardening and local runbook
+- [x] MVP-14 MVP hardening and local runbook
 
 ## P3 World and map
 - [ ] P3-01 Procedural world generator
