@@ -12,26 +12,27 @@ Format: `- [ ] ID Title`. Scripts parse this file, so keep the format. Tick a st
 
 Update this section at the end of every session.
 
-- **Last updated by:** Copilot, 2026-12-29, MVP-14 hardening, virtual-clock simulation, Playwright E2E, and local runbook.
+- **Last updated by:** Copilot, 2026-12-29, GPT-6 Astra verification pass (MVP-09–MVP-14) and fixes (`ac01d69`).
 - **Game repo:** https://github.com/BrutalPowerBG/omurtag (private, SHA-256). Local main is
-  `7aed064` (unpushed commits: `050ea4b` MVP-12, `1139902` MVP-13, `7aed064` MVP-14 virtual-clock
-  simulation, Playwright E2E smoke test, and local runbook); remote `origin/main` is `e6babb2`
-  (MVP-11). No push performed.
+  `ac01d69` (unpushed commits: `050ea4b` MVP-12, `1139902` MVP-13, `7aed064` MVP-14, and `ac01d69`
+  GPT-6 Astra verification fixes); remote `origin/main` is `e6babb2` (MVP-11). No push performed.
   Neon project `rough-base-93395388`.
   Databases `omurtag` (dev, migrated through `0001_write_path` and seeded with world 1 via
   `pnpm db:seed`) and `omurtag_test`.
 - **Planning repo:** https://github.com/BrutalPowerBG/pine-fig-web-page (SHA-1). Remote
   `origin/main` is `7a3d666` (unpushed local commits: `9a2337f` MVP-12 handoff, `3d87d22` MVP-13
-  handoff + this MVP-14 handoff). Push both repositories together when ready.
-- **State:** **All MVP steps (MVP-01 through MVP-14) are implemented and verified.** `replicate.mjs`
-  succeeded. `.env` points at `omurtag` and `omurtag_test` with `NODE_ENV=development`, `DEV_AUTH=1`,
-  `COOKIE_SECRET` (43 chars), and `WORLD_SEED=1`. `pnpm dev` starts Fastify API + fenced ExecutorLoop
-  (`http://127.0.0.1:3000`) and Vite (`http://localhost:5173`, proxying `/api` and `/health`) cleanly
-  together. `runInWorld` accepts an optional injected `clock?: () => Date`, verified by a 7-day /
-  50-empire SQL ledger conservation simulation (`virtualClock.test.ts`). Playwright (`@playwright/test`
-  `1.66.1` + Chromium) runs an isolated E2E smoke test against throwaway schema `e2e_smoke` on
-  `TEST_DATABASE_URL` (`pnpm test:e2e`). Initial JS bundle is `116.15 KB` gzipped (budget `< 250 KB`,
-  verified by `pnpm bundle:check`).
+  handoff, `0602384` MVP-14 handoff + this Astra-verification handoff). Push both repositories
+  together when ready.
+- **State:** **All MVP steps (MVP-01 through MVP-14) are implemented, verified, and audited by
+  GPT-6 Astra.** `replicate.mjs` succeeded. `.env` points at `omurtag` and `omurtag_test` with
+  `NODE_ENV=development`, `DEV_AUTH=1`, `COOKIE_SECRET` (43 chars), and `WORLD_SEED=1`. `pnpm dev`
+  starts Fastify API + fenced ExecutorLoop (`http://127.0.0.1:3000`) and Vite
+  (`http://localhost:5173`, proxying `/api` and `/health`) cleanly together. `runInWorld` accepts
+  an optional injected `clock?: () => Date`, verified by a 7-day / 50-empire SQL ledger conservation
+  simulation (`virtualClock.test.ts`, asserting all 50 accounts participate in `command_log`).
+  Playwright (`@playwright/test` `1.66.1` + Chromium) runs an isolated E2E smoke test against
+  throwaway schema `e2e_smoke` on `TEST_DATABASE_URL` (`pnpm test:e2e`). Initial JS bundle is
+  `116.23 KB` gzipped (budget `< 250 KB`, verified by `pnpm bundle:check`).
 - **Skills:** canonical pack is `.agents/skills/` in the website and game repos only.
   Sync no longer copies `machine-sync` or the Neon skills into user folders such as
   `~/.cursor/skills`. On a new machine run
@@ -40,17 +41,35 @@ Update this section at the end of every session.
   Before the other machine continues, always update `HUMAN_TODO.md`, this section, and any
   other instruction file whose facts changed.
 - **Waiting on the human:**
-  1. Run the planned **GPT-6 Astra** full testing & verification pass on this machine across
-     MVP-09 through MVP-14 (including the MVP-11 security review on `DEV_AUTH`/`NODE_ENV` gating
-     and HMAC cookie verification).
-  2. Push MVP-12, MVP-13, and MVP-14 in both repos when ready.
-  3. On the other machine after pulling, run `pnpm install` and
+  1. Push MVP-12, MVP-13, MVP-14, and the Astra verification fixes in both repos when ready.
+  2. On the other machine after pulling, run `pnpm install` and
      `pnpm exec playwright install chromium` (new root devDependency `@playwright/test`), then verify
      with `scripts\verify.ps1 -Build -E2E` and `pnpm bundle:check`, and check GitHub Actions on the
      Node 24 CI runtime.
-  4. The separate portable-sync line-ending issue remains open.
-- **Next implementation step:** Full MVP (MVP-01–MVP-14) complete! Next up is GPT-6 Astra verification
-  on this machine, then human push/CI check, then Phase 2 / post-MVP planning.
+  3. The separate portable-sync line-ending issue remains open.
+- **Next implementation step:** Full MVP (MVP-01–MVP-14) complete and GPT-6 Astra audited! Next up
+  is human push/CI check, then Phase 2 / post-MVP planning.
+
+### GPT-6 Astra verification pass (MVP-09–MVP-14) & fixes, 2026-12-29
+
+- Audited `6185a18..7aed064` (MVP-09 through MVP-14, including dedicated MVP-11 dev-auth security
+  review): **0 Critical/High issues and 0 dev-auth security vulnerabilities**.
+- Fixed all 5 reported issues (4 Medium, 1 Low) in game commit `ac01d69`:
+  - `apps/web/src/map/HexMap.tsx`: added idempotent `disposePixi()` stopping the PixiJS ticker,
+    destroying the application, and detaching listeners on `webglcontextlost`, init failure, and
+    unmount.
+  - `apps/web/src/ui/TownPage.tsx` & `apps/web/src/ui/ui.test.tsx`: surfaced a `role="alert"` error
+    panel with `Retry` whenever `contentQuery` fails (even after `townQuery` succeeds), plus a
+    focused SSR regression test.
+  - `apps/server/src/e2eServer.ts`: validated and defaulted `COOKIE_SECRET` (not `DEV_AUTH_SECRET`)
+    before resetting the `e2e_smoke` schema so E2E boots without a `.env` file.
+  - `apps/server/src/executor/virtualClock.test.ts`: executed immediate mid-build cancel follow-ups
+    inline without skipping scheduled empire turns, asserting all 50 accounts participate both in
+    memory and via SQL `COUNT(DISTINCT account_id) = 50` on `command_log`.
+  - `README.md`: added `cd ..\omurtag` before Docker/`pnpm` quick-start commands.
+- Re-verified: `pnpm lint`, `pnpm typecheck`, `pnpm test` (**20 test files / 122 tests passed**,
+  none skipped), `pnpm build`, `pnpm test:e2e` (**1/1 passed**), `pnpm content:check`, and
+  `pnpm bundle:check` (**`116.23 KB` gzip** vs `250.00 KB` budget) all pass.
 
 ### MVP-14 — MVP hardening and local runbook, 2026-12-29
 

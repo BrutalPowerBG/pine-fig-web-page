@@ -41,13 +41,20 @@
 - [x] Full verification passed: **`verify.ps1 -Build -E2E` VERIFY OK** — **121 tests / 20 files**
       (none skipped), Playwright E2E **1/1 passed**, `pnpm content:check` OK, lint, typecheck, build,
       and `pnpm bundle:check` (`116.15 KB` gzip initial JS < `250.00 KB` budget) all pass.
-- [ ] Run the full **GPT-6 Astra** testing & verification pass on this machine across MVP-09 through
-      MVP-14 (including the MVP-11 security review on `DEV_AUTH`/`NODE_ENV` gating and HMAC cookie
-      verification).
-- [ ] Push MVP-12, MVP-13, and MVP-14 from the coding checkout in **both** repos (`git push` in each)
-      when ready. Unpushed game commits: `050ea4b` (MVP-12), `1139902` (MVP-13), and `7aed064`
-      (MVP-14) ahead of `origin/main` `e6babb2`; unpushed planning commits: `9a2337f` (MVP-12
-      handoff), `3d87d22` (MVP-13 handoff), + MVP-14 handoff ahead of `origin/main` `7a3d666`.
+- [x] Full **GPT-6 Astra** testing & verification pass completed across MVP-09 through MVP-14
+      (including the MVP-11 security review on `DEV_AUTH`/`NODE_ENV` gating and HMAC cookie
+      verification): **0 Critical/High issues and 0 dev-auth security vulnerabilities**. All 5
+      reported issues (4 Medium, 1 Low) were fixed in game commit `ac01d69` (`HexMap` Pixi teardown
+      on `webglcontextlost`, `TownPage` error + `Retry` when world content fails + SSR test,
+      `e2eServer` `COOKIE_SECRET` fallback before schema reset, `virtualClock.test` 50/50 distinct
+      accounts + `command_log` SQL check, and `README.md` `cd ..\omurtag`), and full verification
+      passed (**122 tests / 20 files**, Playwright E2E **1/1 passed**, `pnpm content:check` OK,
+      lint, typecheck, build, and `pnpm bundle:check` at `116.23 KB` gzip < `250.00 KB` budget).
+- [ ] Push MVP-12, MVP-13, MVP-14, and the Astra verification fixes from the coding checkout in
+      **both** repos (`git push` in each) when ready. Unpushed game commits: `050ea4b` (MVP-12),
+      `1139902` (MVP-13), `7aed064` (MVP-14), and `ac01d69` (Astra fixes) ahead of `origin/main`
+      `e6babb2`; unpushed planning commits: `9a2337f` (MVP-12 handoff), `3d87d22` (MVP-13 handoff),
+      `0602384` (MVP-14 handoff), + this Astra-verification handoff ahead of `origin/main` `7a3d666`.
       Neither repo was pushed by the agent.
 - [ ] On the other machine (after pushing), install the new `@playwright/test` dependency and
       Chromium binary (`pnpm install` and `pnpm exec playwright install chromium` in `omurtag`),
@@ -70,5 +77,5 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\verify.ps1 -Build -E
 pnpm --dir ..\..\..\omurtag run bundle:check
 ```
 
-All MVP steps (**MVP-01 through MVP-14**) are complete! Next up: GPT-6 Astra verification on this
-machine, then push/CI validation.
+All MVP steps (**MVP-01 through MVP-14**) are complete and GPT-6 Astra verified! Next up: push/CI
+validation and Phase 2 / post-MVP planning.
