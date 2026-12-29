@@ -12,17 +12,18 @@ Format: `- [ ] ID Title`. Scripts parse this file, so keep the format. Tick a st
 
 Update this section at the end of every session.
 
-- **Last updated by:** Copilot, 2026-12-29, fixes for all three MVP-08 audit findings.
+- **Last updated by:** Copilot, 2026-12-29, MVP-09 fenced executor implementation.
 - **Game repo:** https://github.com/BrutalPowerBG/omurtag (private, SHA-256). Local main is
-  `6185a18` (write-path audit fixes); previous remote main was `c8881d7`. No push performed.
+  `5d658fe` (MVP-09 fenced executor); remote `origin/main` is `6185a18`. No push performed.
   Neon project `rough-base-93395388`.
   Databases `omurtag` (dev, migrated through `0001_write_path`) and `omurtag_test`.
-- **Planning repo:** https://github.com/BrutalPowerBG/pine-fig-web-page (SHA-1). Previous remote main
-  was `b85b504`. This handoff accompanies game commit `6185a18`; push both repositories together.
+- **Planning repo:** https://github.com/BrutalPowerBG/pine-fig-web-page (SHA-1). Remote
+  `origin/main` is `dfd8b70`. This handoff accompanies game commit `5d658fe`; push both repositories
+  together.
 - **State:** `replicate.mjs` succeeded. `.env` points at `omurtag` and `omurtag_test`. `pnpm dev` serves
   the web placeholder at http://localhost:5173/ with heading `Omurtag`. The server app still has no
-  `src/main.ts`, so a playable API is not available until MVP-10. The built web placeholder
-  was browser-tested: HTTP 200, Omurtag heading visible, no console or page errors.
+  `src/main.ts` (deferred to MVP-10), while `apps/server/src/executor/loop.ts` can run standalone as
+  a worker process and exposes `registerWorkerHealthRoute` for `/health/worker`.
 - **Skills:** canonical pack is `.agents/skills/` in the website and game repos only.
   Sync no longer copies `machine-sync` or the Neon skills into user folders such as
   `~/.cursor/skills`. On a new machine run
@@ -30,11 +31,32 @@ Update this section at the end of every session.
 - **Handoff rule:** always tick completed human actions in `HUMAN_CHECKLIST.md` and `HUMAN_TODO.md`.
   Before the other machine continues, always update `HUMAN_TODO.md`, this section, and any
   other instruction file whose facts changed.
-- **Waiting on the human:** push this batch in both repos, check private-repository CI, and repeat
-  validation on the other machine (see `HUMAN_TODO.md`). No new secrets, migration or setup required
-  by these fixes. The separate portable-sync line-ending issue remains open.
-- **Next implementation step:** MVP-09 (fenced executor: world lease, loop, LISTEN,
-  `/health/worker`), after the documented handoff checks. No MVP-09 code was added.
+- **Waiting on the human:** push this batch in both repos, check private-repository CI on Node 24,
+  repeat validation on the other machine, and run the required GPT-6 Astra review for MVP-09
+  (see `HUMAN_TODO.md`). No new secrets, migrations, dependencies or manual setup required for MVP-09.
+  The separate portable-sync line-ending issue remains open.
+- **Next implementation step:** MVP-10 (HTTP API: health, state, commands, idempotency), after the
+  documented handoff checks and review. No MVP-10 code was added.
+
+### MVP-09 — Fenced executor, 2026-12-29
+
+- Implemented in game commit `5d658fe`:
+  - `apps/server/src/executor/lease.ts`: atomic `acquireOrRenewLease` (`INSERT ... ON CONFLICT DO UPDATE`
+    with monotonic `token = token + 1`, 5 s default renewal, 15 s default TTL), non-deleting
+    `releaseLease` (expires lease while bumping token to preserve monotonicity), and `readLease`.
+  - `apps/server/src/executor/loop.ts`: `ExecutorLoop` running lease renewal and `runInWorld(..., { expectedToken })`
+    sequentially so a holder never self-fences; dedicated direct `LISTEN omurtag_events` connection
+    with auto-reconnect and lost-wakeup protection; wakes on `NOTIFY`, next pending `due_at`, or 30 s
+    reconciliation poll; `registerWorkerHealthRoute` for `GET /health/worker` (`lease`,
+    `oldestPendingLagMs`, `lastLoopAt`); standalone CLI entrypoint for process-level workers.
+  - `apps/server/src/executor/executor.test.ts`: 5 real-Postgres integration tests covering lease
+    monotonicity/expiry/release, two-executor takeover & `FencingTokenChanged` rejection (both direct
+    and live dual-loop), `LISTEN omurtag_events` & next-`due_at` wake-ups, `/health/worker` (200/503
+    and overdue lag), and a real child-process `SIGKILL` mid-backlog restart verifying every event is
+    applied exactly once.
+- `scripts\verify.ps1 -Build`: **VERIFY OK**, **10 test files / 55 tests passed**, none skipped;
+  lint, typecheck and every package build passed. Real Postgres tests used disposable schemas.
+- No migration or dependency changes. Game `README.md` documents the fenced executor guarantees.
 
 ### Audit fixes, 2026-12-29
 
@@ -103,7 +125,7 @@ Update this section at the end of every session.
 - [x] MVP-06 Sim: fixed-point maths, clock and RNG, accrual
 - [x] MVP-07 Sim: towns, buildings, build queue (pure)
 - [x] MVP-08 §4.3 write path and scheduled events
-- [ ] MVP-09 Fenced executor
+- [x] MVP-09 Fenced executor
 - [ ] MVP-10 HTTP API: health, state, commands, idempotency
 - [ ] MVP-11 Dev login and seed world
 - [ ] MVP-12 Web shell
