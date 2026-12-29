@@ -12,15 +12,17 @@ Format: `- [ ] ID Title`. Scripts parse this file, so keep the format. Tick a st
 
 Update this section at the end of every session.
 
-- **Last updated by:** Copilot (this machine), MVP-08 committed locally.
-- **Game repo:** https://github.com/BrutalPowerBG/omurtag (private, SHA-256). Pushed commit `5327807`
-  (`Keep the skill pack in the repo only and stop copying it into user folders.`). Neon project
-  `rough-base-93395388`. Databases `omurtag` (dev, migrated to v0) and `omurtag_test`.
-- **Planning repo:** https://github.com/BrutalPowerBG/pine-fig-web-page (SHA-1). Pushed commit `695ffa1`
-  (`Keep the skill pack in the repos only and always tick completed human actions.`).
+- **Last updated by:** Copilot, 2026-12-29, fixes for all three MVP-08 audit findings.
+- **Game repo:** https://github.com/BrutalPowerBG/omurtag (private, SHA-256). Local main is
+  `6185a18` (write-path audit fixes); previous remote main was `c8881d7`. No push performed.
+  Neon project `rough-base-93395388`.
+  Databases `omurtag` (dev, migrated through `0001_write_path`) and `omurtag_test`.
+- **Planning repo:** https://github.com/BrutalPowerBG/pine-fig-web-page (SHA-1). Previous remote main
+  was `b85b504`. This handoff accompanies game commit `6185a18`; push both repositories together.
 - **State:** `replicate.mjs` succeeded. `.env` points at `omurtag` and `omurtag_test`. `pnpm dev` serves
   the web placeholder at http://localhost:5173/ with heading `Omurtag`. The server app still has no
-  `src/main.ts`, so the API process exits; that is expected before MVP-08/MVP-10.
+  `src/main.ts`, so a playable API is not available until MVP-10. The built web placeholder
+  was browser-tested: HTTP 200, Omurtag heading visible, no console or page errors.
 - **Skills:** canonical pack is `.agents/skills/` in the website and game repos only.
   Sync no longer copies `machine-sync` or the Neon skills into user folders such as
   `~/.cursor/skills`. On a new machine run
@@ -28,12 +30,70 @@ Update this section at the end of every session.
 - **Handoff rule:** always tick completed human actions in `HUMAN_CHECKLIST.md` and `HUMAN_TODO.md`.
   Before the other machine continues, always update `HUMAN_TODO.md`, this section, and any
   other instruction file whose facts changed.
-- **Waiting on the human:** push both repos from the other machine and run the review (see `HUMAN_TODO.md`).
-  MVP-08 is committed locally as game `c8881d7` (not pushed). The dev DB `omurtag` is migrated to
-  `0001_write_path` (the shared Neon DB, so no migration is needed on the other machine).
-- **Next action for an agent:** start MVP-09 (fenced executor: world lease, loop, LISTEN,
-  `/health/worker`). Read `IMPLEMENTATION_PLAN.md` MVP-09. MVP-08 code is in
-  `apps/server/src/executor/` (`writePath.ts` = `runInWorld`, `events.ts`, `persist.ts`).
+- **Waiting on the human:** push this batch in both repos, check private-repository CI, and repeat
+  validation on the other machine (see `HUMAN_TODO.md`). No new secrets, migration or setup required
+  by these fixes. The separate portable-sync line-ending issue remains open.
+- **Next implementation step:** MVP-09 (fenced executor: world lease, loop, LISTEN,
+  `/health/worker`), after the documented handoff checks. No MVP-09 code was added.
+
+### Audit fixes, 2026-12-29
+
+- All three findings below are **fixed** in game commit `6185a18`:
+  - Published content is loaded from the database and validated with the existing content schemas
+    and cross-checks. Per-transaction revision caching replaces the process-wide YAML fallback.
+    Queue saves preserve each item's revision; completions and refunds use their pinned content,
+    and successor events retain the successor item's revision even in mixed-revision queues.
+  - Capped catch-up commits a monotonic watermark through the last processed event, not beyond
+    pending work. A batch processing no events leaves the watermark unchanged.
+  - Rollback depends on whether COMMIT actually succeeded, not the exception's class. A mutation
+    throwing `WorldCatchingUp` rolls back and releases locks; intentional partial commits remain.
+- Added seven regression cases. Before the fixes, the probes reproduced ignored published
+  content, accepted invalid content, unchanged partial watermarks and an unrolled-back mutation.
+  Permanent tests also cover mixed revision queues, pinned refunds, successor pins, future
+  watermarks, zero-progress batches, catch-up retries, lock release and client reuse.
+- `scripts\verify.ps1 -Build`: **VERIFY OK**, **9 test files / 50 tests passed**, none skipped;
+  lint, typecheck and every package build passed. Real Postgres tests used disposable schemas.
+- No migration or dependency changes. Game README documents the corrected write-path guarantees.
+- Other machine: pull both repos after pushing, replicate the existing setup, then run the full
+  verification on Node 24. Remote CI is still unverified. Portable CRLF/LF sync drift is separate
+  from these fixes and was not changed in this batch.
+
+### Original validation audit, 2026-12-29 (before the fixes above)
+
+- `scripts\verify.ps1 -Build`: **VERIFY OK**, 9 test files / 43 tests passed, none skipped;
+  lint, typecheck and all package builds passed. Real Postgres tests used disposable test schemas.
+- `scripts\check-prereqs.ps1`: required prerequisites OK. Local Node is 26.12.1; CI targets Node 24,
+  so this run does not certify the CI runtime. Docker and psql remain optional.
+- `pnpm content:check`: passed (4 resources, 5 buildings, 2 units).
+- Additional real-DB probe: three queued builds completed during one offline catch-up, including
+  events inserted by earlier completions. All three events ended done, queue emptied, and resource
+  changes exactly equalled summed ledger deltas.
+- Built web JS: 68.24 kB gzip, below the 250 kB limit. Only the placeholder exists; HTTP API,
+  worker health, login and gameplay/browser E2E remain later steps, not tested features.
+- Three additional regression probes **failed** in
+  [writePath.ts](../../../omurtag/apps/server/src/executor/writePath.ts):
+  1. **Content pinning (high):** publish a valid content body with `cancelRefundPermille = 123`,
+     point the world at that revision, then inspect `ctx.content` in `runInWorld`. Actual value is
+     800 from local YAML, not 123. The global content cache ignores revision bodies; pending events'
+     revisions are not selected either, and saving rewrites queue revisions to the world's revision.
+     Resolve immutable content by revision and preserve queued operations' original pins.
+  2. **Catch-up watermark (medium):** backdate the watermark an hour, insert two due events, and
+     call with `{ maxEvents: 1, maxMs: 60_000 }`. One event commits and `WorldCatchingUp` is thrown,
+     but the watermark is unchanged. Persist a safe processed watermark with partial catch-up work.
+  3. **Transaction cleanup (medium):** inside a mutation, update labour to 321 and throw
+     `WorldCatchingUp`. The same client still reads 321 instead of the original 0: no rollback ran,
+     leaving the transaction and locks open. Track whether COMMIT actually completed instead of
+     treating every error of this class as proof of commit.
+- At audit completion, temporary probes were removed without changing game source. Probe schemas
+  were dropped, the deliberately open transaction was rolled back, and the temporary preview
+  server was stopped. The subsequent fix batch above adds permanent regression tests.
+- `sync.mjs --check` **failed**. All reported game/canonical differences were verified as CRLF/LF
+  only, including the machine-sync script tree and portable instruction files. Raw-byte hashing
+  produces false drift reports after checkout. Fix consistent line-ending handling; do not treat
+  this as missing credentials or perform a broad setup rewrite during a test-only review.
+- GitHub Actions status is **unverified**: the GitHub tool returned 404 for this private repo.
+  `git ls-remote` independently confirmed both prior commits are pushed. No push was performed here.
+
 ## MVP
 - [x] MVP-01 Prerequisites and local repository
 - [x] MVP-02 Monorepo bootstrap
