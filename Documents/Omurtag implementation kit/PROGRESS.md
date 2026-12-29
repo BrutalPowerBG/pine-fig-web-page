@@ -12,23 +12,24 @@ Format: `- [ ] ID Title`. Scripts parse this file, so keep the format. Tick a st
 
 Update this section at the end of every session.
 
-- **Last updated by:** Copilot, 2026-12-29, MVP-11 dev login and seed world implementation.
+- **Last updated by:** Copilot, 2026-12-29, MVP-12 web shell implementation.
 - **Game repo:** https://github.com/BrutalPowerBG/omurtag (private, SHA-256). Local main is
-  `e6babb2` (unpushed commits: `35d35f4` MVP-10 HTTP API, `e6babb2` MVP-11 dev login & seed world);
-  remote `origin/main` is `5d658fe` (MVP-09). No push performed.
+  `050ea4b` (unpushed commit: `050ea4b` MVP-12 web shell & world content endpoint);
+  remote `origin/main` is `e6babb2` (MVP-11). No push performed.
   Neon project `rough-base-93395388`.
   Databases `omurtag` (dev, migrated through `0001_write_path` and seeded with world 1 via
   `pnpm db:seed`) and `omurtag_test`.
 - **Planning repo:** https://github.com/BrutalPowerBG/pine-fig-web-page (SHA-1). Remote
-  `origin/main` is `0cee159` (unpushed local commits: `421905e` MVP-10 handoff and this MVP-11
-  handoff). Push both repositories together.
+  `origin/main` is `7a3d666` (unpushed local commit: this MVP-12 handoff). Push both repositories
+  together when ready.
 - **State:** `replicate.mjs` succeeded. `.env` points at `omurtag` and `omurtag_test` with
   `NODE_ENV=development`, `DEV_AUTH=1`, `COOKIE_SECRET` (43 chars), and `WORLD_SEED=1`.
   `pnpm db:seed` seeded world 1 (40×40 axial grid, 3 connected land islands, 225 land / 1,375 sea
-  hexes) and verified idempotency on re-run. `pnpm dev` serves the web placeholder at
-  http://localhost:5173/ with heading `Omurtag`, and `apps/server/src/main.ts` starts the Fastify
-  HTTP API (`SERVER_ROLE=all|api|worker`, default `all`) with `NODE_ENV`/`DEV_AUTH`-gated signed
-  `HttpOnly` dev cookie auth (failing closed with `404`/`401` when disabled or in production).
+  hexes). `apps/web` now implements the React 19 + TanStack Query + Zustand web shell (Vite dev
+  server at http://localhost:5173/ proxying `/api` and `/health` to `127.0.0.1:3000`) with dev
+  login, live 250 ms BigInt resource accrual, build queue countdowns + overdue auto-refetch,
+  buildings list, labour slider, and idempotent retry-once commands. Initial production JS bundle
+  is `113.72 kB` gzipped (well below the 250 kB Invariant 8 budget).
 - **Skills:** canonical pack is `.agents/skills/` in the website and game repos only.
   Sync no longer copies `machine-sync` or the Neon skills into user folders such as
   `~/.cursor/skills`. On a new machine run
@@ -36,13 +37,54 @@ Update this section at the end of every session.
 - **Handoff rule:** always tick completed human actions in `HUMAN_CHECKLIST.md` and `HUMAN_TODO.md`.
   Before the other machine continues, always update `HUMAN_TODO.md`, this section, and any
   other instruction file whose facts changed.
-- **Waiting on the human:** push this batch (MVP-09 + MVP-10 + MVP-11) in both repos, check
-  private-repository CI on Node 24, repeat validation on the other machine, and run the required
-  GPT-6 Astra review for MVP-09, MVP-10, and MVP-11 (security review on dev auth gating & cookie
-  signing; see `HUMAN_TODO.md`). No new secrets, migrations, dependencies or manual setup required
-  for MVP-11 (`.env` already has `DEV_AUTH=1`, `COOKIE_SECRET`, and `WORLD_SEED`). The separate
-  portable-sync line-ending issue remains open.
-- **Next implementation step:** MVP-12 (Web shell). No MVP-12 code was added.
+- **Waiting on the human:** push MVP-12 in both repos when ready. Per user preference, full
+  GPT-6 Astra testing and verification across MVP-09 through MVP-14 will be run on this machine
+  after the remaining MVP steps (MVP-13, MVP-14) are finished; remote Node 24 CI check and
+  other-machine validation can follow after push. No new secrets, migrations, dependencies or
+  manual setup required for MVP-12. The separate portable-sync line-ending issue remains open.
+- **Next implementation step:** MVP-13 (PixiJS hex map — low tier). No MVP-13 code was added.
+
+### MVP-12 — Web shell, 2026-12-29
+
+- Implemented in game commit `050ea4b`:
+  - `packages/shared/src/dto.ts` & `packages/shared/src/index.test.ts`: added `ContentResourceView`,
+    `ContentBuildingLevelView`, `ContentBuildingView`, and `WorldContentResponse` Zod DTOs +
+    validation test so `apps/web` can display the world's pinned building/resource catalog while
+    depending only on `@omurtag/shared`.
+  - `apps/server/src/api/state.ts` & `apps/server/src/api/api.test.ts`: added authenticated
+    `GET /api/world/:id/content` (`Cache-Control: private, max-age=300`) loading the world's pinned
+    content revision from `content_revisions`, with 401/200/400/404 real-Postgres tests.
+  - `apps/web/index.html`, `apps/web/vite.config.ts`, `apps/web/src/index.css`,
+    `apps/web/src/main.tsx`: Vite dev proxy for `/api` and `/health` to `http://127.0.0.1:3000`,
+    Tailwind v4 dark stone base theme, and `QueryClientProvider` root.
+  - `apps/web/src/lib/interpolation.ts`: pure integer `BigInt` resource accrual matching
+    `@omurtag/sim`'s `valueAt` floor semantics, build queue countdowns + overdue detection,
+    milli-unit formatters, `evaluateBuildingAction`, `canCancelQueueItem`, and
+    `humanizeCommandReason`.
+  - `apps/web/src/lib/api.ts`: typed `ApiError` + fetch client (`fetchMe` mapping `401 -> null`,
+    `devLogin`, `devLogout`, `fetchTown` recording `fetchedAtMs`, `fetchWorldContent`, and
+    `submitCommand` generating a fresh `crypto.randomUUID()` `Idempotency-Key` and retrying once on
+    network error with the exact same key; no retry on HTTP errors or `AbortError`).
+  - `apps/web/src/state/uiStore.ts`: Zustand UI-only store (`selectedTownId`, `selectedBuildingId`,
+    `notice`, `resetUi`).
+  - `apps/web/src/lib/queries.ts`: TanStack Query hooks (`useMeQuery`, `useTownQuery` with 1 s
+    polling only while a build is overdue, `useWorldContentQuery`, `useDevLoginMutation`,
+    `useDevLogoutMutation`, and `executeCommandAndSync` / `useCommandMutation` invalidating
+    `['town', townId]` on both `ok: true` and `ok: false`).
+  - `apps/web/src/ui/{App,LoginPage,TownPage,ResourceBar,BuildQueuePanel,BuildingsPanel,LabourPanel}.tsx`:
+    React 19 UI shell with 250 ms live interpolation tick, immediate refetch + `Completing…` state
+    when an active build reaches `00:00`, cancel-order guard, labour allocation slider, and
+    error/status notices.
+  - `apps/web/src/{lib/interpolation.test.ts,lib/api.test.ts,state/uiStore.test.ts,ui/ui.test.tsx}`:
+    unit and `renderToStaticMarkup` SSR component tests.
+- Verified live end-to-end smoke flow through the Vite dev proxy (`http://127.0.0.1:5173`) against
+  the real Fastify server + `omurtag_test` DB (`index.html`, `/health`, unauth `401`, dev login
+  cookie, `/api/me`, `/api/world/1/content`, `/api/town/:id`, idempotent build + replay,
+  `setLabour`, `cancelBuild`, logout).
+- `scripts\verify.ps1 -Build`: **VERIFY OK**, **16 test files / 106 tests passed**, none skipped;
+  lint, typecheck and every package build passed. Initial web JS bundle: `378.27 kB` raw /
+  **`113.72 kB` gzipped** (well under the 250 kB Invariant 8 budget; `pixi.js` not yet imported).
+- No migration or dependency changes.
 
 ### MVP-11 — Dev login and seed world, 2026-12-29
 
@@ -198,7 +240,7 @@ Update this section at the end of every session.
 - [x] MVP-09 Fenced executor
 - [x] MVP-10 HTTP API: health, state, commands, idempotency
 - [x] MVP-11 Dev login and seed world
-- [ ] MVP-12 Web shell
+- [x] MVP-12 Web shell
 - [ ] MVP-13 PixiJS hex map (low tier)
 - [ ] MVP-14 MVP hardening and local runbook
 
