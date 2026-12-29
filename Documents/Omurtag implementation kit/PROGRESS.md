@@ -12,19 +12,23 @@ Format: `- [ ] ID Title`. Scripts parse this file, so keep the format. Tick a st
 
 Update this section at the end of every session.
 
-- **Last updated by:** Copilot, 2026-12-29, MVP-10 HTTP API implementation.
+- **Last updated by:** Copilot, 2026-12-29, MVP-11 dev login and seed world implementation.
 - **Game repo:** https://github.com/BrutalPowerBG/omurtag (private, SHA-256). Local main is
-  `35d35f4` (unpushed commits: `5d658fe` MVP-09 fenced executor, `35d35f4` MVP-10 HTTP API);
-  remote `origin/main` is `6185a18`. No push performed.
+  `e6babb2` (unpushed commits: `35d35f4` MVP-10 HTTP API, `e6babb2` MVP-11 dev login & seed world);
+  remote `origin/main` is `5d658fe` (MVP-09). No push performed.
   Neon project `rough-base-93395388`.
-  Databases `omurtag` (dev, migrated through `0001_write_path`) and `omurtag_test`.
+  Databases `omurtag` (dev, migrated through `0001_write_path` and seeded with world 1 via
+  `pnpm db:seed`) and `omurtag_test`.
 - **Planning repo:** https://github.com/BrutalPowerBG/pine-fig-web-page (SHA-1). Remote
-  `origin/main` is `dfd8b70` (local commits: `0cee159` MVP-09 handoff + this MVP-10 handoff).
-  Push both repositories together.
-- **State:** `replicate.mjs` succeeded. `.env` points at `omurtag` and `omurtag_test`. `pnpm dev` serves
-  the web placeholder at http://localhost:5173/ with heading `Omurtag`, and `apps/server/src/main.ts`
-  starts the Fastify HTTP API (`SERVER_ROLE=all|api|worker`, default `all`). Auth fails closed (`401`)
-  until MVP-11 wires dev login.
+  `origin/main` is `0cee159` (unpushed local commits: `421905e` MVP-10 handoff and this MVP-11
+  handoff). Push both repositories together.
+- **State:** `replicate.mjs` succeeded. `.env` points at `omurtag` and `omurtag_test` with
+  `NODE_ENV=development`, `DEV_AUTH=1`, `COOKIE_SECRET` (43 chars), and `WORLD_SEED=1`.
+  `pnpm db:seed` seeded world 1 (40×40 axial grid, 3 connected land islands, 225 land / 1,375 sea
+  hexes) and verified idempotency on re-run. `pnpm dev` serves the web placeholder at
+  http://localhost:5173/ with heading `Omurtag`, and `apps/server/src/main.ts` starts the Fastify
+  HTTP API (`SERVER_ROLE=all|api|worker`, default `all`) with `NODE_ENV`/`DEV_AUTH`-gated signed
+  `HttpOnly` dev cookie auth (failing closed with `404`/`401` when disabled or in production).
 - **Skills:** canonical pack is `.agents/skills/` in the website and game repos only.
   Sync no longer copies `machine-sync` or the Neon skills into user folders such as
   `~/.cursor/skills`. On a new machine run
@@ -32,11 +36,49 @@ Update this section at the end of every session.
 - **Handoff rule:** always tick completed human actions in `HUMAN_CHECKLIST.md` and `HUMAN_TODO.md`.
   Before the other machine continues, always update `HUMAN_TODO.md`, this section, and any
   other instruction file whose facts changed.
-- **Waiting on the human:** push this batch (MVP-09 + MVP-10) in both repos, check private-repository
-  CI on Node 24, repeat validation on the other machine, and run the required GPT-6 Astra review for
-  MVP-09 and MVP-10 (see `HUMAN_TODO.md`). No new secrets, migrations, dependencies or manual setup
-  required for MVP-10. The separate portable-sync line-ending issue remains open.
-- **Next implementation step:** MVP-11 (Dev login and seed world). No MVP-11 code was added.
+- **Waiting on the human:** push this batch (MVP-09 + MVP-10 + MVP-11) in both repos, check
+  private-repository CI on Node 24, repeat validation on the other machine, and run the required
+  GPT-6 Astra review for MVP-09, MVP-10, and MVP-11 (security review on dev auth gating & cookie
+  signing; see `HUMAN_TODO.md`). No new secrets, migrations, dependencies or manual setup required
+  for MVP-11 (`.env` already has `DEV_AUTH=1`, `COOKIE_SECRET`, and `WORLD_SEED`). The separate
+  portable-sync line-ending issue remains open.
+- **Next implementation step:** MVP-12 (Web shell). No MVP-12 code was added.
+
+### MVP-11 — Dev login and seed world, 2026-12-29
+
+- Implemented in game commit `e6babb2`:
+  - `packages/shared/src/dto.ts` & `packages/shared/src/index.test.ts`: Zod DTOs `DevLoginRequest`,
+    `DevLoginResponse`, and `DevLogoutResponse` with username validation tests.
+  - `apps/server/src/seed.ts`: deterministic 40×40 axial hex grid (`generateSeedMap`) with exactly
+    3 connected land islands surrounded by sea driven by `WORLD_SEED` via `@omurtag/sim`'s
+    `createRng`; idempotent `seedWorld` (advisory lock, `content_revisions` publish, world `1`
+    `OVERRIDING SYSTEM VALUE` + identity sequence sync, `world_clock`, bulk `unnest` hex insert);
+    race-safe `provisionDevAccount` (row-locked account upsert + `world_clock FOR UPDATE`,
+    deterministic unclaimed land capital placement, `town_hall: 1`, `labour_permille: 500`,
+    `starting_grant` ledger conservation, `hex_claims` for capital + `hexRadiusPerTown`); and
+    `pnpm db:seed` CLI entrypoint.
+  - `apps/server/src/auth/devAuth.ts`: strict `isDevAuthEnabled` (`NODE_ENV !== 'production'` and
+    `DEV_AUTH === '1'`), `resolveDevAuthConfig` (requires `COOKIE_SECRET.length >= 32`),
+    HMAC-SHA256 signed `HttpOnly; SameSite=Lax; Path=/` cookie (`omurtag_dev_session`) with
+    `timingSafeEqual`, canonical base64url checks, expiry/clock-skew checks, fail-closed duplicate
+    cookie rejection, DB-verified `createDevCookieResolver`, and `registerDevAuthRoutes`
+    (`POST /api/dev/login`, `POST /api/dev/logout`, `Cache-Control: no-store`, defense-in-depth
+    env assertion).
+  - `apps/server/src/app.ts` & `apps/server/src/main.ts`: wired optional `devAuth` config for
+    `role !== 'worker'` (disabled -> `/api/dev/login` returns `404` and auth remains fail-closed
+    `401`; warns if `DEV_AUTH=1` is set under `NODE_ENV=production`).
+  - `apps/server/src/auth/devAuth.test.ts`: 14 tests (unit tests for map determinism/3 islands,
+    axial hex packing, `WORLD_SEED` parsing, env gating, cookie crypto/tampering/smuggling + 6
+    real-Postgres `fastify.inject` suites covering production/disabled `404`, worker `404`,
+    `503 world_not_seeded`, `seedWorld` idempotency, first/second login invariants & ledger
+    conservation, full cookie session through `/api/me`, `/api/town/:id`, `/api/world/1/map`,
+    `/api/commands`, logout & ghost-account `401`, and concurrent same-user + multi-user races).
+- Smoke-tested `pnpm db:seed` twice against dev DB `omurtag` (`world 1 created` then `already
+  exists`, `seed=1`, `hexes=1600`, `land=225`, `sea=1375`).
+- `scripts\verify.ps1 -Build`: **VERIFY OK**, **12 test files / 82 tests passed**, none skipped;
+  lint, typecheck and every package build passed. Real Postgres tests used disposable schemas.
+- No migration or dependency changes. Game `README.md` documents `/api/dev/login`, `/api/dev/logout`,
+  and `pnpm db:seed`.
 
 ### MVP-10 — HTTP API: health, state, commands, idempotency, 2026-12-29
 
@@ -155,7 +197,7 @@ Update this section at the end of every session.
 - [x] MVP-08 §4.3 write path and scheduled events
 - [x] MVP-09 Fenced executor
 - [x] MVP-10 HTTP API: health, state, commands, idempotency
-- [ ] MVP-11 Dev login and seed world
+- [x] MVP-11 Dev login and seed world
 - [ ] MVP-12 Web shell
 - [ ] MVP-13 PixiJS hex map (low tier)
 - [ ] MVP-14 MVP hardening and local runbook
