@@ -12,18 +12,19 @@ Format: `- [ ] ID Title`. Scripts parse this file, so keep the format. Tick a st
 
 Update this section at the end of every session.
 
-- **Last updated by:** Copilot, 2026-12-29, MVP-09 fenced executor implementation.
+- **Last updated by:** Copilot, 2026-12-29, MVP-10 HTTP API implementation.
 - **Game repo:** https://github.com/BrutalPowerBG/omurtag (private, SHA-256). Local main is
-  `5d658fe` (MVP-09 fenced executor); remote `origin/main` is `6185a18`. No push performed.
+  `35d35f4` (unpushed commits: `5d658fe` MVP-09 fenced executor, `35d35f4` MVP-10 HTTP API);
+  remote `origin/main` is `6185a18`. No push performed.
   Neon project `rough-base-93395388`.
   Databases `omurtag` (dev, migrated through `0001_write_path`) and `omurtag_test`.
 - **Planning repo:** https://github.com/BrutalPowerBG/pine-fig-web-page (SHA-1). Remote
-  `origin/main` is `dfd8b70`. This handoff accompanies game commit `5d658fe`; push both repositories
-  together.
+  `origin/main` is `dfd8b70` (local commits: `0cee159` MVP-09 handoff + this MVP-10 handoff).
+  Push both repositories together.
 - **State:** `replicate.mjs` succeeded. `.env` points at `omurtag` and `omurtag_test`. `pnpm dev` serves
-  the web placeholder at http://localhost:5173/ with heading `Omurtag`. The server app still has no
-  `src/main.ts` (deferred to MVP-10), while `apps/server/src/executor/loop.ts` can run standalone as
-  a worker process and exposes `registerWorkerHealthRoute` for `/health/worker`.
+  the web placeholder at http://localhost:5173/ with heading `Omurtag`, and `apps/server/src/main.ts`
+  starts the Fastify HTTP API (`SERVER_ROLE=all|api|worker`, default `all`). Auth fails closed (`401`)
+  until MVP-11 wires dev login.
 - **Skills:** canonical pack is `.agents/skills/` in the website and game repos only.
   Sync no longer copies `machine-sync` or the Neon skills into user folders such as
   `~/.cursor/skills`. On a new machine run
@@ -31,12 +32,39 @@ Update this section at the end of every session.
 - **Handoff rule:** always tick completed human actions in `HUMAN_CHECKLIST.md` and `HUMAN_TODO.md`.
   Before the other machine continues, always update `HUMAN_TODO.md`, this section, and any
   other instruction file whose facts changed.
-- **Waiting on the human:** push this batch in both repos, check private-repository CI on Node 24,
-  repeat validation on the other machine, and run the required GPT-6 Astra review for MVP-09
-  (see `HUMAN_TODO.md`). No new secrets, migrations, dependencies or manual setup required for MVP-09.
-  The separate portable-sync line-ending issue remains open.
-- **Next implementation step:** MVP-10 (HTTP API: health, state, commands, idempotency), after the
-  documented handoff checks and review. No MVP-10 code was added.
+- **Waiting on the human:** push this batch (MVP-09 + MVP-10) in both repos, check private-repository
+  CI on Node 24, repeat validation on the other machine, and run the required GPT-6 Astra review for
+  MVP-09 and MVP-10 (see `HUMAN_TODO.md`). No new secrets, migrations, dependencies or manual setup
+  required for MVP-10. The separate portable-sync line-ending issue remains open.
+- **Next implementation step:** MVP-11 (Dev login and seed world). No MVP-11 code was added.
+
+### MVP-10 — HTTP API: health, state, commands, idempotency, 2026-12-29
+
+- Implemented in game commit `35d35f4`:
+  - `packages/shared/src/dto.ts` & `packages/shared/src/index.test.ts`: Zod schemas for `ServerRole`,
+    positive-integer route params (`TownIdParam`, `WorldIdParam`), bounded `BBox`/`WorldMapQuery`
+    (≤ 10,000 tiles), and response DTOs (`HealthResponse`, `MeResponse`, `TownStateResponse`,
+    `WorldMapResponse`, `ApiErrorResponse`).
+  - `apps/server/src/executor/loop.ts`: exported `createDbWorkerHealthSource` so `SERVER_ROLE=api`
+    serves `/health/worker` directly from PostgreSQL without running an in-process executor.
+  - `apps/server/src/executor/events.ts`: added `executeIdempotentCommand` (`IdempotencyConflictError`,
+    `TownForbiddenError`) persisting state, `command_log`, `outbox`, and `idempotency` in one
+    `runInWorld` transaction while preserving `executeCommand`'s signature and return shape.
+  - `apps/server/src/api/{logger.ts,auth.ts,health.ts,state.ts,commands.ts}`, `apps/server/src/app.ts`,
+    `apps/server/src/main.ts`: Fastify server with Pino auth/cookie redaction, fail-closed auth hook,
+    `GET /health`, `GET /health/worker`, read-only snapshot routes `GET /api/me`, `GET /api/town/:id`
+    (accrued resources computed at `serverNow` with no API-side catch-up writes), `GET /api/world/:id/map`,
+    `POST /api/commands` (UUID `Idempotency-Key`, canonical SHA-256 payload hash, exact replay, 409 on
+    mismatch, `503` + `Retry-After` on `WorldCatchingUp`/lock contention), `SERVER_ROLE=all|api|worker`,
+    and graceful `SIGINT`/`SIGTERM` shutdown.
+  - `apps/server/src/api/api.test.ts`: 9 tests (unit tests for Pino redaction and canonical hashing +
+    7 real-Postgres `fastify.inject` route suites covering all 6 endpoints, `SERVER_ROLE` gating,
+    fail-closed auth, resource accrual, bbox bounds, 400/401/403/404/409/503, exact replay including
+    gameplay rejections, concurrent duplicate/conflict races, and `WorldCatchingUp` without burning
+    idempotency keys).
+- `scripts\verify.ps1 -Build`: **VERIFY OK**, **11 test files / 67 tests passed**, none skipped;
+  lint, typecheck and every package build passed. Real Postgres tests used disposable schemas.
+- No migration or dependency changes. Game `README.md` documents the HTTP API and `SERVER_ROLE`.
 
 ### MVP-09 — Fenced executor, 2026-12-29
 
@@ -126,7 +154,7 @@ Update this section at the end of every session.
 - [x] MVP-07 Sim: towns, buildings, build queue (pure)
 - [x] MVP-08 §4.3 write path and scheduled events
 - [x] MVP-09 Fenced executor
-- [ ] MVP-10 HTTP API: health, state, commands, idempotency
+- [x] MVP-10 HTTP API: health, state, commands, idempotency
 - [ ] MVP-11 Dev login and seed world
 - [ ] MVP-12 Web shell
 - [ ] MVP-13 PixiJS hex map (low tier)
